@@ -28,9 +28,9 @@ import re
 
 from . import mind_store
 
-BATCH = int(os.environ.get("TACIT_MIND_DAEMON_BATCH", "200"))
-PREFETCH_POOL = int(os.environ.get("TACIT_MIND_PREFETCH_POOL", "50"))
-CONSOLIDATE_POOL = int(os.environ.get("TACIT_MIND_CONSOLIDATE_POOL", "500"))
+BATCH = int(os.environ.get("BONSAI_MIND_DAEMON_BATCH", "200"))
+PREFETCH_POOL = int(os.environ.get("BONSAI_MIND_PREFETCH_POOL", "50"))
+CONSOLIDATE_POOL = int(os.environ.get("BONSAI_MIND_CONSOLIDATE_POOL", "500"))
 
 # the same entity heuristic the session-episodic store uses — one definition
 # of "a name" across the two stores (session_memory._ENTITY)

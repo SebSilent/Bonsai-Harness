@@ -7,7 +7,7 @@ SQLite store, and only the most relevant slice is paged back into the prompt.
 
 It deliberately REUSES the house patterns rather than inventing a parallel
 system:
-  - one SQLite file under ``~/.tacit`` (like ``memory_store``), WAL + a process
+  - one SQLite file under the harness home, WAL + a process
     lock so it is crash-safe and resumable;
   - FTS5 when the build has it, LIKE fallback otherwise (``memory_store``);
   - token accounting through ``tokens.estimate_tokens`` (never a token furnace);

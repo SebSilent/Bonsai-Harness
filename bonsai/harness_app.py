@@ -6,7 +6,7 @@ directive seam (the model\'s FOCUS pages queue and are honoured in the next
 desk; SAVE/PIN/DELTA ride the pipeline), the episodic-memory inspector, the
 .mind inspector (H-017), invocation accounting, and the engine picker.
 
-Everything lives in the harness\'s own home; nothing is shared with Tacit.
+Everything lives in the harness's own home; nothing is shared with any other install.
 """
 
 from __future__ import annotations

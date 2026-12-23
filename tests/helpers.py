@@ -20,7 +20,7 @@ class HomeSwap:
 
 
 def state_paths(config) -> tuple:
-    """The Tacit suite's helper, restated for the standalone: tests swap the
+    """The suite helper, restated for the standalone: tests swap the
     single HOME; here it just returns the one key to swap."""
     return ("HOME",)
 

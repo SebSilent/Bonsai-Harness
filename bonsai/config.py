@@ -2,7 +2,7 @@
 
 Dedicated to the Bonsai models: every state path lives under ``~/.bonsai``
 (BONSAI_HOME to move it), separate from any other install. Nothing is shared
-with Tacit.
+with anything else.
 """
 
 from __future__ import annotations

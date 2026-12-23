@@ -3,7 +3,7 @@
 Every briefing is the compiled desk (queued pages ride at the head of
 EXPANDED_MEMORY), the step's appended rows tail under the budget law, and
 the flow is one action per step until the model stops or the step budget
-ends. Guarantees carried from the Tacit loop, each pinned by a test:
+ends. Guarantees carried from the track's loop, each pinned by a test:
 
 - one tool call kept per step in desk mode,
 - severed calls never execute (ERROR note, one uncapped retry),

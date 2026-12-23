@@ -1,4 +1,4 @@
-"""Token accounting for Tacit.
+"""Token accounting for the Bonsai harness.
 
 Everything the harness injects into a prompt, the base prompt, the skill index,
 tool schemas, MCP tool schemas, memory blocks, has a visible cost. This module
@@ -142,7 +142,7 @@ def exact_for(model: str | None = None, text: str | None = None, *,
     """
     import os
     import subprocess
-    cli = os.environ.get("TACIT_TOK_COUNT_CLI", TOK_COUNT_CLI)
+    cli = os.environ.get("BONSAI_TOK_COUNT_CLI", TOK_COUNT_CLI)
     if not (cli and os.path.isfile(cli) and os.access(cli, os.X_OK)):
         return None
     if text is None:

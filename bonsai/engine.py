@@ -10,7 +10,7 @@ completions with SSE. Event shapes:
     {"type": "done", "model"} {"type": "error", "message"}
 
 The message invariant is enforced at this transport boundary (the same rule
-Tacit's transport keeps): at most one system message, at position 0; every
+track's transport keeps): at most one system message, at position 0; every
 role one of the four; system fragments joined, identical ones deduped.
 """
 

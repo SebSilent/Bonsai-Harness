@@ -5,7 +5,7 @@ SQLite is the authoritative index and state store; blobs live outside in
 `blobs/<h2>/<sha256>` and hold bytes the index only references (raw outputs,
 KV/soft-page payloads, vector pages). The rules that shaped the schema:
 
-- **One mind = one directory** (`~/.tacit/bonsai_minds/<mind_id>/`): `mind.db`,
+- **One mind = one directory** (`~/.bonsai/bonsai_minds/<mind_id>/`): `mind.db`,
   `blobs/`, `backups/`. Per-mind uniqueness therefore needs no `mind_id`
   column anywhere — a table's UNIQUE constraint IS per-mind. Fork/merge
   lineage is explicit rows in `branches`; a fork never touches the parent.
@@ -27,7 +27,7 @@ KV/soft-page payloads, vector pages). The rules that shaped the schema:
 
 v1 is deliberately single-writer per mind: WAL serves readers and crash
 safety; multi-worker ownership rules arrive with the daemons (H-013). A mind
-is not backed by or shared with the main Tacit session store anywhere.
+is not backed by or shared with any other session store anywhere.
 """
 
 from __future__ import annotations

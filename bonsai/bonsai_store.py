@@ -1,11 +1,11 @@
 """A dedicated session store for the Bonsai harness, in its own directory.
 
-The harness must have its OWN sessions, fully separate from main Tacit - not
+The harness must have its OWN sessions, fully separate from any other install - not
 main's store filtered by a tag (that let the old reused-SPA version wrongly tag
 an existing main session as "bonsai" and leak it into the harness list). So this
-is a small, self-contained store rooted at ``~/.tacit/bonsai_sessions``. Same
+is a small, self-contained store rooted at ``~/.bonsai/bonsai_sessions``. Same
 record shape as ``backend.store`` (so the harness code is unchanged), but a
-different directory: a Bonsai session is never a main-Tacit session and vice
+different directory: a Bonsai session is never another product's session and vice
 versa.
 
 Every record it creates is a bonsai session by definition, so there is no tag to
