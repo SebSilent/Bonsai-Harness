@@ -302,3 +302,7 @@ def _clear_stop(sid: str) -> None:
 
 def _desk_window() -> int:
     return 16384
+
+
+# uvicorn entry: bonsai.harness_app:app
+app = build_app()
