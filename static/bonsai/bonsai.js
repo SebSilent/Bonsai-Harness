@@ -58,7 +58,7 @@
     return String(ref || '').split('/').pop() || 'No model selected';
   };
 
-  // The same palette names as Tacit, with a migration for the first Bonsai UI.
+  // The palette names, with a migration for the first Bonsai UI.
   const THEMES = [
     { id: 'graphite', name: 'Graphite', tone: 'dark', hint: 'warm graphite · petrol' },
     { id: 'verdigris', name: 'Verdigris', tone: 'dark', hint: 'grey-green · copper' },
@@ -162,11 +162,11 @@
     area.remove();
   }
 
-  // Prefer Tacit's tested renderer when mounted under the parent server. The
+  // The vendored renderer (static/markdown.js) carries the tested engine:
   // fallback keeps the standalone harness usable without weakening escaping.
   function markdown(text) {
-    if (window.TacitMarkdown && typeof window.TacitMarkdown.md === 'function') {
-      return window.TacitMarkdown.md(String(text == null ? '' : text));
+    if (window.BonsaiMarkdown && typeof window.BonsaiMarkdown.md === 'function') {
+      return window.BonsaiMarkdown.md(String(text == null ? '' : text));
     }
     const source = String(text == null ? '' : text);
     const blocks = [];
@@ -293,7 +293,7 @@
   function confirmDelete(id) {
     if (state.busy) { toast('Stop the running turn before deleting a session.', 'info'); return; }
     const session = state.sessions.find((s) => s.id === id) || state.current;
-    openConfirm('Delete session?', 'This removes “' + (session && session.title || 'Untitled session') + '” and its Bonsai memory. Main Tacit sessions are not affected.', 'Delete session', async () => {
+    openConfirm('Delete session?', 'This removes “' + (session && session.title || 'Untitled session') + '” and its Bonsai memory. Your other sessions are not affected.', 'Delete session', async () => {
       const data = await jsend('/sessions/' + encodeURIComponent(id), 'DELETE', {});
       if (!data.ok) { toast(data.error || 'Could not delete the session.', 'error'); return; }
       if (state.current && state.current.id === id) {
@@ -497,7 +497,7 @@
     if (!text) return;
     const model = $('#model').value;
     if (!model && !state.models.length) {
-      toast('Add a provider and model in Tacit Settings, then choose it here.', 'error', 6000); return;
+      toast('No engine configured. Point BONSAI_ENGINE at your runner, then refresh.', 'error', 6000); return;
     }
     if (!state.current) { const created = await newSession(); if (!created) return; }
     input.value = ''; autosize();
@@ -673,7 +673,7 @@
     for (const value of ['fact', 'decision', 'preference', 'correction']) kind.appendChild(new Option(value, value));
     const submit = el('button', 'ho-btn primary small'); submit.type = 'submit'; submit.textContent = 'Remember';
     row.appendChild(kind); row.appendChild(submit); form.appendChild(text); form.appendChild(row);
-    form.appendChild(el('div', 'form-note', 'Writes directly to this session’s durable memory. It does not change main Tacit.'));
+    form.appendChild(el('div', 'form-note', 'Writes directly to this session’s durable memory. It touches nothing outside this harness.'));
     form.addEventListener('submit', async (event) => {
       event.preventDefault(); const fact = text.value.trim(); if (!fact || !state.current) return;
       submit.disabled = true;
@@ -1015,7 +1015,7 @@
     await loadSessions();
     if (state.sessions.length) await openSession(state.sessions[0].id);
     else { renderMessages([]); renderMemory(null); updateTopbar(); }
-    if (!state.models.length) toast('No model is configured yet. Add one in main Tacit Settings, then choose it in Runtime.', 'info', 7000);
+    if (!state.models.length) toast('No engine configured yet. Point BONSAI_ENGINE at your runner, then refresh.', 'info', 7000);
     autosize();
   }
 

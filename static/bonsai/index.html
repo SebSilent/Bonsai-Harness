@@ -117,13 +117,12 @@
           <label class="set"><span>Default model</span><select id="setModel"></select></label>
           <label class="set"><span>Default thinking</span><select id="setThinking"></select></label>
           <label class="set"><span>Memory inject budget <em>tokens</em></span><input id="setBudget" type="number" min="0" max="4000" step="50"><small>Caps the paged memory slice in each 16k prompt. The current request always keeps priority.</small></label>
-          <div class="settings-callout"><svg class="icon"><use href="#i-info"></use></svg><p>Bonsai records session-episodic memory locally. It does not change main Tacit’s profile, tools, or global memory preference.</p></div>
+          <div class="settings-callout"><svg class="icon"><use href="#i-info"></use></svg><p>Everything Bonsai records is local to this harness and its own home directory; it touches nothing outside it.</p></div>
         </section>
         <section class="settings-panel" data-settings-panel="about" hidden>
-          <div class="settings-section-head"><div><h3>A small window with a long memory</h3><p>Bonsai is a focused harness for a 16k model, mounted inside your existing Tacit server.</p></div></div>
-          <div class="about-grid"><div><span>Working window</span><b>16k tokens</b></div><div><span>Memory</span><b>Per-session SQLite</b></div><div><span>Retrieval</span><b>Budgeted, inspectable</b></div><div><span>Storage</span><b>~/.tacit/bonsai_sessions</b></div></div>
+          <div class="settings-section-head"><div><h3>A small window with a long memory</h3><p>Bonsai is the standalone harness for your served Bonsai model — fully local, its own home, no parent server.</p></div></div>
+          <div class="about-grid"><div><span>Working window</span><b>16k tokens</b></div><div><span>Memory</span><b>Per-session SQLite</b></div><div><span>Retrieval</span><b>Budgeted, inspectable</b></div><div><span>Storage</span><b>~/.bonsai/bonsai_sessions</b></div></div>
           <p class="about-copy">The transcript is the ground truth. Facts, entities, summaries, and task state are deterministic records paged back into the next request only when they fit the budget. Nothing here enables assistant, autonomy, delegation, brain, or plan mode.</p>
-          <a class="text-link" href="/" target="_blank" rel="noopener">Open main Tacit <span>↗</span></a>
         </section>
       </div>
     </div>

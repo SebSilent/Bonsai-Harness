@@ -1,4 +1,5 @@
-/* Tacit's markdown renderer, one copy for the page to load.
+/* The markdown renderer, one copy for the page to load. (Vendored at the
+   split; the engine is the tested one the console has always used.) */
 
    Moved verbatim out of app.js when a second consumer needed the same drawing
    (share the transport and the renderer, fork only the chrome). A second copy of a
@@ -93,5 +94,5 @@
   }
 
   // ---- end of the renderer; everything below is the export, not the renderer ----
-  window.TacitMarkdown = { esc, inlineMd, md };
+  window.BonsaiMarkdown = { esc, inlineMd, md };
 })();
