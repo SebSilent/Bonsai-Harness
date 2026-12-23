@@ -4,7 +4,7 @@ import json
 import unittest
 
 from bonsai import config, desk_compiler, mind_store
-from tests.helpers import HomeSwap
+from tests.helpers import HomeSwap  # noqa
 
 
 class StandaloneTest(unittest.TestCase):
