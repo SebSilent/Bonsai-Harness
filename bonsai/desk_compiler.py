@@ -64,7 +64,7 @@ DESK_VERSION = "1.0"
 
 # Frozen §2 OPERATING_CONTRACT wording — byte-stable, from the contract file.
 # (< 200 words per the §2 rule; the harness STANDING remains the fallback for
-# the legacy capsule path in bonsai_harness.py, not for desks.)
+# (the legacy capsule fallback carries its own standing text).)
 OPERATING_CONTRACT_V1 = (
     "You are the reasoning engine of the Bonsai desk system. The desk above is your entire\n"
     "working state for this invocation; previous transcripts are not available. Before\n"

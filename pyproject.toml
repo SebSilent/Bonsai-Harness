@@ -1,0 +1,10 @@
+[project]
+name = "bonsai-harness"
+version = "1.0.0"
+description = "The standalone desk harness for the Bonsai models"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+
+[tool.setuptools]
+packages = ["bonsai"]
