@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from bonsai import config, mind_daemons, mind_store  # noqa: E402
+from tests.helpers import state_paths  # noqa: E402
 
 
 class DaemonsTest(unittest.TestCase):

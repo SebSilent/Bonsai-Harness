@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from bonsai import config, mind_parliament, mind_store  # noqa: E402
+from tests.helpers import state_paths  # noqa: E402
 
 
 class ParliamentTest(unittest.TestCase):
@@ -74,9 +75,8 @@ class ParliamentTest(unittest.TestCase):
     # ── the adversarial requirement ──────────────────────────────────────
     def test_adversarial_verifier_finds_superseded_and_conflicts(self):
         self._seed_contention()
-        mind_daemons_pass = __import__("backend.mind_daemons",
-                                       fromlist=[""]).contradiction_pass(
-            self.mind)  # hunter first: pool.depth 4 vs 9 → open conflict
+        from bonsai import mind_daemons  # noqa: E402
+        mind_daemons.contradiction_pass(self.mind)  # opens 4-vs-9
         report = mind_parliament.convene(self.mind, "what is the pool size?",
                                          beam=4, max_steps=6)
         kinds = {f.get("kind") for f in report["findings"]}

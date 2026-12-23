@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from bonsai import config, desk_compiler, mind_store, tokens  # noqa: E402
+from tests.helpers import state_paths  # noqa: E402
 
 
 
