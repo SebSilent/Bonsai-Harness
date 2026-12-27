@@ -127,8 +127,14 @@ def run_turn(mind_id: str, task_id: str, percept: str, *, session: str,
         yield {"type": "tool_end", "name": name, "result": result,
                "id": call_id, "is_error": bool(meta.get("is_error")),
                "exit_code": meta.get("exit_code")}
+        # protocol-valid history: the wire row carries the OpenAI shape
+        # ({"type":"function","function":{...}}) - llama-server's jinja
+        # template refuses the flattened shape with HTTP 500 (found live)
+        wire_call = {"id": call_id, "type": "function",
+                     "function": {"name": name,
+                                  "arguments": call.get("arguments") or "{}"}}
         messages.append({"role": "assistant", "content": narration,
-                         "tool_calls": [call]})
+                         "tool_calls": [wire_call]})
         messages.append({"role": "tool", "tool_call_id": call_id,
                          "content": result})
         if trace is not None:
