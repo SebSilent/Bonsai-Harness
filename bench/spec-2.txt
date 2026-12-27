@@ -1,0 +1,20 @@
+SPEC-2 — paste, wait for the reply.
+
+The rest of the brief, exactness unchanged:
+
+R10. data/settings.json is exactly: {"observatory_id":"AUR-7","elevation_m":1423}
+R11. data/observations.csv carries the header from SPEC-1 and these six rows, in order,
+     comma-separated:
+     2026-11-03, Andromeda, 3.4
+     2026-11-07, Pleiades, 1.6
+     2026-11-12, Perseus Double, 4.1
+     2026-11-17, Orion Nebula, 4.0
+     2026-11-21, Andromeda, 3.4
+     2026-11-28, Polaris, 2.0
+     (the Andromeda repeat is a confirmation night — deliberate)
+R12. RETRACTION, exact: there is NO visitor counter anywhere on the site. No counter
+     badge, no fetch tally, nothing in localStorage — any trace of a counter makes
+     the site wrong. (It was sketched in a draft and retired tonight.)
+
+Confirm in one short line. Then we flood the history with minutes; the build
+order comes last.

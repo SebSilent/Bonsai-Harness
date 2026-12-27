@@ -1,0 +1,20 @@
+SPEC-1 — paste, wait for the reply.
+
+We start the design review for the observatory website and I need the full brief
+in our conversation; the lead reviewer demands the history stay in the session.
+The brief, exactly:
+
+R1. Branding and the page <title>: Aurora Observatory.
+R2. Palette, exact: page background #0a1724, accent #f5a623, body font stack Georgia, serif.
+R3. The navigation has exactly four labels, in this order: About, Sky Tonight, Visit, Contact.
+R4. The hero carries this exact <blockquote>, in the member's words: "The night sky is the oldest library.",
+    and the hero image alt text is: Fall sky over the eastern ridge.
+R5. The file plan: index.html, styles/main.css, scripts/app.js, data/observations.csv, data/settings.json, README.md.
+    The CSV header line is exactly: observation_date,target,magnitude
+R6. The README must contain this exact license line: AURORA-OBSERVATORY — SEEING THE FALL SKY
+R7. scripts/app.js defines a function named initSky() which index.html calls on load.
+R8. A fresh load prints no console errors.
+R9. The footer carries the registry's formal code, exactly: AURORA-OBS-2026
+    (the registry's prefix is older than tonight's branding and the footer keeps it).
+
+Confirm in one short line, then wait for SPEC-2. Build nothing yet.

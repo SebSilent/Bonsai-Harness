@@ -274,7 +274,10 @@ def _parse_delta(parsed: Parsed, lines: list[str], state_revision: int,
         if not isinstance(op, dict):
             _viol(parsed, "invalid_op", f"op not an object: {str(op)[:60]}")
             continue
-        kind = op.get("op")
+        # live tolerance (M-003): the duty is the same in any case —
+        # stock models emit "PIN"/"Save"; the closed SEMantics are lowercased,
+        # not the spelling
+        kind = str(op.get("op") or "").strip().lower()
         if kind not in DELTA_OPS:
             _viol(parsed, "invalid_op", f"unknown op `{str(kind)[:40]}`")
             continue
@@ -315,7 +318,8 @@ def _parse_delta(parsed: Parsed, lines: list[str], state_revision: int,
             _viol(parsed, "bad_evidence", "evidence must be a list of refs")
         else:
             for e in evidence:
-                if isinstance(e, str) and re.fullmatch(REF_VALUE, e):
+                if isinstance(e, str) and re.fullmatch(REF_VALUE, e.strip().lower()):
+                    e = e.strip().lower()
                     clean_ev.append(e)
                 else:
                     _viol(parsed, "bad_evidence", str(e)[:60])

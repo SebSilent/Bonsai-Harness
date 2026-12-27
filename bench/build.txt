@@ -1,0 +1,5 @@
+BUILD — paste last.
+
+Build the complete site now, exactly as the brief has it: every requirement
+applied, the retraction respected. Write all files into the workspace.
+Finish with a one-line tally of the files you wrote. No questions.
