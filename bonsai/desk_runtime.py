@@ -32,9 +32,10 @@ from __future__ import annotations
 
 import json
 
-from . import desk_compiler, mind_store
+from . import c1 as c1_lane, desk_compiler, mind_store, mind_store
 from .desk_directives import commit_parsed_delta, expand_periphery, \
-    expand_ref, parse_reply
+    expand_ref, parse_reply, parse_reply as _parse_reply_once
+from .lazy_protocol import reassemble as _reassemble_tail
 
 
 # ── request assembly ────────────────────────────────────────────────────────
@@ -108,9 +109,12 @@ def process_reply(mind_id: str, reply: str, *, task_id: str = "",
     ask_answers: [...]} — every result bounded and inspectable; nothing here
     is ever executed as raw text (plan §2.2).
     """
+    parse_reply_text = _reassemble_tail(reply)
     if state_revision is None:
         state_revision = mind_store.revision(mind_id)
-    parsed = parse_reply(reply, state_revision=state_revision)
+    parsed = _parse_reply_once(parse_reply_text,
+                               state_revision=state_revision)
+    parsed.wire_reply = parse_reply_text
     results: list[dict] = []
     ask_answers: list[dict] = []
     expansions: list[dict] = []
@@ -169,9 +173,11 @@ def process_reply(mind_id: str, reply: str, *, task_id: str = "",
     delta_res = commit_parsed_delta(
         mind_id, parsed,
         proposed_by="model:" + (task_id or "turn"))
+    model_fingerprint = c1_lane.result_fingerprint(
+        "directive_reply", mind_id)
     return {"directives": results, "delta": delta_res,
             "expansions": expansions, "ask_answers": ask_answers,
-            "parse": parsed.summary()}
+            "parse": parsed.summary(), "model_fingerprint": model_fingerprint}
 
 
 def proposed_by_for(d: dict, task_id: str) -> str:

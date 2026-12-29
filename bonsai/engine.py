@@ -22,6 +22,16 @@ from typing import Iterator
 from . import config
 
 
+def _request_protocol_state():
+    """One immutable model/adapter/grammar identity for every request.
+
+    Imported locally so the transport can also run in a stock-text deployment
+    where the local-only C1 lane is deliberately disabled.
+    """
+    from . import c1
+    return c1.request_state()
+
+
 class EngineError(RuntimeError):
     def __init__(self, message: str, status: int = 0, body: str = ""):
         super().__init__(message)
@@ -76,7 +86,8 @@ def _headers() -> dict:
 
 
 def _payload(messages, *, tools=None, temperature=None, max_tokens=None,
-             stream: bool) -> dict:
+             stream: bool, protocol=None) -> tuple[dict, dict]:
+    state = protocol if protocol is not None else _request_protocol_state()
     body = {"messages": _pre(messages),
             "model": config.ENGINE_NAME or "bonsai",
             "stream": stream,
@@ -85,13 +96,17 @@ def _payload(messages, *, tools=None, temperature=None, max_tokens=None,
         body["max_tokens"] = int(max_tokens)
     if tools:
         body["tools"] = tools
-    return body
+    if state.get("grammar"):
+        body["grammar"] = state["grammar"]
+        body["grammar_lazy"] = bool(state.get("grammar_lazy"))
+        body["grammar_triggers"] = state.get("grammar_triggers")
+    return body, state
 
 
 def chat(messages, *, tools=None, temperature=None, max_tokens=None) -> dict:
     import httpx
-    body = _payload(messages, tools=tools, temperature=temperature,
-                    max_tokens=max_tokens, stream=False)
+    body, protocol = _payload(messages, tools=tools, temperature=temperature,
+                              max_tokens=max_tokens, stream=False)
     try:
         with httpx.Client(timeout=600.0) as client:
             r = client.post(config.ENGINE_URL.rstrip("/")
@@ -107,13 +122,32 @@ def chat(messages, *, tools=None, temperature=None, max_tokens=None) -> dict:
     msg = choice.get("message") or {}
     return {"text": msg.get("content") or "",
             "tool_calls": msg.get("tool_calls") or [],
-            "usage": data.get("usage") or {}, "model": data.get("model")}
+            "usage": data.get("usage") or {}, "model": data.get("model"),
+            "protocol": _protocol_result(protocol)}
 
 
-def stream_chat(messages, *, tools=None, temperature=None, max_tokens=None) -> Iterator[dict]:
+def _protocol_result(protocol: dict) -> dict:
+    fp = protocol.get("fingerprint") or {}
+    grammar = fp.get("grammar") or {}
+    adapter = fp.get("adapter") or {}
+    return {
+        "mode": protocol.get("mode") or "desk_turn",
+        "lazy_grammar": bool(protocol.get("grammar_lazy")),
+        "grammar_sha256": grammar.get("sha256"),
+        "adapter_sha256": adapter.get("sha256"),
+        "adapter_scale": adapter.get("scale"),
+        "model_sha256": (fp.get("model") or {}).get("sha256"),
+        "profile": fp,
+    }
+
+
+def stream_chat(messages, *, tools=None, temperature=None, max_tokens=None,
+                protocol=None) -> Iterator[dict]:
     import httpx
-    body = _payload(messages, tools=tools, temperature=temperature,
-                    max_tokens=max_tokens, stream=True)
+    body, protocol_state = _payload(
+        messages, tools=tools, temperature=temperature, max_tokens=max_tokens,
+        stream=True, protocol=protocol)
+    protocol_payload = _protocol_result(protocol_state)
     usage: dict = {}
     model_used = None
     finish = ""
@@ -172,5 +206,6 @@ def stream_chat(messages, *, tools=None, temperature=None, max_tokens=None) -> I
                                                for s in pending_calls]}
     if usage:
         yield {"type": "usage", "usage": usage}
+    yield {"type": "protocol", "state": protocol_payload}
     yield {"type": "done", "model": model_used or config.ENGINE_NAME or "",
            "finish": finish}

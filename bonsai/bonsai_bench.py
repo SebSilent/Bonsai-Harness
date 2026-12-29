@@ -33,7 +33,7 @@ from __future__ import annotations
 import hashlib
 import json
 
-from . import mind_store
+from . import c1 as c1_lane, mind_store
 
 MARK_PAD = "EP:"  # episode marker prefix; SRC/FOCUS text carries it verbatim
 
@@ -57,17 +57,29 @@ def _case(family: str, index: int, *, turns, question, answer_key,
             "state": state or {}}
 
 
-def manifest(case_set: list[dict]) -> dict:
+def manifest(case_set: list[dict], *, model_fingerprint=None) -> dict:
     """The registry entry mirroring `manifests/registry.json` (model side).
 
     `{family_id, case_count, ids, sha256}` — sha256 over the sorted
     id+turn+key content, reproducible anywhere from the same seed.
     """
     payload = json.dumps(case_set, sort_keys=True, ensure_ascii=False)
-    return {"case_count": len(case_set),
-            "ids": [c["id"] for c in case_set],
-            "families": sorted({c["family"] for c in case_set}),
-            "sha256": hashlib.sha256(payload.encode("utf-8")).hexdigest()}
+    man = {"case_count": len(case_set),
+           "ids": [c["id"] for c in case_set],
+           "families": sorted({c["family"] for c in case_set}),
+           "sha256": hashlib.sha256(payload.encode("utf-8")).hexdigest()}
+    if model_fingerprint is not None:
+        man["model_fingerprint"] = model_fingerprint
+    return man
+
+
+def result_fingerprint(kind: str = "bench") -> dict:
+    """The exact model lane for the current run, or an explicit null."""
+    from . import c1
+    try:
+        return c1.fingerprint()
+    except Exception as exc:  # noqa: BLE001 - the failure stays inspectable
+        return {"error": str(exc)}
 
 
 # ── N1: needle at scale ─────────────────────────────────────────────────────
@@ -503,7 +515,7 @@ def _sub_mind(mind_id: str, case_id: str) -> str:
 
 
 def grade_batch(mind_id: str, cases: list[dict],
-                answers: dict) -> dict:
+                answers: dict, *, model_fingerprint=None) -> dict:
     """Grade an answer set {"case-id": "model reply"} over a case set.
 
     Self-sufficient: every case is ingested and (for pipeline-typed cases)
@@ -519,11 +531,16 @@ def grade_batch(mind_id: str, cases: list[dict],
         try:
             sub = _sub_mind(mind_id, case["id"])
             ingest_case(sub, case)
-            r = evaluate(sub, case, answers.get(case["id"]) or "")
+            r = evaluate(sub, case, answers.get(case["id"]) or "",
+                         model_fingerprint=model_fingerprint)
         except Exception as exc:  # noqa: BLE001 - one bad case fails alone
             r = {"case": case["id"], "passed": False,
                  "metrics": {"error": f"{type(exc).__name__}: {exc}"}}
+            if model_fingerprint is not None:
+                r["model_fingerprint"] = model_fingerprint
         rows.append(r)
+    fingerprint = model_fingerprint if model_fingerprint is not None else \
+        c1_lane.fingerprint()
     by_family: dict = {}
     for case, r in zip(cases, rows):
         fam = case["family"]
@@ -534,7 +551,8 @@ def grade_batch(mind_id: str, cases: list[dict],
     return {"total": len(rows), "passed": passed,
             "rate": round(passed / len(rows), 4) if rows else 0.0,
             "by_family": by_family,
-            "rows": rows}
+            "rows": rows,
+            "model_fingerprint": fingerprint}
 
 
 def _citation_forms(case: dict, ek: dict) -> list[list[str]]:
@@ -562,7 +580,8 @@ def _norm(text: str) -> str:
     return " ".join(str(text or "").split()).strip().lower()
 
 
-def evaluate(mind_id: str, case: dict, answer: str) -> dict:
+def evaluate(mind_id: str, case: dict, answer: str,
+             *, model_fingerprint=None) -> dict:
     """Grade an answer against the exact keys. No model, no opinion.
 
     N1/N2: value must appear and every evidence marker must be cited.
@@ -576,6 +595,8 @@ def evaluate(mind_id: str, case: dict, answer: str) -> dict:
     ek = case["answer_key"]
     etype = ek["type"]
     out = {"case": case["id"], "passed": False, "metrics": {}}
+    if model_fingerprint is not None:
+        out["model_fingerprint"] = model_fingerprint
     if etype == "exact":
         out["passed"] = ek["value"].lower() in a
         out["metrics"]["value"] = ek["value"].lower() in a

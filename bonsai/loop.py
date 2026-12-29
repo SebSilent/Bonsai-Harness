@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import time
 
-from . import desk_runtime, mind_store, tools, tokens
+from . import c1, desk_runtime, mind_store, tools, tokens
 from .engine import EngineError, stream_chat
 
 SEVERED = "ERROR: the call was cut off mid-arguments by the output ceiling"
@@ -33,6 +33,12 @@ def run_turn(mind_id: str, task_id: str, percept: str, *, session: str,
     evidence = {"checks": [], "verified": False, "last_write": 0.0,
                 "last_write_seq": 0}
     seq = [0]
+    protocol = c1.request_state()
+    fingerprint = protocol.get("fingerprint") or {}
+    invocations: list[dict] = []
+    if memory_pointer is not None:
+        memory_pointer["model_fingerprint"] = fingerprint
+        memory_pointer["invocations"] = invocations
     schemas = tools.schemas()
     messages = [{"role": "user", "content": percept}]
     caps = {"tail_start": 1}
@@ -53,7 +59,13 @@ def run_turn(mind_id: str, task_id: str, percept: str, *, session: str,
             c["seq"] > evidence["last_write_seq"] and c["relevant"]
             and not c["is_error"] for c in evidence["checks"])
 
-    # the desk compiles once per turn; the tail rides beneath it every step
+    try:
+        fingerprint = c1.result_fingerprint("desk_turn", mind_id)
+    except Exception as exc:  # noqa: BLE001 - lane identity stays visible
+        fingerprint = {"fingerprint": None, "error": str(exc)}
+    if memory_pointer is not None:
+        memory_pointer["model_fingerprint"] = fingerprint
+        memory_pointer["invocations"] = invocations
     built = desk_runtime.build_request(mind_id, task_id, percept,
                                        window=window, tools=schemas,
                                        variant="B")
@@ -72,11 +84,13 @@ def run_turn(mind_id: str, task_id: str, percept: str, *, session: str,
         _commit_tail()
         budget_row = tokens.account_request(
             desk_msgs + tail, tools=schemas, max_tokens=1024, window=window,
-            kind="step")
+            kind="step", model_fingerprint=fingerprint)
+        invocations.append(budget_row)
         calls, step_text = [], []
         try:
             for ev in stream_chat(desk_msgs + tail, tools=schemas,
-                                  temperature=None, max_tokens=None):
+                                  temperature=None, max_tokens=None,
+                                  protocol=protocol):
                 if stop is not None and stop.is_set():
                     cancelled = True
                     break

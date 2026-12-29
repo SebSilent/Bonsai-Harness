@@ -20,7 +20,7 @@ from fastapi.responses import (HTMLResponse, JSONResponse, Response,
                                StreamingResponse)
 from fastapi.staticfiles import StaticFiles
 
-from . import (bonsai_bench, bonsai_store as store, desk_directives,
+from . import (bonsai_bench, bonsai_store as store, c1, desk_directives,
                desk_runtime, loop, mind_daemons, mind_search, mind_store,
                session_memory)
 from . import config
@@ -212,6 +212,13 @@ def build_app() -> FastAPI:
         stop = _stop_event(sid)
         stop.clear()
         pointer: dict = {}
+        # One model/adapter/grammar identity per stored turn.
+        try:
+            fingerprint = c1.result_fingerprint("desk_turn", sid)
+        except Exception as exc:  # noqa: BLE001 - lane identity stays visible
+            fingerprint = {"fingerprint": None, "error": str(exc)}
+        pointer["model_fingerprint"] = fingerprint
+        pointer["invocations"] = []
         invocations: list = []
 
         def gen():
@@ -247,6 +254,7 @@ def build_app() -> FastAPI:
                     except Exception:  # noqa: BLE001
                         pass
                     rec["updated"] = __import__("time").time()
+                    rec["model_fingerprint"] = fingerprint
                     store.save(rec)
                     # the directive seam: parse + execute (verdicts render
                     # into the NEXT desk automatically)
@@ -260,7 +268,8 @@ def build_app() -> FastAPI:
                             {"type": "notify", "level": "warn",
                              "message": f"directives failed: "
                                         f"{type(exc).__name__}"}) + "\n\n"
-            store.append_invocations(sid, invocations)
+            stored_rows = pointer.get("invocations") or invocations
+            store.append_invocations(sid, stored_rows)
             _clear_stop(sid)
             yield "data: " + json.dumps(
                 {"type": "turn_end", "session": sid}) + "\n\n"

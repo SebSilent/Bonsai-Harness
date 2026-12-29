@@ -175,7 +175,8 @@ def exact_for(model: str | None = None, text: str | None = None, *,
 
 
 def account_request(messages, *, tools=None, max_tokens=None, window=0,
-                    kind: str = "step", budget_chars: int = 0) -> dict:
+                    kind: str = "step", budget_chars: int = 0,
+                    model_fingerprint: dict | None = None) -> dict:
     """The cost of ONE model request, composed before it is sent.
 
     This is the number budget fairness is judged on (P0.2/H-003): tokens the
@@ -208,6 +209,8 @@ def account_request(messages, *, tools=None, max_tokens=None, window=0,
             if isinstance(m, dict) and m.get("role") in ("assistant", "tool")),
         "exact": exact(),
     }
+    if model_fingerprint is not None:
+        row["model_fingerprint"] = model_fingerprint
     if row["window"]:
         row["window_free"] = max(0, row["window"] - row["reserved_total"])
     return row

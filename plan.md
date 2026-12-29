@@ -20,7 +20,8 @@ old Vault communication channel for new agent messages.
 
 ### Harness
 
-- Standalone harness at Git commit `6ab0055` when this plan was created.
+- Standalone harness at Git commit `6ab0055` when this plan was created; P0 C1
+  integration starts at commit `8e7327f`.
 - 97 tests pass with:
   ```sh
   cd "/home/silent/Projects/Bonsai Harness"
@@ -30,6 +31,11 @@ old Vault communication channel for new agent messages.
   runner. Do not claim a pytest run without installing and recording that dependency.
 - Desk-driven requests, `.mind` persistence, directive parsing, evidence-checked commits,
   paging, search, daemons, parliament, and the console are present.
+- P0 C1 lazy-grammar integration is now in the code path: transport sends
+  `grammar`, `grammar_lazy`, and trigger names; the turn loop stores fingerprinted
+  invocations; directive results carry the same compact fingerprint;
+  `grade_batch()`/`manifest()` accept and record it; 12 new lazy-protocol tests
+  cover wire payloads, streaming, reassembly, parse, and fingerprints.
 - The harness currently has no C1 grammar request options or lazy-grammar trigger reassembly
   in its engine/turn path. A model-probe result is therefore not yet an end-to-end harness
   result.
@@ -155,5 +161,10 @@ lucky timing run.
 
 - Baseline established: Vault documents archived (eight files); active frozen contract retained;
   model generator's freeze-channel path updated locally; offline harness/model checks green.
-- Next action: P0 lazy-grammar transport + trigger reassembly, followed by the matched live
-  correctness matrix. No new GPU benchmark has been run as part of creating this plan.
+- P0 C1 lazy-grammar integration implemented and test-pinned:
+  `c1.py` resolves/fingerprints the base+adapter+grammar lane, `engine.py` sends
+  `grammar`/`grammar_lazy`/`grammar_triggers`, `lazy_protocol.py` restores stripped
+  opening fences before `process_reply`, and invocation/benchmark/directive stores carry
+  the compact result fingerprint. Offline harness/model checks green before commit.
+- Next action: P1 correctness matrix through the real HTTP harness (no GPU yet); then
+  stress and model-side C1.1 slices after live results.
