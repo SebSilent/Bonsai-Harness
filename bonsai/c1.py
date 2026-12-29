@@ -286,7 +286,10 @@ def result_fingerprint(kind: str = "desk_turn", mind_id: str = "") -> dict:
         record = store_fingerprint(mind_id, kind=kind) if mind_id else {
             "kind": kind, "fingerprint": fingerprint()}
     except Exception as exc:  # noqa: BLE001 - a failed lane stays visible
-        fp = (fingerprint() if enabled() else {})
+        try:
+            fp = fingerprint() if enabled() else {}
+        except Exception:
+            fp = {}
         return {
             "mode": str(kind),
             "lazy_grammar": False,
