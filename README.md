@@ -9,6 +9,12 @@ into the next desk; SAVE/PIN/DELTA go through an evidence-resolved commit
 pipeline; multi-hop search, memory daemons, parliament and the bench ride
 along.
 
+## Active coordination
+
+[`plan.md`](plan.md) is the single active plan and progress log for the harness and
+model. The Vault contract/channel are paused for agent communication; the frozen
+contract remains a read-only protocol reference. The model workspace is local-only.
+
 ## Layout
 
 - `bonsai/` — desk compiler, runtime, directives, commit pipeline, phase

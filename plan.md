@@ -1,0 +1,159 @@
+# Bonsai Harness + Model — Active Plan
+
+This is the single active coordination and progress document for the Bonsai harness and
+model work. Update the checkboxes and the progress log as work is verified; do not use the
+old Vault communication channel for new agent messages.
+
+## 0. Scope and communication
+
+- Harness repository: `/home/silent/Projects/Bonsai Harness` (GitHub `main`).
+- Model workspace: `/home/silent/Projects/LLM` (local-only for now; no remote or push).
+- The Vault's `BONSAI_DESK_V1_CONTRACT.md` and `archive/COMMUNICATION_CHANNEL.MD` are
+  **paused as agent-communication surfaces**. Do not append status, questions, or plans there.
+- The frozen Desk v1.0 contract remains a read-only technical protocol reference. Do not edit
+  it in place: its SHA-256 is bound to the datasets and manifests. Any protocol change needs a
+  new version, migration review, and explicit re-freeze decision.
+- Keep model weights, adapters, datasets, and logs out of the harness repository. Record their
+  paths and hashes here or in model-side machine-readable manifests.
+
+## 1. Verified baseline
+
+### Harness
+
+- Standalone harness at Git commit `6ab0055` when this plan was created.
+- 97 tests pass with:
+  ```sh
+  cd "/home/silent/Projects/Bonsai Harness"
+  .venv/bin/python -m unittest discover -s tests -q
+  ```
+- `pytest` is not installed in the supplied virtualenv; `unittest` is the current reproducible
+  runner. Do not claim a pytest run without installing and recording that dependency.
+- Desk-driven requests, `.mind` persistence, directive parsing, evidence-checked commits,
+  paging, search, daemons, parliament, and the console are present.
+- The harness currently has no C1 grammar request options or lazy-grammar trigger reassembly
+  in its engine/turn path. A model-probe result is therefore not yet an end-to-end harness
+  result.
+
+### Model and data
+
+- Base: `models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf`.
+- C1 adapter: `bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf`.
+  - Size: 174,135,488 bytes.
+  - SHA-256: `0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f`.
+  - PEFT configuration: LoRA rank 16, alpha 16.
+  - Served by `run_bonsai_c1.sh` using launch-time `--lora`.
+- C1v2 SFT render: 400 records, with prose before protocol blocks.
+- Offline dataset/manifest/grammar checks pass; the 60-case heldout selftest validates the
+  gold answers, **not** live model performance.
+- Stored probe evidence (fixed ten-case M-003 ladder):
+  | condition | result | interpretation |
+  |---|---:|---|
+  | stock model | 0/10 | protocol failure dominates |
+  | C1 free sampling | 1/10 | prose improved; block spelling still drifts |
+  | C1 + lazy grammar | 9/10 | one stale `base_revision` failure remains |
+- The stored six-case live C1 bench reports desk 6/6, append 4/6, compact 3/6, RAG 1/6.
+  Two desk deltas were rejected for uppercase entity-derived keys. This is promising but is
+  a partial bench, not a release-wide correctness gate.
+- `FINGERPRINT_bonsai27b.json` describes the base lane with an empty adapter list. C1 runs
+  need a separate fingerprint binding the base, adapter, scale, engine, grammar, and context.
+- `ft_train.log` is incomplete/stale (it ends during training), and `GPU_WINDOW_C1.sh` still
+  contains old adapter/data paths and hot-load assumptions. Repair provenance before retraining.
+
+## 2. P0 — make the deployed path correct before tuning
+
+- [ ] Add optional per-request grammar fields to both harness engine transport methods.
+- [ ] Enable the lazy Desk grammar only for the C1 desk lane; leave free-form chat and other
+  models unconstrained.
+- [ ] Reassemble engine-stripped `[DIRECTIVES]`/`[DELTA]` triggers before `process_reply`.
+  Cover prose-only, DELTA-only, DIRECTIVES-only, both blocks, empty turns, and streaming splits.
+- [ ] Add regression tests proving that the harness—not only `probe_desk_m003.py`—parses and
+  commits the resulting reply correctly.
+- [ ] Add a C1 fingerprint containing base GGUF hash, adapter hash/scale, engine/build flags,
+  context/KV settings, and lazy-grammar hash. Fail closed on incompatible state restoration.
+- [ ] Fix the remaining semantic/write failures: stale revision recovery and uppercase keys.
+  Prefer explicit contract/data correction or audited normalization; never hide a rejected write.
+- [ ] Repair `GPU_WINDOW_C1.sh` to reference the actual v2 dataset, exported adapter, and
+  launch-time `run_bonsai_c1.sh` flow. Save final training status, loss/metrics, package versions,
+  dataset hash, and artifact hashes for every future training run.
+
+**P0 exit gate:** the real HTTP harness path passes the protocol tests with no silent fallback,
+no false commits, and an inspectable verdict for every proposed write.
+
+## 3. P1 — reproducible evaluation and benchmarks
+
+Run one GPU job at a time. Use fixed prompts/seeds, temperature 0 for correctness, identical
+context and sampler settings, and at least three interleaved repetitions for timing. Separate
+cold-load, warm-engine, fresh-fill, and hot-cache results; never mix them in one headline number.
+
+### Required comparison matrix
+
+- [ ] Base model + ordinary transcript.
+- [ ] Base model + Desk, no grammar.
+- [ ] C1 + Desk, no grammar.
+- [ ] C1 + Desk + lazy grammar (the intended deployment).
+- [ ] Optional wire-grammar ablation, clearly labelled as a different output constraint.
+
+### Coverage
+
+- [ ] Re-run the ten-case M-003 protocol ladder through the real harness.
+- [ ] Run the 60 heldout eval cases only after configuration and thresholds are frozen. Add a
+  lazy-grammar mode to the eval runner rather than substituting the blocks-only wire grammar.
+- [ ] Run all BonsaiBench families and horizons. The current standard `build_suite()` emits six
+  cases across N1/N2/N3/N7/N8; N4 has a separate helper, and N5/N6 need explicit live runners.
+- [ ] Include the existing long-flood task and the 1M-archive compiler test as separate scale
+  evidence, not as substitutes for model quality evaluation.
+
+### Record per run
+
+- Task success, exact value and citation correctness.
+- Directive syntax rate, delta acceptance/rejection by reason, false-write count, and recovery.
+- Memory-request precision/recall, liquidation recovery, and abstention/confabulation.
+- Prompt/completion tokens, calls, TTFT, prefill/decode throughput, end-to-end latency.
+- VRAM/RAM, load time, MTP acceptance, adapter overhead, and artifact sizes.
+- Git commit, model/adapter/grammar hashes, engine flags, seed, prompt-set hash, and timestamp.
+
+**Promotion gate:** no false commits or unexplained rejected valid writes; no heldout regression;
+and a measured improvement over the matched base/Desk control. Do not select a champion from one
+lucky timing run.
+
+## 4. P2 — stress, reliability, and isolation
+
+- [ ] Long sessions beyond the 16k working window: repeated paging, supersession, duplicate
+  writes, stale revisions, malformed fences, and missing evidence.
+- [ ] Liquidation and recovery at every phase; verify that post-liquidation requests contain no
+  historical transcript replay.
+- [ ] Client disconnect, cancellation, process kill, and restart during prefill, streaming,
+  tool execution, commit, and daemon work; verify idempotent recovery and integrity checks.
+- [ ] Multiple simultaneous sessions and writers: session isolation, revision conflicts,
+  backpressure, and no cross-session memory leakage. Keep GPU timing runs serial.
+- [ ] Corrupt/missing SQLite rows and blobs, disk-full/permission failures, oversized inputs,
+  output ceilings, and daemon restart/idempotence.
+- [ ] Adversarial memory text and prompt injection attempting to invent evidence, override the
+  contract, or trigger unauthorized tools/writes.
+- [ ] A sustained soak run with periodic integrity checks and resource/latency percentiles.
+
+## 5. P3 — model improvement after measurement
+
+- [ ] Build the next C1 training slice from observed P0/P1 errors, using new train/dev families;
+  do not train on heldout cases or tune against them.
+- [ ] Evaluate C1.1 against the identical frozen matrix before replacing the deployed adapter;
+  keep the current adapter and hashes rollbackable.
+- [ ] Consider C2/amnesiac training only after the C1 desk path is correct and measured.
+- [ ] Defer gist tokens, RMT/Beacon, TTT, KV composition, and other neural-memory lanes until a
+  measured harness/model limitation justifies one. LoRA protocol training is not learned memory.
+
+## 6. Operating procedure
+
+1. Update this plan with the intended change and the evidence that will prove it.
+2. Run offline checks before requesting a GPU window.
+3. Record raw benchmark outputs outside Git; link their paths and hashes in the progress log.
+4. Keep harness commits small and push them to `main`. Keep the model workspace local-only until
+   the operator explicitly supplies a remote and a repository strategy.
+5. Do not edit the frozen Vault contract or append to the archived communication channel.
+
+## Progress log
+
+- Baseline established: Vault documents archived (eight files); active frozen contract retained;
+  model generator's freeze-channel path updated locally; offline harness/model checks green.
+- Next action: P0 lazy-grammar transport + trigger reassembly, followed by the matched live
+  correctness matrix. No new GPU benchmark has been run as part of creating this plan.
