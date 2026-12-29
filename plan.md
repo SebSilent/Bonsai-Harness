@@ -196,5 +196,13 @@ lucky timing run.
   and writes a side-car provenance JSON; stale `ft_train.log` is explicitly
   marked as a pre-v2 partial log. CPU-only checks (`bash -n` and
   `check_datasets.py`) remain green. No GPU-window step was run.
+- P1 real HTTP harness matrix started: two conditions already ran through the live
+  engine at `http://127.0.0.1:8080` (model + adapter pinned to the C1 lane):
+  **C1 + Desk, no grammar = 1/10 protocol cases**, and
+  **C1 + Desk + lazy grammar = 8/10 protocol cases**. Probe reports are
+  `probes/out/p1_m003_c1_no_grammar.json` and `probes/out/p1_m003_c1_lazy_grammar.json`.
+  The served model is the same base + adapter pair; the C1 lane fingerprint is
+  base `e0fc5f3d47b9c926…`, adapter `0bd65568117fe204…`, lazy grammar
+  `2f4ce7b4636abeb…`.
 - Next action: P1 correctness matrix through the real HTTP harness (no GPU yet); then
   stress and model-side C1.1 slices after live results.
