@@ -166,5 +166,9 @@ lucky timing run.
   `grammar`/`grammar_lazy`/`grammar_triggers`, `lazy_protocol.py` restores stripped
   opening fences before `process_reply`, and invocation/benchmark/directive stores carry
   the compact result fingerprint. Offline harness/model checks green before commit.
+- Additional P0 hardening committed at `920fc96`: if the C1 lane's base model is missing,
+  `result_fingerprint()` still records the failed lane as a compact, inspectable result
+  rather than raising a second exception while constructing the error record.
+- Full unittest suite is green at the committed P0 state: 109/109 tests.
 - Next action: P1 correctness matrix through the real HTTP harness (no GPU yet); then
   stress and model-side C1.1 slices after live results.
