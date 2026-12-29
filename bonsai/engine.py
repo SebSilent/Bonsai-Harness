@@ -137,6 +137,7 @@ def _protocol_result(protocol: dict) -> dict:
         "adapter_sha256": adapter.get("sha256"),
         "adapter_scale": adapter.get("scale"),
         "model_sha256": (fp.get("model") or {}).get("sha256"),
+        "served": protocol.get("served") or {},
         "profile": fp,
     }
 

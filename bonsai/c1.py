@@ -15,7 +15,9 @@ import threading
 from contextlib import contextmanager
 from pathlib import Path
 
-from . import mind_store
+from contextlib import contextmanager
+
+from . import config, mind_store
 
 # Local-only model lane (P0). Overrides keep bench runs honest, but the defaults
 # match the workspace this harness currently deploys from.
@@ -41,6 +43,11 @@ _FINGERPRINT: dict[tuple | None, dict] = {}
 def enabled() -> bool:
     """Whether the desk lane sends lazy grammar and carries the C1 fingerprint."""
     raw = os.environ.get("BONSAI_C1_LAZY", "1")
+    return raw.strip().lower() not in ("0", "off", "false", "no", "")
+
+
+def _served_pin_enabled() -> bool:
+    raw = os.environ.get("BONSAI_C1_SERVED_PIN", "1")
     return raw.strip().lower() not in ("0", "off", "false", "no", "")
 
 
@@ -224,16 +231,108 @@ def read_grammar() -> str:
     return _grammar_path().read_text(encoding="utf-8")
 
 
-def request_state(mode: str = "desk_turn") -> dict:
-    """Per-request identity, payload state and fingerprint in one step."""
+def engine_root() -> str:
+    """The engine's root URL, without the OpenAI-compatible ``/v1`` suffix."""
+    url = str(config.ENGINE_URL).rstrip("/")
+    for suffix in ("/chat/completions", "/v1", "/"):
+        if url.endswith(suffix):
+            url = url[:-len(suffix)]
+    return url
+
+
+def _http_json(path: str):
+    """A small GET probe; HTTP failures return ``None`` (fail closed)."""
+    import httpx
+    try:
+        with httpx.Client(timeout=2.0) as client:
+            r = client.get(f"{engine_root()}{path}")
+            if r.status_code >= 400:
+                return None
+            return r.json()
+    except (httpx.HTTPError, json.JSONDecodeError):
+        return None
+
+
+def _same_path(actual: str, expected: Path) -> bool:
+    return bool(actual) and Path(actual).expanduser().resolve() == \
+        expected.expanduser().resolve()
+
+
+@contextmanager
+def served_pin(on: bool):
+    """Temporarily turn a live engine identity check on/off (tests/offline)."""
+    key = "BONSAI_C1_SERVED_PIN"
+    old = os.environ.get(key)
+    os.environ[key] = "1" if on else "0"
+    try:
+        yield
+    finally:
+        if old is None:
+            os.environ.pop(key, None)
+        else:
+            os.environ[key] = old
+
+
+def served_identity() -> dict:
+    """Read the engine's actual base model and adapter path."""
+    props = _http_json("/props") or {}
+    adapters = _http_json("/lora-adapters") or []
+    if isinstance(adapters, dict):
+        adapters = adapters.get("adapters") or adapters.get("data") or []
+    if not isinstance(props, dict) or not isinstance(adapters, list):
+        props = props if isinstance(props, dict) else {}
+        adapters = adapters if isinstance(adapters, list) else []
+    model = (props.get("model_path") or props.get("model") or
+             props.get("model_name") or "")
+    return {"props": props, "adapters": adapters, "model": model}
+
+
+def served_matches() -> dict:
+    """The one immutable engine serving the exact C1 base + adapter.
+
+    Fail-closed: an unmatched model or adapter turns the lazy grammar off.
+    """
+    identity = served_identity()
+    actual_model = str(identity.get("model") or "")
+    expected_model = _model_path()
+    adapters = identity.get("adapters") or []
+    expected_adapter = _adapter_path()
+    model_ok = _same_path(actual_model, expected_model)
+    adapter_ok = any(
+        isinstance(row, dict) and _same_path(str(row.get("path") or ""), expected_adapter) and
+        abs(float(row.get("scale") or ADAPTER_SCALE) - ADAPTER_SCALE) <= 1e-12
+        for row in adapters)
+    return {"ok": bool(model_ok and adapter_ok),
+            "model_ok": model_ok, "adapter_ok": adapter_ok,
+            "props": identity.get("props") or {},
+            "adapters": adapters}
+
+
+def request_state(mode: str = "desk_turn", *, pin: bool | None = None) -> dict:
+    """Per-request identity, payload state and fingerprint in one step.
+
+    When ``pin`` is true (or the default served-pin check is enabled), a lazy
+    grammar is only sent when the running server really answers from the exact
+    C1 base model and C1 adapter.
+    """
     fp = fingerprint()
     active = enabled()
+    if active:
+        wanted = bool(pin) if pin is not None else _served_pin_enabled()
+        if wanted:
+            pin_state = served_matches()
+            active = bool(pin_state["ok"])
+        else:
+            pin_state = {"ok": True, "checked": False, "reason": "pin disabled"}
+    else:
+        pin_state = {"ok": True, "checked": False, "reason": "lane disabled"}
     return {
         "mode": str(mode),
         "grammar": read_grammar() if active else None,
         "grammar_lazy": active,
         "grammar_triggers": list(_TRIGGERS) if active else None,
         "fingerprint": fp,
+        "served": pin_state,
         "adapter_sha256": (fp.get("adapter") or {}).get("sha256"),
         "grammar_sha256": (fp.get("grammar") or {}).get("sha256"),
     }

@@ -38,9 +38,10 @@ class LazyProtocolTest(unittest.TestCase):
 
     @contextmanager
     def _lane(self):
-        # Each context manager resets the same cache; nesting is safe.
-        with c1.model_path(self.base), c1.adapter_path(self.adapter), \
-                c1.grammar_path(self.grammar):
+        # Served-model pinning is tested separately over HTTP; offline lanes
+        # explicitly opt out so they can hash local artifacts with no server.
+        with c1.served_pin(False), c1.model_path(self.base), \
+                c1.adapter_path(self.adapter), c1.grammar_path(self.grammar):
             yield
 
     def test_strip_delta_restores_opening_fence_for_parse(self):
@@ -87,8 +88,7 @@ class LazyProtocolTest(unittest.TestCase):
                          "no closing fence means no invented fence")
 
     def test_fingerprint_names_model_adapter_and_grammar(self):
-        with c1.model_path(self.base), c1.adapter_path(self.adapter), \
-                c1.grammar_path(self.grammar):
+        with self._lane():
             fp = c1.fingerprint()
             state = c1.request_state("stored_result")
         self.assertEqual(fp["profile"], "bonsai-c1")
@@ -133,8 +133,7 @@ class LazyProtocolTest(unittest.TestCase):
         self.assertEqual(man["model_fingerprint"], fp)
 
     def test_fingerprint_is_stored_with_the_mind(self):
-        with c1.model_path(self.base), c1.adapter_path(self.adapter), \
-                c1.grammar_path(self.grammar):
+        with self._lane():
             stored = c1.store_fingerprint(self.mind, kind="desk_turn")
             read = c1.read_stored_fingerprint(self.mind)
         self.assertTrue(stored["fingerprint_id"].startswith("fp-"))
@@ -165,12 +164,22 @@ class LazyProtocolEngineTest(unittest.TestCase):
         self.base.write_bytes(b"base-weights")
         self.adapter.write_bytes(b"adapter")
         self.grammar.write_text("root ::= \"ok\"\n", encoding="utf-8")
+        self.served_model = str(self.base)
+        self.served_adapter = str(self.adapter)
 
     def _fake_app(self):
         from fastapi import FastAPI, Request
         from fastapi.responses import JSONResponse, StreamingResponse
         app = FastAPI()
         parent = self
+
+        @app.get("/props")
+        async def props():
+            return {"model_path": parent.served_model}
+
+        @app.get("/lora-adapters")
+        async def lora():
+            return [{"id": 0, "path": parent.served_adapter, "scale": 1.0}]
 
         @app.post("/v1/chat/completions")
         async def chat(req: Request):
@@ -234,6 +243,42 @@ class LazyProtocolEngineTest(unittest.TestCase):
                          c1._file_sha256(self.grammar))
         self.assertTrue(out["protocol"]["profile"]["adapter"]["path"])
 
+    def test_served_model_matches_leave_grammar_on(self):
+        self._streaming = False
+        with self._lane(), c1.served_pin(True), self._profile_url():
+            out = engine.chat([{"role": "system", "content": "desk"},
+                               {"role": "user", "content": "go"}])
+        self.assertTrue(self._request["grammar_lazy"])
+        self.assertIn("root ::=", self._request["grammar"])
+        self.assertEqual(out["protocol"]["served"]["ok"], True)
+        self.assertEqual(out["protocol"]["served"]["model_ok"], True)
+        self.assertEqual(out["protocol"]["served"]["adapter_ok"], True)
+
+    def test_served_model_mismatch_disables_grammar(self):
+        self._streaming = False
+        self.served_model = "wrong.gguf"
+        with self._lane(), c1.served_pin(True), self._profile_url():
+            out = engine.chat([{"role": "system", "content": "desk"},
+                               {"role": "user", "content": "go"}])
+        self.assertNotIn("grammar_lazy", self._request)
+        self.assertNotIn("grammar", self._request)
+        self.assertEqual(out["protocol"]["lazy_grammar"], False)
+        self.assertEqual(out["protocol"]["served"]["ok"], False)
+        self.assertEqual(out["protocol"]["served"]["model_ok"], False)
+        self.assertEqual(out["protocol"]["served"]["adapter_ok"], True)
+
+    def test_served_adapter_mismatch_disables_grammar(self):
+        self._streaming = False
+        self.served_adapter = "wrong.gguf"
+        with self._lane(), c1.served_pin(True), self._profile_url():
+            out = engine.chat([{"role": "system", "content": "desk"},
+                               {"role": "user", "content": "go"}])
+        self.assertNotIn("grammar_lazy", self._request)
+        self.assertNotIn("grammar", self._request)
+        self.assertEqual(out["protocol"]["served"]["ok"], False)
+        self.assertEqual(out["protocol"]["served"]["model_ok"], True)
+        self.assertEqual(out["protocol"]["served"]["adapter_ok"], False)
+
     def test_streaming_chunks_and_protocol_event_are_complete(self):
         self._streaming = True
         with self._lane():
@@ -260,8 +305,10 @@ class LazyProtocolEngineTest(unittest.TestCase):
 
     @contextmanager
     def _lane(self):
-        with c1.model_path(self.base), c1.adapter_path(self.adapter), \
-                c1.grammar_path(self.grammar):
+        # These tests exercise the transport itself; served-model matching is
+        # tested separately with real HTTP probes below.
+        with c1.served_pin(False), c1.model_path(self.base), \
+                c1.adapter_path(self.adapter), c1.grammar_path(self.grammar):
             yield
 
     def test_turn_invocation_rows_carry_the_model_fingerprint(self):

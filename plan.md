@@ -170,6 +170,11 @@ lucky timing run.
   `result_fingerprint()` still records the failed lane as a compact, inspectable result
   rather than raising a second exception while constructing the error record.
 - Full unittest suite is green at the committed P0 state: 109/109 tests.
+- P0 served-model pinning added at the protocol seam: the harness now probes
+  the actual `/props` model and `/lora-adapters` adapter and sends the lazy
+  grammar only when both exactly match the configured C1 lane; engine results
+  carry the `served` verdict. Offline tests opt out only to hash local
+  artifacts. 118/118 tests green. No GPU work.
 - P0 uppercase-key repair added at the protocol seam: parser now accepts the
   exact deterministic lowercase form for the known C1 failure while counting
   `bad_key_case` as a strict parse violation; normalized keys are stored in
