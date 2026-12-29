@@ -99,15 +99,48 @@ def pending_expansions(mind_id: str) -> list:
 
 # ── directive execution (bounded; verdicts render into the next desk) ──────
 _ASK_MAX = 6
+_STALE_DELTA_REPAIR_KEY = "desk.stale_delta"
+
+
+def schedule_stale_repair(mind_id: str, parsed, rejection: dict,
+                          state_revision: int) -> dict:
+    """Persist an actionable recovery instruction after a stale delta.
+
+    Recovery is not a silent rebase. The original proposal is never applied;
+    the next desk sees the current revision and the model must re-propose
+    against it while reusing its own ops/evidence. This turns a counted
+    contract violation into a bounded recovery path.
+    """
+    if not isinstance(rejection, dict) or \
+            rejection.get("reason") != "stale_revision":
+        return {"ok": False, "reason": rejection.get("reason")}
+    delta = parsed.delta if parsed.delta is not None else {}
+    current = mind_store.revision(mind_id)
+    rid = rejection.get("reject_id") or rejection.get("detail") or "unnumbered"
+    instruction = (f"re-propose the rejected delta {rid} with "
+                   f"base_revision={current}; reuse the same ops and evidence "
+                   "from the [DELTA] body, and do not use a body-text "
+                   "revision.")
+    mind_store.scratch_set(mind_id, _STALE_DELTA_REPAIR_KEY, instruction)
+    return {
+        "ok": True,
+        "reject_id": rid,
+        "attempted_base_revision": int(
+            delta.get("base_revision", state_revision)
+            if isinstance(delta, dict) else state_revision),
+        "base_revision": current,
+        "ops_count": len(delta.get("ops") or []),
+        "evidence_count": len(delta.get("evidence") or []),
+        "instruction": instruction,
+    }
 
 
 def process_reply(mind_id: str, reply: str, *, task_id: str = "",
                   state_revision: int | None = None) -> dict:
     """Parse the final reply and execute its directives + delta.
 
-    Returns {directives: [...results], delta: {verdict}, expansions: [...],
-    ask_answers: [...]} — every result bounded and inspectable; nothing here
-    is ever executed as raw text (plan §2.2).
+    Returns {directives, delta, expansions, ask_answers, parse,
+    stale_repair, model_fingerprint}. Nothing executes as raw text (§2.2).
     """
     parse_reply_text = _reassemble_tail(reply)
     if state_revision is None:
@@ -173,11 +206,14 @@ def process_reply(mind_id: str, reply: str, *, task_id: str = "",
     delta_res = commit_parsed_delta(
         mind_id, parsed,
         proposed_by="model:" + (task_id or "turn"))
+    stale_repair = schedule_stale_repair(
+        mind_id, parsed, delta_res, state_revision)
     model_fingerprint = c1_lane.result_fingerprint(
         "directive_reply", mind_id)
     return {"directives": results, "delta": delta_res,
             "expansions": expansions, "ask_answers": ask_answers,
-            "parse": parsed.summary(), "model_fingerprint": model_fingerprint}
+            "parse": parsed.summary(), "stale_repair": stale_repair,
+            "model_fingerprint": model_fingerprint}
 
 
 def proposed_by_for(d: dict, task_id: str) -> str:

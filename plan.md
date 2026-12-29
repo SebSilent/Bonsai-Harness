@@ -170,5 +170,10 @@ lucky timing run.
   `result_fingerprint()` still records the failed lane as a compact, inspectable result
   rather than raising a second exception while constructing the error record.
 - Full unittest suite is green at the committed P0 state: 109/109 tests.
+- P0 stale-revision recovery is closed in the harness: a stale base remains
+  a durable rejection, is never silently rebased, and `desk_runtime`
+  schedules an inspectable `desk.stale_delta` SCRATCH repair note with the
+  current revision while reusing the proposal's ops/evidence. Pinned by
+  three protocol-repair tests. 112/112 tests green. No GPU work.
 - Next action: P1 correctness matrix through the real HTTP harness (no GPU yet); then
   stress and model-side C1.1 slices after live results.
