@@ -185,5 +185,16 @@ lucky timing run.
   schedules an inspectable `desk.stale_delta` SCRATCH repair note with the
   current revision while reusing the proposal's ops/evidence. Pinned by
   three protocol-repair tests. 112/112 tests green. No GPU work.
+- Additional P0 protocol-repair item: served-model pinning is implemented. The
+  harness now probes the engine and sends the lazy grammar only when the served
+  base model and adapter exactly match the C1 lane. Pinned by three tests.
+- Full unittest suite is green at the committed P0 state: 118/118 tests.
+- GPU_WINDOW_C1.sh provenance repaired at file level only: the runbook now points
+  to C1v2 (400 records) plus the v2 manifest, the deployed adapter
+  (`ft_base-lora-q8_0.gguf`, 174135488 bytes, `0bd65568117fe204…`), and the
+  launch-time `run_bonsai_c1.sh` serving path. It uses timestamped probe outputs
+  and writes a side-car provenance JSON; stale `ft_train.log` is explicitly
+  marked as a pre-v2 partial log. CPU-only checks (`bash -n` and
+  `check_datasets.py`) remain green. No GPU-window step was run.
 - Next action: P1 correctness matrix through the real HTTP harness (no GPU yet); then
   stress and model-side C1.1 slices after live results.
