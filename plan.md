@@ -212,5 +212,7 @@ lucky timing run.
     same grammar.
   - No false commits were recorded; the matrix remains partial and should not be
     promoted as the release gate yet.
-- Next action: P1 correctness matrix through the real HTTP harness (no GPU yet); then
-  stress and model-side C1.1 slices after live results.
+- Engine state after the partial matrix: `run_bonsai.sh` is still live on
+  **:8081** (base lane, no adapter); the earlier C1 engine on **:8080** is
+  stopped. Both engines were live one at a time, never concurrently. Harness
+  tree is clean at the committed matrix state.
