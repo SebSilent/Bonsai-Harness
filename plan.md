@@ -196,13 +196,21 @@ lucky timing run.
   and writes a side-car provenance JSON; stale `ft_train.log` is explicitly
   marked as a pre-v2 partial log. CPU-only checks (`bash -n` and
   `check_datasets.py`) remain green. No GPU-window step was run.
-- P1 real HTTP harness matrix started: two conditions already ran through the live
-  engine at `http://127.0.0.1:8080` (model + adapter pinned to the C1 lane):
-  **C1 + Desk, no grammar = 1/10 protocol cases**, and
-  **C1 + Desk + lazy grammar = 8/10 protocol cases**. Probe reports are
-  `probes/out/p1_m003_c1_no_grammar.json` and `probes/out/p1_m003_c1_lazy_grammar.json`.
-  The served model is the same base + adapter pair; the C1 lane fingerprint is
-  base `e0fc5f3d47b9c926…`, adapter `0bd65568117fe204…`, lazy grammar
-  `2f4ce7b4636abeb…`.
+- P1 real HTTP harness matrix: partial results through the live engine.
+  - **C1 lane + Desk** (`:8080`, base+adapter pinned):
+    no grammar **1/10**, lazy grammar **8/10** protocol cases. Reports:
+    `probes/out/p1_m003_c1_no_grammar.json`, `p1_m003_c1_lazy_grammar.json`.
+  - **Base lane + Desk** (`:8081`, base only, no adapter):
+    no grammar **0/10**, lazy grammar **6/10**, wire grammar **4/10**
+    protocol cases. Reports:
+    `probes/out/p1_m003_base_no_grammar.json`, `p1_m003_base_lazy_grammar.json`,
+    `p1_m003_base_wire_grammar.json`.
+  - The same fixed 10-case protocol ladder is used. The live lane fingerprints
+    are base `e0fc5f3d47b9c926…`, C1 adapter `0bd65568117fe204…`, lazy grammar
+    `2f4ce7b4636abeb…`. The base lane ran on port 8081 and has no adapter;
+    this is why base+Desk+lazy grammar is lower than the C1 lane under the
+    same grammar.
+  - No false commits were recorded; the matrix remains partial and should not be
+    promoted as the release gate yet.
 - Next action: P1 correctness matrix through the real HTTP harness (no GPU yet); then
   stress and model-side C1.1 slices after live results.
