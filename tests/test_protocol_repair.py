@@ -102,5 +102,47 @@ class DeskRuntimeProtocolRepairTest(unittest.TestCase):
         self.assertIn(f"base_revision={current}", scratch)
 
 
+    def test_uppercase_entity_keys_are_pinned_for_repair_then_audit(self):
+        mind_store.record_event(self.mind, ext_id="auth.note",
+                                role="user", text="a note with evidence")
+        r = desk_runtime.process_reply(
+            self.mind,
+            "[DIRECTIVES]\nPIN Lumen KIND fact VALUE 9\n[/DIRECTIVES]")
+        row = r["directives"][0]
+        self.assertTrue(row["ok"], row)
+        self.assertEqual(mind_store.ledger_get(self.mind, "save.lumen"),
+                         None)
+        pins = mind_store.get_pins(self.mind)
+        self.assertEqual([p["key"] for p in pins], ["lumen"])
+        self.assertEqual(pins[0]["value"], "9")
+        self.assertEqual(r["key_repair"]["ok"], True)
+        self.assertEqual(r["key_repair"]["changed"], 1)
+        with mind_store._Conn(self.mind) as con:
+            persisted = con.execute(
+                "SELECT value FROM scratch WHERE key=?",
+                (desk_runtime._UPPERCASE_KEY_REPAIR_KEY,)).fetchone()["value"]
+        self.assertIn("Lumen→lumen", persisted)
+
+    def test_uppercase_delta_keys_are_normalized_not_silently_fixed(self):
+        r = desk_runtime.process_reply(
+            self.mind,
+            '[DELTA]\n{"base_revision":"0","ops":[{"op":"save","key":'
+            '"AuthService.engine","tier":"L2","body":"x"}]}\n[/DELTA]')
+        self.assertTrue(r["delta"]["ok"], r["delta"])
+        self.assertTrue(any(v["code"] == "bad_key_case"
+                            for v in r["parse"]["violations"]))
+        self.assertEqual(mind_store.ledger_get(
+            self.mind, "save.authservice.engine")["value"], "x")
+        self.assertEqual(r["key_repair"]["changed"], 1)
+
+    def test_uppercase_delta_rejection_is_visible_not_hidden(self):
+        p = desk_directives.parse_reply(
+            '[DELTA]\n{"base_revision":"0","ops":[{"op":"save","key":"Bad",'
+            '"tier":"L2","body":"x"}]}\n[/DELTA]')
+        self.assertFalse(p.strict_ok)
+        self.assertTrue(any(v["code"] == "bad_key_case"
+                            for v in p.violations))
+
+
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()

@@ -31,8 +31,9 @@ desk-substituted-for-capsule swap).
 from __future__ import annotations
 
 import json
+import re
 
-from . import c1 as c1_lane, desk_compiler, mind_store, mind_store
+from . import c1 as c1_lane, desk_compiler, mind_store
 from .desk_directives import commit_parsed_delta, expand_periphery, \
     expand_ref, parse_reply, parse_reply as _parse_reply_once
 from .lazy_protocol import reassemble as _reassemble_tail
@@ -100,6 +101,43 @@ def pending_expansions(mind_id: str) -> list:
 # ── directive execution (bounded; verdicts render into the next desk) ──────
 _ASK_MAX = 6
 _STALE_DELTA_REPAIR_KEY = "desk.stale_delta"
+_UPPERCASE_KEY_REPAIR_KEY = "desk.uppercase_keys"
+
+
+def _lowercase_slug_key(raw: str) -> str:
+    """The exact §1 lowercase slug for a model-proposed key."""
+    raw = str(raw or "").strip()
+    return re.sub(r"[^a-z0-9]+", "-", raw.lower()).replace("_", "-")\
+        .replace(".", "-").strip("-")
+
+
+def normalize_key_case(parsed) -> list[dict]:
+    """Apply the exact lowercase-key repair once, with an audit row.
+
+    The contract's closed grammar is not loosened. This is an audited
+    deterministic repair for the one class C1 actually produced live:
+    entity names copied verbatim into keys ("Lumen" -> "lumen"). Duplicate
+    normalized keys are still rejected later.
+    """
+    # The parser owns the deterministic key-case repair and counts it as a
+    # strict parse violation. The desk lane surfaces and audits it before the
+    # commit lands so it can never be mistaken for a silent grammar fix.
+    return list(getattr(parsed, "key_repairs", []) or [])
+
+
+def schedule_key_repair(mind_id: str, repairs: list[dict]) -> dict:
+    """Report a key-case repair in SCRATCH when the model used an entity key.
+
+    The result is kept visible; the commit itself is the audited repair.
+    """
+    if not repairs:
+        return {"ok": False, "changed": 0}
+    items = "; ".join(
+        f"{r['original_key']}→{r['normalized_key']}" for r in repairs)
+    instruction = (f"use lowercase key slugs for any model-proposed key; the "
+                   f"accepted deterministic repairs were: {items}")
+    mind_store.scratch_set(mind_id, _UPPERCASE_KEY_REPAIR_KEY, instruction)
+    return {"ok": True, "changed": len(repairs), "instruction": instruction}
 
 
 def schedule_stale_repair(mind_id: str, parsed, rejection: dict,
@@ -140,7 +178,8 @@ def process_reply(mind_id: str, reply: str, *, task_id: str = "",
     """Parse the final reply and execute its directives + delta.
 
     Returns {directives, delta, expansions, ask_answers, parse,
-    stale_repair, model_fingerprint}. Nothing executes as raw text (§2.2).
+    stale_repair, key_repair, model_fingerprint}. Nothing executes as raw
+    text (§2.2).
     """
     parse_reply_text = _reassemble_tail(reply)
     if state_revision is None:
@@ -148,6 +187,7 @@ def process_reply(mind_id: str, reply: str, *, task_id: str = "",
     parsed = _parse_reply_once(parse_reply_text,
                                state_revision=state_revision)
     parsed.wire_reply = parse_reply_text
+    key_repair_rows = normalize_key_case(parsed)
     results: list[dict] = []
     ask_answers: list[dict] = []
     expansions: list[dict] = []
@@ -208,11 +248,13 @@ def process_reply(mind_id: str, reply: str, *, task_id: str = "",
         proposed_by="model:" + (task_id or "turn"))
     stale_repair = schedule_stale_repair(
         mind_id, parsed, delta_res, state_revision)
+    key_repair = schedule_key_repair(mind_id, key_repair_rows)
     model_fingerprint = c1_lane.result_fingerprint(
         "directive_reply", mind_id)
     return {"directives": results, "delta": delta_res,
             "expansions": expansions, "ask_answers": ask_answers,
             "parse": parsed.summary(), "stale_repair": stale_repair,
+            "key_repair": key_repair,
             "model_fingerprint": model_fingerprint}
 
 

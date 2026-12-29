@@ -50,7 +50,7 @@ _VIOLATIONS = ("unclosed_fence", "unknown_verb", "invalid_syntax",
                "bad_depth", "bad_filter", "wrong_base_revision",
                "duplicate_directive", "invalid_op", "unknown_ref",
                "duplicate_key", "invalid_delta_json", "empty_delta_ops",
-               "bad_evidence")
+               "bad_evidence", "bad_key_case")
 VIOLATIONS = tuple(_VIOLATIONS)
 
 MAX_DIRECTIVES = 24
@@ -79,6 +79,7 @@ class Parsed:
         self.delta: dict | None = None
         self.violations: list[dict] = []
         self.tolerant_directives: list[dict] = []
+        self.key_repairs: list[dict] = []
         self.counts = {"blocks": 0, "directive_lines": 0, "accepted": 0,
                        "tolerant": 0, "violations": 0}
 
@@ -203,26 +204,29 @@ def _parse_directive(parsed: Parsed, line: str, tolerant: bool = False) -> dict 
                 return None
             out.update({"ref": rest})
         elif verb == "SAVE":
-            m2 = re.match(rf"^({DELTA_KEY})\s+TIER\s+(L[123])\s+BODY\s+(.+)$",
-                          rest)
+            m2 = re.match(rf"^([A-Za-z][A-Za-z0-9_.-]*)\s+TIER\s+(L[123])"
+                          r"\s+BODY\s+(.+)$", rest)
             if not m2:
                 raise ValueError("expected `[key] TIER L1|L2|L3 BODY <text>`")
-            key, tier, body = m2.group(1), m2.group(2), m2.group(3)
+            key = _normalize_key(parsed, m2.group(1), line)
+            tier, body = m2.group(2), m2.group(3)
             if not (1 <= len(body) <= 2000) or "\n" in body:
                 raise ValueError("BODY is 1..2000 chars, no newlines")
             out.update({"key": key, "tier": tier, "body": body})
         elif verb == "PIN":
-            m2 = re.match(rf"^({DELTA_KEY})\s+KIND\s+(\w+)\s+VALUE\s+(.+)$", rest)
+            m2 = re.match(rf"^([A-Za-z][A-Za-z0-9_.-]*)\s+KIND\s+(\w+)"
+                          r"\s+VALUE\s+(.+)$", rest)
             if not m2:
                 raise ValueError("expected `[key] KIND <kind> VALUE <text>`")
-            key, kind, value = m2.group(1), m2.group(2), m2.group(3)
+            key, kind, value = (m2.group(1), m2.group(2), m2.group(3))
             if kind not in PIN_KINDS:
                 _viol(parsed, "bad_kind", kind[:40], line)
                 return None
             if len(value) > 200:
                 _viol(parsed, "too_large", f"PIN VALUE {len(value)} > 200", line)
                 return None
-            out.update({"key": key, "kind": kind, "value": value})
+            out.update({"key": _normalize_key(parsed, key, line),
+                        "kind": kind, "value": value})
         elif verb == "ASK":
             if not rest:
                 raise ValueError("expected `ASK <query>`")
@@ -237,6 +241,23 @@ def _parse_directive(parsed: Parsed, line: str, tolerant: bool = False) -> dict 
         _viol(parsed, "invalid_syntax", str(exc), line)
         return None
     return out
+
+
+def _normalize_key(parsed: Parsed, raw: str, line: str = "") -> str:
+    """A model-proposed key's contract form, with the case repair counted.
+
+    The live C1 failure was an entity name copied into the key verbatim
+    ("Lumen" -> "lumen"). We repair that one deterministic class here, but
+    always count it as a parse-law violation. That keeps the write visible
+    and prevents the failure from silently becoming good grammar.
+    """
+    fixed = raw.lower()
+    if fixed != raw:
+        _viol(parsed, "bad_key_case",
+              f"key `{raw}` normalized to `{fixed}`", line)
+        parsed.key_repairs.append({"original_key": raw,
+                                   "normalized_key": fixed})
+    return fixed
 
 
 def _parse_delta(parsed: Parsed, lines: list[str], state_revision: int,
@@ -282,7 +303,12 @@ def _parse_delta(parsed: Parsed, lines: list[str], state_revision: int,
             _viol(parsed, "invalid_op", f"unknown op `{str(kind)[:40]}`")
             continue
         key = op.get("key")
-        if not isinstance(key, str) or not re.fullmatch(DELTA_KEY, key):
+        if isinstance(key, str) and re.fullmatch(
+                r"[A-Za-z][A-Za-z0-9_.-]*", key, re.I):
+            key = _normalize_key(parsed, key)
+        else:
+            key = None
+        if key is None or not re.fullmatch(DELTA_KEY, key):
             _viol(parsed, "invalid_op", f"bad key `{str(key)[:60]}`")
             continue
         if key in seen_keys:
@@ -290,6 +316,7 @@ def _parse_delta(parsed: Parsed, lines: list[str], state_revision: int,
             continue
         seen_keys.add(key)
         copy = dict(op)
+        copy["key"] = key
         if kind == "save":
             if op.get("tier") not in SAVE_TIERS:
                 _viol(parsed, "bad_tier", str(op.get("tier"))[:40])

@@ -170,6 +170,11 @@ lucky timing run.
   `result_fingerprint()` still records the failed lane as a compact, inspectable result
   rather than raising a second exception while constructing the error record.
 - Full unittest suite is green at the committed P0 state: 109/109 tests.
+- P0 uppercase-key repair added at the protocol seam: parser now accepts the
+  exact deterministic lowercase form for the known C1 failure while counting
+  `bad_key_case` as a strict parse violation; normalized keys are stored in
+  `.mind`, and the uppercase original is surfaced in SCRATCH plus
+  `process_reply.key_repair`. 115/115 tests green. No GPU work.
 - P0 stale-revision recovery is closed in the harness: a stale base remains
   a durable rejection, is never silently rebased, and `desk_runtime`
   schedules an inspectable `desk.stale_delta` SCRATCH repair note with the
