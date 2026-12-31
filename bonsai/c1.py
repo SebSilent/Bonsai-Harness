@@ -143,6 +143,10 @@ def grammar_sha256() -> str:
     return _file_sha256(_grammar_path())
 
 
+def adapter_sha256() -> str:
+    return _file_sha256(_adapter_path())
+
+
 def _verify_lane() -> None:
     """Ensure the complete immutable C1 lane exists before a C1 request."""
     base_path = _model_path()

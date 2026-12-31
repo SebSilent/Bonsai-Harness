@@ -212,7 +212,12 @@ lucky timing run.
     same grammar.
   - No false commits were recorded; the matrix remains partial and should not be
     promoted as the release gate yet.
-- Engine state after the partial matrix: `run_bonsai.sh` is still live on
-  **:8081** (base lane, no adapter); the earlier C1 engine on **:8080** is
-  stopped. Both engines were live one at a time, never concurrently. Harness
-  tree is clean at the committed matrix state.
+- Engine state after the partial matrix: no harness engine is currently live.
+  The base engine on **:8081** exited, and a C1 relaunch on **:8080** failed with
+  `unable to allocate CUDA0 buffer` because **Heartopia** is using ~1.4 GiB of
+  the 8 GiB GPU budget. Per plan, engine launch is blocked until the operator
+  closes the game or otherwise frees VRAM; no engine was force-killed.
+- P1 tooling: added `scripts/p1_matrix.py` to run the frozen M-003 protocol
+  ladder through the live engine and write a manifest with engine props,
+  adapter path, adapter SHA-256, grammar SHA-256, and per-mode reports.
+  Added `tests/test_p1_matrix.py`; full unittest suite is green at 120/120.
