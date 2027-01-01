@@ -314,6 +314,26 @@ lucky timing run.
   - Fixes made during this stress: retrieval ranking now prefers exact L1 facts
     and marker recency, and the oracle retrieval window was widened to survive
     duplicated real-doc noise. Commits: `2e85fb9`, `3f0a5f4`.
+- Long-context hardening as the default 500k-behavior path:
+  - `long_context.set_active/is_active/should_use_long_context(..., mind_id=...)`
+    makes the lane persist across continuation turns once a long corpus is loaded.
+  - `loop.run_turn` and the harness `/api/turn` prebuild both use the active
+    long-context lane, emit a `long_context` telemetry event, and fall back loudly
+    to the normal desk compiler if long-context request construction fails.
+  - Session records now store `long_context_telemetry` when the path is used.
+  - `fallback_abstention()` gives graceful abstention when neither retrieval nor
+    the model supplied citable evidence.
+  - New integration tests cover multi-turn continuation, persistence across
+    reopen, telemetry budgets, graceful fallback/abstention, and adversarial
+    distractor/superseded regressions.
+  - Hardened true ~500k first-class stress:
+    - deterministic oracle: **5/5**
+    - naive truncation: **0/5**
+    - live C1: **5/5**, actual prompt tokens **907–1453**, latency **13.8–14.6s/case**
+    - live base: **5/5**, actual prompt tokens **907–1453**, latency **13.1–13.9s/case**
+    - outputs: `eval-artifacts/long_corpus_first_class_500k_hardened.json`,
+      `eval-artifacts/long_corpus_first_class_500k_c1_hardened.json`,
+      `eval-artifacts/long_corpus_first_class_500k_base_hardened.json`
 - Heldout long-context bench expanded with 4 harder tasks:
   - `n11_long_branch_chain`: 8-hop chain with decoy hand-offs.
   - `n12_long_superseded`: repeated lease updates; only latest marker is valid.
