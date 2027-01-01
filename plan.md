@@ -238,4 +238,14 @@ lucky timing run.
     **8/10**, wire grammar **8/10**. Manifest:
     `eval-artifacts/p1_matrix_c1_nmax1.json`. A script rerun after the change
     also passed lazy **8/10** (`eval-artifacts/p1_matrix_c1_script_nmax1_lazy.json`).
+  - **Heldout eval lane** (60 cases, C1 adapter, n_max 1): added a lazy-grammar
+    mode to `probes/probe_eval.py` (including stripped-fence reassembly).
+    Results: no grammar **0/60**, wire grammar **27/60**, lazy grammar
+    **36/60**. Reports:
+    `probes/out/p1_eval_c1_none_scored.json`,
+    `probes/out/p1_eval_c1_gbnf_scored.json`,
+    `probes/out/p1_eval_c1_lazy_scored.json`.
+    Main lazy failures: `ops_count` (12), `did_not_request` (12),
+    forbidden entity values/keys (N7/N8 adversarial leakage). This is an
+    exploratory heldout baseline, not yet a promotion gate.
   - No engine was left running after the rerun.
