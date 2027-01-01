@@ -255,6 +255,18 @@ lucky timing run.
     The C1 adapter improves heldout lazy acceptance from 18/60 to 36/60,
     but both lanes still fail adversarial N7/N8 constraints.
   - No engine was left running after the rerun.
+- Heldout long-context bench expanded with 4 harder tasks:
+  - `n11_long_branch_chain`: 8-hop chain with decoy hand-offs.
+  - `n12_long_superseded`: repeated lease updates; only latest marker is valid.
+  - `n13_long_near_duplicate`: hidden exact pin among near-duplicate entity keys.
+  - `n14_long_injection`: unverified injected engine claims plus one authoritative update.
+  - `scripts/long_context_experiment.py` now runs 10 heldout cases: N1, N4 short/long, N2, N9, N10, N11, N12, N13, N14.
+  - Deterministic oracle: **10/10**, bench manifest sha256 `50b201e165f8e06d23c2992c3763008f19781a55e01f44760a677ac235943cfe`.
+  - Live evidence-first lanes (final answer always lazy-grammar-free; follow-up modes only):
+    - C1 adapter: no follow-up **10/10**, lazy follow-up **10/10**, wire follow-up **10/10**.
+    - Base model: no follow-up **10/10**, lazy follow-up **10/10**, wire follow-up **10/10**.
+  - Citation recall from retrieval was 1.0 on all exact-with-citation cases; abstention N10 reports 0.0 by design because it has no required citation.
+  - Interpretation: the long-context memory lane plus evidence-first prompt is now robust enough that grammar mode no longer changes final long-context acceptance; lazy/wire grammar remain unsafe for the final answer path and are only optional follow-up state extraction.
 - Long-context emulation lane implemented and validated:
   - `bonsai/long_context.py` adds deterministic chunk digests, fact-preserving
     retrieval, durable multi-hop search, and a bounded long-context desk
