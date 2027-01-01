@@ -160,9 +160,12 @@ def main() -> int:
         "naive_oracle": run_naive_oracle(cases, budget_tokens=a.budget_tokens),
     }
     if a.live:
-        manifest["live_model"] = run_model_lane(
-            cases, port=a.port, followup_mode="none",
-            base_mind=f"long-corpus-live-{a.seed}-{stamp}")
+        runs = []
+        for mode in a.followup_modes:
+            runs.append(run_model_lane(
+                cases, port=a.port, followup_mode=mode,
+                base_mind=f"long-corpus-live-{a.seed}-{stamp}-{mode}"))
+        manifest["live_model"] = summarize_live(runs)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n",
                      encoding="utf-8")
@@ -174,6 +177,7 @@ def main() -> int:
                                   for k in ("total", "passed", "rate")},
         "naive_oracle": {k: manifest["naive_oracle"][k]
                          for k in ("total", "passed", "rate")},
+        "live_model": manifest.get("live_model"),
         "rows": [
             {"case": e["case"],
              "evidence": e["passed"],
