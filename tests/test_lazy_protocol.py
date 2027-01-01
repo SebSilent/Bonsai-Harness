@@ -100,6 +100,14 @@ class LazyProtocolTest(unittest.TestCase):
         self.assertEqual(state["grammar_triggers"],
                          ["[DIRECTIVES]", "[DELTA]"])
 
+    def test_result_fingerprint_requires_served_pin_verdict(self):
+        # Adapter artifacts are present, but the served-pin verdict is off.
+        # A stored result must not claim lazy grammar in that case.
+        with c1.served_pin(False):
+            state = c1.request_state("desk_turn")
+            fp = c1.result_fingerprint("desk_turn", self.mind, protocol=state)
+        self.assertFalse(fp["lazy_grammar"])
+
     def test_parse_result_carries_the_model_fingerprint(self):
         with self._lane():
             protocol = c1.request_state()

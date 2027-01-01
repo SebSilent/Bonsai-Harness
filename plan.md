@@ -442,3 +442,26 @@ lucky timing run.
     with missing C1 artifact paths.
   - Documented generic-engine mode in `README.md`, `README.es.md`, and
     `README.zh-CN.md`.
+- Phase 3 — turn-path wiring bugs:
+  - `harness_app` no longer prebuilds the desk. `loop.run_turn()` accepts
+    `on_desk` and emits the desk notify from the single build path, preserving
+    pending FOCUS expansions.
+  - `loop.run_turn()` commits the tail before advancing the cap and recompiles
+    the desk each step, so intermediate assistant/tool rows are both durable and
+    visible in the next prompt.
+  - Directive processing moved into `run_turn()`; the SSE app no longer calls
+    `desk_runtime.process_reply()` a second time.
+  - Evidence resolution no longer suffix-overmatches: `ev:3` and `ev:23` do not
+    resolve `sess/turn/123`; `ev:123` does.
+  - SAVE/PIN directives now use the compile-time `state_revision` and reject as
+    stale if a commit landed before execution, with a repair note.
+  - `result_fingerprint()` reflects the actual served-pin/request-state verdict
+    instead of merely adapter presence.
+  - `tokens.exact()` is false for ternary/Bonsai engines even when `cl100k`
+    tiktoken is installed.
+  - Hygiene fixes included: flood import, bench key/spec consistency, user
+    percepts in session records, thread-safe scan-limit parameter, incremental
+    chunk priming, dead-code cleanup.
+  - Regression tests added in `tests/test_loop_wiring.py`,
+    `tests/test_mind_store.py`, `tests/test_desk_runtime.py`,
+    `tests/test_lazy_protocol.py`, and `tests/test_portability.py`.

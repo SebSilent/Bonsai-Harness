@@ -1022,12 +1022,17 @@ def _evidence_unresolved(con, ref: str) -> bool:
         return True
     if ref.startswith("ev:"):
         x = ref[3:]
-        row = con.execute("SELECT 1 FROM events WHERE ext_id=?", (x,)).fetchone()
+        row = con.execute("SELECT 1 FROM events WHERE lower(ext_id)=lower(?)",
+                          (x,)).fetchone()
         if row:
             return False
-        # the ref may name the trailing id of a sid/turn/idx chain
-        row = con.execute("SELECT 1 FROM events WHERE ext_id LIKE '%' || ?",
-                          (x,)).fetchone()
+        # The ref may name the trailing id of a sid/turn/idx chain, but only
+        # the true last path segment. `ev:3` must not resolve `sess/turn/123`.
+        row = con.execute(
+            "SELECT 1 FROM events WHERE lower(ext_id)=lower(?)"
+            " OR (instr(ext_id, '/') > 0 AND"
+            " lower(substr(ext_id, -(length(?) + 1))) = '/' || lower(?))",
+            (x, x, x)).fetchone()
         return not bool(row)
     if ref.startswith("mem:"):
         return not bool(con.execute(

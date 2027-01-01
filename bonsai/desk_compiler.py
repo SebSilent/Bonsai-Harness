@@ -145,7 +145,7 @@ def _summarise(text: str, width: int = 100) -> str:
     return one[:width]
 
 
-def _memory_candidates(mind_id: str) -> list[dict]:
+def _memory_candidates(mind_id: str, *, scan_limit: int | None = None) -> list[dict]:
     """All active, desk-eligible memory items in deterministic order.
 
     L0 rows are excluded here by design: raw episodes are DB/blob-only and are
@@ -160,7 +160,7 @@ def _memory_candidates(mind_id: str) -> list[dict]:
             " source_event, blob_hash FROM memory_items"
             " WHERE archived=0 AND tier != 'L0'"
             " ORDER BY salience DESC, ord ASC LIMIT ?",
-            (_CANDIDATE_SCAN_LIMIT,)).fetchall()
+            (int(scan_limit or _CANDIDATE_SCAN_LIMIT),)).fetchall()
     return [dict(r) for r in rows]
 
 
@@ -213,7 +213,7 @@ def _expand(mind_id: str, ref: str, depth: str) -> tuple[str, str]:
 def compile_desk(mind_id: str, task_id: str, percept: str, phase: str,
                  model_profile: str, budget, tool_schemas=None,
                  scratch_revision=None, variant: str | None = None,
-                 paged=None) -> dict:
+                 paged=None, scan_limit: int | None = None) -> dict:
     """Compile one desk. See the module docstring for the guarantees.
 
     `budget` is an int (total request token ceiling — the model's real window
@@ -308,7 +308,7 @@ def compile_desk(mind_id: str, task_id: str, percept: str, phase: str,
     #   fixed rail → ledger/pins/scratch (their weights, actual cost) →
     #   expansion seat (fraction, kept-blocks only) → periphery remainder,
     #   withheld-first, redundant-after.
-    candidates = _memory_candidates(mind_id)
+    candidates = _memory_candidates(mind_id, scan_limit=scan_limit)
     expanded_cap = int(variable_budget
                        * _SECTION_WEIGHTS.get("EXPANDED_MEMORY", 0.25))
     kept_blocks, dropped_blocks = [], []

@@ -225,18 +225,41 @@ def process_reply(mind_id: str, reply: str, *, task_id: str = "",
                                 "answer": answer})
             row.update({"ok": True, "answer_id": aid, "answer": answer})
         elif d["verb"] in ("SAVE", "PIN"):
-            # grammar-checked proposals go through the same pipeline as the
-            # delta ops so verdicts are one surface (contract §5)
+            # Grammar-checked proposals go through the same pipeline as delta
+            # ops. The base revision is the one captured when the desk was
+            # compiled, not a fresh execution-time rebase.
             op = {"op": "save" if d["verb"] == "SAVE" else "pin", "key": d["key"]}
             if d["verb"] == "SAVE":
                 op.update({"tier": d.get("tier"), "body": d.get("body", "")})
             else:
                 op.update({"kind": d.get("kind"), "value": d.get("value", "")})
+            evidence = parsed.delta.get("evidence") if parsed.delta else []
+            commit_id = mind_store.new_id("d")
+            current = mind_store.revision(mind_id)
+            if int(state_revision) != int(current):
+                detail = (f"{d['verb']} {d['key']} was compiled against "
+                          f"revision {state_revision}, current revision is {current}")
+                mind_store.record_rejection(
+                    mind_id, reject_id=commit_id, reason="stale_revision",
+                    detail=detail, delta={"ops": [op],
+                                          "evidence": evidence or []},
+                    base_revision=state_revision,
+                    proposed_by=proposed_by_for(d, task_id))
+                instruction = (f"re-propose the rejected {d['verb']} "
+                               f"{d['key']} with base_revision={current}; "
+                               "reuse the same body/value and evidence, and do "
+                               "not assume the stale proposal landed.")
+                mind_store.scratch_set(mind_id, _STALE_DELTA_REPAIR_KEY,
+                                       instruction)
+                row.update({"ok": False, "verdict": "rejected",
+                            "reason": "stale_revision", "detail": detail,
+                            "repair": instruction})
+                results.append(row)
+                continue
             delta_res = mind_store.apply_commit(
-                mind_id, commit_id=mind_store.new_id("d"),
-                delta={"ops": [op], "evidence": parsed.delta.get("evidence")
-                       if parsed.delta else []},
-                base_revision=mind_store.revision(mind_id),
+                mind_id, commit_id=commit_id,
+                delta={"ops": [op], "evidence": evidence or []},
+                base_revision=state_revision,
                 proposed_by=proposed_by_for(d, task_id))
             row.update({"ok": bool(delta_res.get("ok")),
                         "verdict": delta_res.get("verdict"),

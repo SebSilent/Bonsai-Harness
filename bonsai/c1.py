@@ -15,8 +15,6 @@ import threading
 from contextlib import contextmanager
 from pathlib import Path
 
-from contextlib import contextmanager
-
 from . import config, mind_store
 
 # Local-only model lane (P0). Overrides keep bench runs honest, but the defaults
@@ -410,11 +408,14 @@ def store_fingerprint(mind_id: str, *, kind: str = "desk_turn",
     return payload
 
 
-def result_fingerprint(kind: str = "desk_turn", mind_id: str = "") -> dict:
+def result_fingerprint(kind: str = "desk_turn", mind_id: str = "",
+                       *, protocol: dict | None = None) -> dict:
     """A compact fingerprint record for one stored result.
 
     The record carries the key hashes at the top level and the full lane in
     `fingerprint`; benchmark readers do not need to know the nested shape.
+    `lazy_grammar` reflects the actual request-state verdict when available,
+    not merely the presence of an adapter file.
     """
     try:
         record = store_fingerprint(mind_id, kind=kind) if mind_id else {
@@ -435,9 +436,20 @@ def result_fingerprint(kind: str = "desk_turn", mind_id: str = "") -> dict:
     fp = record.get("fingerprint") or {}
     adapter = fp.get("adapter") or {}
     grammar = fp.get("grammar") or {}
+    if protocol is not None:
+        lazy = bool(protocol.get("grammar_lazy"))
+        served = protocol.get("served") or {}
+        # A stored result may not claim lazy grammar unless the served-pin
+        # verdict actually checked and accepted the C1 lane. Disabled pinning
+        # means "we did not verify this adapter", so the verdict is false.
+        if not served.get("checked", False) or not served.get("ok", True):
+            lazy = False
+    else:
+        lazy = bool(adapter and grammar and enabled() and
+                    _served_pin_enabled())
     return {
         "mode": record.get("kind") or kind,
-        "lazy_grammar": bool(adapter),
+        "lazy_grammar": lazy,
         "adapter_sha256": adapter.get("sha256"),
         "grammar_sha256": grammar.get("sha256"),
         "fingerprint": fp,

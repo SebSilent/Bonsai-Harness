@@ -366,6 +366,24 @@ class MindStoreTest(unittest.TestCase):
         self.assertIsNone(mind_store.ledger_get(mind, "save.b.b"),
                           "a rejected proposal must not land")
 
+    def test_evidence_suffix_does_not_overmatch_last_segment(self):
+        mind = mind_store.create()["mind_id"]
+        mind_store.record_event(mind, ext_id="sess/turn/123", role="user",
+                                text="needle")
+        for ref, should_resolve in (("ev:3", False), ("ev:23", False),
+                                    ("ev:123", True)):
+            r = mind_store.apply_commit(
+                mind, commit_id=f"c-{ref}",
+                delta={"ops": [{"op": "save", "key": "e." + ref.replace(":", "-"),
+                                "tier": "L1", "body": "x"}],
+                       "evidence": [ref]},
+                base_revision=0)
+            if should_resolve:
+                self.assertTrue(r["ok"], r)
+            else:
+                self.assertFalse(r["ok"])
+                self.assertEqual(r["reason"], "unknown_ref")
+
     def test_two_workers_cannot_silently_overwrite_each_other(self):
         mind = mind_store.create()["mind_id"]
         ok1 = mind_store.apply_commit(mind, commit_id="w-1",

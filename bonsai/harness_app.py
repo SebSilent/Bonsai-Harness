@@ -20,9 +20,8 @@ from fastapi.responses import (HTMLResponse, JSONResponse, Response,
                                StreamingResponse)
 from fastapi.staticfiles import StaticFiles
 
-from . import (bonsai_store as store, c1, desk_directives, desk_runtime,
-               long_context, loop, mind_daemons, mind_search, mind_store,
-               session_memory)
+from . import (bonsai_store as store, c1, loop, mind_daemons, mind_search,
+               mind_store, session_memory)
 from . import config
 
 _PREF_KEY = "harness"
@@ -209,12 +208,19 @@ def build_app() -> FastAPI:
             session_memory.record(sid, [{"role": "user", "content": text}])
         except Exception:  # noqa: BLE001
             pass
+        rec["messages"] = (rec.setdefault("messages", []) +
+                           [{"role": "user", "content": text,
+                             "ts": __import__("time").time()}])
+        store.save(rec)
         stop = _stop_event(sid)
         stop.clear()
         pointer: dict = {}
         # One model/adapter/grammar identity per stored turn.
         try:
-            fingerprint = c1.result_fingerprint("desk_turn", sid)
+            protocol = (c1.request_state() if c1.enabled()
+                        else c1.generic_request_state())
+            fingerprint = c1.result_fingerprint("desk_turn", sid,
+                                                protocol=protocol)
         except Exception as exc:  # noqa: BLE001 - lane identity stays visible
             fingerprint = {"fingerprint": None, "error": str(exc)}
         pointer["model_fingerprint"] = fingerprint
@@ -222,61 +228,50 @@ def build_app() -> FastAPI:
         invocations: list = []
 
         def gen():
-            # the desk compiles first; a refusal is announced, never silent
-            try:
-                if long_context.should_use_long_context(text, _desk_window(),
-                                                         mind_id=sid):
-                    built = long_context.long_context_request(
-                        sid, sid, text, window=_desk_window())
-                    desk_note = "long " + built["desk"]["hash"][:12]
-                    pointer["long_context_telemetry"] = built.get("telemetry")
+            desk_events: list[dict] = []
+
+            def emit_desk(built):
+                if built.get("long_context"):
+                    note = "long " + built["desk"]["hash"][:12]
                 else:
-                    built = desk_runtime.build_request(
-                        sid, sid, text, window=_desk_window(), variant="B")
-                    desk_note = built["desk"]["hash"][:14]
-            except Exception as build_exc:  # noqa: BLE001 - loud fallback
-                built = None
-                desk_note = f"fallback: {type(build_exc).__name__}"
-            yield "data: " + json.dumps(
-                {"type": "notify", "level": "info",
-                 "message": f"desk {desk_note}"}) + "\n\n"
+                    note = built["desk"]["hash"][:14]
+                desk_events.append({"type": "notify", "level": "info",
+                                    "message": f"desk {note}"})
+
             reply = []
-            if built is not None:
-                for ev in loop.run_turn(
-                        sid, sid, text, session=sid,
-                        window=_desk_window(), max_steps=config.MAX_STEPS,
-                        stop=stop, memory_pointer=pointer):
-                    if ev.get("type") == "text":
-                        reply.append(ev.get("delta") or "")
-                    yield "data: " + json.dumps(ev, default=str) + "\n\n"
-                    if stop.is_set():
-                        break
-                text_out = "".join(reply).strip()
-                if text_out:
-                    final = {"role": "assistant", "content": text_out}
-                    rec["messages"] = (rec.setdefault("messages", [])
-                                       + [final])
-                    try:
-                        session_memory.record(sid, [final])
-                    except Exception:  # noqa: BLE001
-                        pass
-                    rec["updated"] = __import__("time").time()
-                    rec["model_fingerprint"] = fingerprint
-                    if pointer.get("long_context_telemetry"):
-                        rec["long_context_telemetry"] = pointer["long_context_telemetry"]
-                    store.save(rec)
-                    # the directive seam: parse + execute (verdicts render
-                    # into the NEXT desk automatically)
-                    try:
-                        result = desk_runtime.process_reply(sid, text_out,
-                                                            task_id=sid)
-                        yield "data: " + json.dumps(
-                            {"type": "directives", "result": result}) + "\n\n"
-                    except Exception as exc:  # noqa: BLE001
-                        yield "data: " + json.dumps(
-                            {"type": "notify", "level": "warn",
-                             "message": f"directives failed: "
-                                        f"{type(exc).__name__}"}) + "\n\n"
+            turn = loop.run_turn(
+                sid, sid, text, session=sid,
+                window=_desk_window(), max_steps=config.MAX_STEPS,
+                stop=stop, memory_pointer=pointer, on_desk=emit_desk)
+            first = True
+            for ev in turn:
+                if first:
+                    for desk_ev in desk_events:
+                        yield "data: " + json.dumps(desk_ev, default=str) + "\n\n"
+                    desk_events.clear()
+                    first = False
+                if ev.get("type") == "text":
+                    reply.append(ev.get("delta") or "")
+                yield "data: " + json.dumps(ev, default=str) + "\n\n"
+                if stop.is_set():
+                    break
+            if first:
+                for desk_ev in desk_events:
+                    yield "data: " + json.dumps(desk_ev, default=str) + "\n\n"
+            text_out = "".join(reply).strip()
+            if text_out:
+                final = {"role": "assistant", "content": text_out,
+                         "ts": __import__("time").time()}
+                rec["messages"] = (rec.setdefault("messages", []) + [final])
+                try:
+                    session_memory.record(sid, [final])
+                except Exception:  # noqa: BLE001
+                    pass
+                rec["updated"] = __import__("time").time()
+                rec["model_fingerprint"] = fingerprint
+                if pointer.get("long_context_telemetry"):
+                    rec["long_context_telemetry"] = pointer["long_context_telemetry"]
+                store.save(rec)
             stored_rows = pointer.get("invocations") or invocations
             store.append_invocations(sid, stored_rows)
             _clear_stop(sid)

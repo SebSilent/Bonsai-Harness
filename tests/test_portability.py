@@ -43,6 +43,15 @@ class PortabilityTest(unittest.TestCase):
                 self.assertFalse(state["grammar_lazy"])
                 self.assertIsNone(state["grammar"])
 
+    def test_exact_tokens_false_for_ternary_engine(self):
+        from bonsai import tokens
+        with mock.patch.object(tokens, "_encoder", lambda: object()), \
+                mock.patch.object(config, "ENGINE_NAME", "ternary-bonsai-27b"):
+            self.assertFalse(tokens.exact())
+        with mock.patch.object(tokens, "_encoder", lambda: object()), \
+                mock.patch.dict(os.environ, {"BONSAI_TOKENIZER": "cl100k"}):
+            self.assertTrue(tokens.exact())
+
     def test_generic_engine_turn_completes_without_c1_artifacts(self):
         missing = Path(tempfile.mkdtemp()) / "missing.gguf"
         with mock.patch.dict(os.environ, {

@@ -25,7 +25,8 @@ SEVERED = "ERROR: the call was cut off mid-arguments by the output ceiling"
 
 def run_turn(mind_id: str, task_id: str, percept: str, *, session: str,
              window: int, max_steps: int, model_profile: str = "", stop=None,
-             trace: list | None = None, memory_pointer: dict | None = None):
+             trace: list | None = None, memory_pointer: dict | None = None,
+             on_desk=None):
     """One turn, event-streamed. The caller owns the SSE mapping."""
     turn_tokens = 0
     written: set = set()
@@ -46,57 +47,70 @@ def run_turn(mind_id: str, task_id: str, percept: str, *, session: str,
 
     def _commit_tail():
         tail = messages[caps["tail_start"]:]
-        caps["tail_start"] = len(messages)
         if not tail:
             return
         try:
             mind_store.record_rows(mind_id, prefix=f"turn/{task_id}",
                                    rows=tail)
-        except Exception:  # noqa: BLE001 - memory must never break a turn
+        except Exception:  # noqa: BLE001 - artificial context must never break a turn
             pass
+        caps["tail_start"] = len(messages)
 
     def _reverify():
         evidence["verified"] = bool(evidence["last_write"]) and any(
             c["seq"] > evidence["last_write_seq"] and c["relevant"]
             and not c["is_error"] for c in evidence["checks"])
 
+    def _build_desk():
+        if long_context.should_use_long_context(percept, window,
+                                                mind_id=mind_id):
+            try:
+                built = long_context.long_context_request(
+                    mind_id, task_id, percept, window=window)
+                if memory_pointer is not None:
+                    memory_pointer["long_context_telemetry"] = built.get("telemetry")
+            except Exception as exc:  # noqa: BLE001 - loud, bounded fallback
+                yield_event = {"type": "notify", "level": "warn",
+                               "message": f"long-context fallback: {type(exc).__name__}"}
+                built = desk_runtime.build_request(mind_id, task_id, percept,
+                                                   window=window, tools=schemas,
+                                                   variant="B")
+                built["pending_notify"] = yield_event
+                return built
+            return built
+        return desk_runtime.build_request(mind_id, task_id, percept,
+                                          window=window, tools=schemas,
+                                          variant="B")
+
     try:
-        fingerprint = c1.result_fingerprint("desk_turn", mind_id)
+        fingerprint = c1.result_fingerprint("desk_turn", mind_id,
+                                            protocol=protocol)
     except Exception as exc:  # noqa: BLE001 - lane identity stays visible
         fingerprint = {"fingerprint": None, "error": str(exc)}
     if memory_pointer is not None:
         memory_pointer["model_fingerprint"] = fingerprint
         memory_pointer["invocations"] = invocations
-    if long_context.should_use_long_context(percept, window, mind_id=mind_id):
-        try:
-            built = long_context.long_context_request(
-                mind_id, task_id, percept, window=window)
-            if memory_pointer is not None:
-                memory_pointer["long_context_telemetry"] = built.get("telemetry")
-            yield {"type": "long_context", "state": built.get("telemetry", {})}
-        except Exception as exc:  # noqa: BLE001 - loud, bounded fallback
-            yield {"type": "notify", "level": "warn",
-                   "message": f"long-context fallback: {type(exc).__name__}"}
-            built = desk_runtime.build_request(mind_id, task_id, percept,
-                                               window=window, tools=schemas,
-                                               variant="B")
-    else:
-        built = desk_runtime.build_request(mind_id, task_id, percept,
-                                           window=window, tools=schemas,
-                                           variant="B")
-    desk_msgs = list(built["messages"])
-    desk_hash = built["desk"]["hash"]
-    _commit_tail and None
+
     for step in range(max_steps):
         if stop is not None and stop.is_set():
             yield {"type": "notify", "level": "info", "message": "stopped"}
             yield {"type": "done", "status": "cancelled"}
             _commit_tail()
             return
+        # Rows produced by the previous step enter `.mind` before the next desk
+        # is compiled, so the desk is a function of durable state, not a local
+        # list that silently disappears from the prompt. The same rows still
+        # ride the step tail under the budget law.
         tail = messages[caps["tail_start"]:]
-        caps["tail_start"] = len(messages)
-        # rows leaving the window are indexed with their own call ids (H-005)
         _commit_tail()
+        built = _build_desk()
+        if built.get("pending_notify"):
+            yield built["pending_notify"]
+        if built.get("long_context") and memory_pointer is not None:
+            memory_pointer["long_context_telemetry"] = built.get("telemetry")
+        if on_desk is not None:
+            on_desk(built)
+        desk_msgs = list(built["messages"])
         budget_row = tokens.account_request(
             desk_msgs + tail, tools=schemas, max_tokens=1024, window=window,
             kind="step", model_fingerprint=fingerprint)
@@ -107,7 +121,6 @@ def run_turn(mind_id: str, task_id: str, percept: str, *, session: str,
                                   temperature=None, max_tokens=None,
                                   protocol=protocol):
                 if stop is not None and stop.is_set():
-                    cancelled = True
                     break
                 if ev["type"] == "text":
                     step_text.append(ev["delta"])
@@ -122,7 +135,9 @@ def run_turn(mind_id: str, task_id: str, percept: str, *, session: str,
                         + int(u.get("completion_tokens") or 0)
                     yield {"type": "usage", "usage": u}
                 elif ev["type"] == "done" and ev.get("finish"):
-                    finish = ev.get("finish")
+                    # The finish reason is already reflected by the final
+                    # assistant/tool events; no separate loop state is needed.
+                    pass
             if trace is not None and (calls or step_text):
                 trace.append({"text": "".join(step_text), "tools": [],
                               "accounting": budget_row})
@@ -140,6 +155,15 @@ def run_turn(mind_id: str, task_id: str, percept: str, *, session: str,
         if not calls:
             messages.append({"role": "assistant", "content": narration})
             _commit_tail()
+            if narration:
+                try:
+                    result = desk_runtime.process_reply(
+                        mind_id, narration, task_id=task_id,
+                        state_revision=(built.get("desk") or {}).get("revision"))
+                    yield {"type": "directives", "result": result}
+                except Exception as exc:  # noqa: BLE001
+                    yield {"type": "notify", "level": "warn",
+                           "message": f"directives failed: {type(exc).__name__}"}
             yield {"type": "done", "status": "completed",
                    "narration": narration}
             return

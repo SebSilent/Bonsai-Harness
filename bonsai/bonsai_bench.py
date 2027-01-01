@@ -846,7 +846,8 @@ def _sub_mind(mind_id: str, case_id: str) -> str:
 
 
 def grade_batch(mind_id: str, cases: list[dict],
-                answers: dict, *, model_fingerprint=None) -> dict:
+                answers: dict, *, model_fingerprint=None,
+                ingest_mode: str = "pre-distilled") -> dict:
     """Grade an answer set {"case-id": "model reply"} over a case set.
 
     Self-sufficient: every case is ingested and (for pipeline-typed cases)
@@ -856,12 +857,16 @@ def grade_batch(mind_id: str, cases: list[dict],
     replies here; per-family pass rates plus the per-case rows come back in
     one report. Cases with no submitted answer count as failed (no-show is
     not exempt).
+
+    `ingest_mode` defaults to `pre-distilled` because the N3/N7 pipeline cases
+    grade the commit pipeline against seeded state. Live model lanes should
+    call `ingest_case(..., mode="raw")` separately and grade only the reply.
     """
     rows = []
     for case in cases:
         try:
             sub = _sub_mind(mind_id, case["id"])
-            ingest_case(sub, case)
+            ingest_case(sub, case, mode=ingest_mode)
             r = evaluate(sub, case, answers.get(case["id"]) or "",
                          model_fingerprint=model_fingerprint)
         except Exception as exc:  # noqa: BLE001 - one bad case fails alone
@@ -916,7 +921,7 @@ def _citation_forms(case: dict, ek: dict) -> list[list[str]]:
 
     cite = ek.get("citation")
     if cite is None:
-        return [[f] for f in _ext(case["id"], 0) and []] or []
+        return []
     if isinstance(cite, list):
         return [forms(c) for c in cite]
     return [forms(cite)]

@@ -36,9 +36,27 @@ def _encoder():
     return _ENCODER
 
 
+def _served_tokenizer_matches() -> bool:
+    """True only when the installed tokenizer is known to match the engine."""
+    import os
+    from . import config
+    forced = os.environ.get("BONSAI_TOKENIZER", "").strip().lower()
+    if forced in ("cl100k", "cl100k_base"):
+        return True
+    name = str(config.ENGINE_NAME or "").lower()
+    if any(k in name for k in ("ternary", "bonsai", "c1")):
+        return False
+    return False
+
+
 def exact() -> bool:
-    """True when counts come from a real tokenizer rather than the heuristic."""
-    return _encoder() is not None
+    """True when counts come from a real tokenizer rather than the heuristic.
+
+    A locally installed `cl100k_base` tokenizer is not exact for the served
+    ternary/Bonsai model. Counts are exact only when the tokenizer is known to
+    match the served engine; otherwise they remain estimates.
+    """
+    return _encoder() is not None and _served_tokenizer_matches()
 
 
 def estimate_tokens(text) -> int:

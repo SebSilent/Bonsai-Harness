@@ -70,19 +70,48 @@ def _stable_chunk_id(first: str, last: str, index: int) -> str:
     return f"mem-lc-{h[:16]}"
 
 
+_CHUNK_STATE_KEY = "long_context.chunk_state"
+
+
+def _chunk_state(mind_id: str) -> dict:
+    raw = mind_store.meta_get(mind_id, _CHUNK_STATE_KEY)
+    if not raw:
+        return {"last_event_id": 0, "next_ordinal": 0, "chunk_chars": CHUNK_CHARS}
+    try:
+        state = json.loads(raw)
+    except json.JSONDecodeError:
+        return {"last_event_id": 0, "next_ordinal": 0, "chunk_chars": CHUNK_CHARS}
+    return {"last_event_id": int(state.get("last_event_id") or 0),
+            "next_ordinal": int(state.get("next_ordinal") or 0),
+            "chunk_chars": int(state.get("chunk_chars") or CHUNK_CHARS)}
+
+
+def _set_chunk_state(mind_id: str, state: dict) -> None:
+    mind_store.meta_set(mind_id, _CHUNK_STATE_KEY,
+                        json.dumps(state, sort_keys=True))
+
+
 def chunk_events(mind_id: str, *, chunk_chars: int = CHUNK_CHARS,
-                 max_chunks: int = MAX_CHUNKS) -> dict:
+                 max_chunks: int = MAX_CHUNKS, incremental: bool = True) -> dict:
     """Create L2 chunk-digest memory rows from raw events.
 
     Idempotent: the chunk item id is derived from its first/last event ids and
-    ordinal, so replaying the pass folds instead of duplicating digests.
+    ordinal. The default incremental mode scans only events newer than the last
+    primed event id, so a large archive is not rescanned on every request.
     """
+    state = _chunk_state(mind_id) if incremental else {
+        "last_event_id": 0, "next_ordinal": 0, "chunk_chars": int(chunk_chars)}
+    if incremental and state.get("chunk_chars") != int(chunk_chars):
+        state = {"last_event_id": 0, "next_ordinal": 0,
+                 "chunk_chars": int(chunk_chars)}
+    after = int(state.get("last_event_id") or 0)
     with mind_store._Conn(mind_id) as con:
         rows = [dict(r) for r in con.execute(
             "SELECT event_id, ext_id, role, text FROM events"
-            " ORDER BY event_id ASC").fetchall()]
+            " WHERE event_id > ? ORDER BY event_id ASC", (after,)).fetchall()]
     if not rows:
-        return {"ok": True, "chunks": 0, "events": 0, "item_ids": []}
+        return {"ok": True, "chunks": 0, "inserted": 0, "events": 0,
+                "item_ids": [], "incremental": bool(incremental)}
 
     chunks: list[list[dict]] = []
     cur: list[dict] = []
@@ -104,11 +133,13 @@ def chunk_events(mind_id: str, *, chunk_chars: int = CHUNK_CHARS,
         chunks.append(cur)
 
     memory_rows = []
+    base_ordinal = int(state.get("next_ordinal") or 0)
     for i, group in enumerate(chunks):
+        ordinal = base_ordinal + i
         first = str(group[0].get("ext_id") or "")
         last = str(group[-1].get("ext_id") or "")
         memory_rows.append({
-            "item_id": _stable_chunk_id(first, last, i),
+            "item_id": _stable_chunk_id(first, last, ordinal),
             "tier": "L2",
             "kind": "chunk_digest",
             "text": _digest(group),
@@ -119,15 +150,21 @@ def chunk_events(mind_id: str, *, chunk_chars: int = CHUNK_CHARS,
             "source_event": first,
             "metadata": {
                 "lane": "long_context",
-                "ordinal": i,
+                "ordinal": ordinal,
                 "first_event": first,
                 "last_event": last,
                 "event_count": len(group),
             },
         })
     inserted = mind_store.memory_bulk(mind_id, memory_rows)
+    new_state = {
+        "last_event_id": int(rows[-1].get("event_id") or after),
+        "next_ordinal": base_ordinal + len(memory_rows),
+        "chunk_chars": int(chunk_chars),
+    }
+    _set_chunk_state(mind_id, new_state)
     return {"ok": True, "chunks": len(memory_rows), "inserted": inserted,
-            "events": len(rows),
+            "events": len(rows), "incremental": bool(incremental),
             "item_ids": [m["item_id"] for m in memory_rows]}
 
 
@@ -363,23 +400,19 @@ def compile_long_desk(mind_id: str, task_id: str, percept: str, *,
         if ref:
             refs.append((ref, "full"))
     paged = refs[:8]
-    original_scan = desk_compiler._CANDIDATE_SCAN_LIMIT
     last_error = None
-    try:
-        for scan_limit in (original_scan, 1000, 250, 80):
-            desk_compiler._CANDIDATE_SCAN_LIMIT = scan_limit
-            try:
-                desk = desk_compiler.compile_desk(
-                    mind_id, task_id, percept, phase, model_profile, window,
-                    tool_schemas=tools, variant=variant, paged=paged)
-                desk["long_context"] = {"paged": paged, "retrieval_limit": limit,
-                                        "candidate_scan_limit": scan_limit}
-                return desk
-            except desk_compiler.DeskOverflow as exc:
-                last_error = exc
-        raise last_error
-    finally:
-        desk_compiler._CANDIDATE_SCAN_LIMIT = original_scan
+    for scan_limit in (desk_compiler._CANDIDATE_SCAN_LIMIT, 1000, 250, 80):
+        try:
+            desk = desk_compiler.compile_desk(
+                mind_id, task_id, percept, phase, model_profile, window,
+                tool_schemas=tools, variant=variant, paged=paged,
+                scan_limit=scan_limit)
+            desk["long_context"] = {"paged": paged, "retrieval_limit": limit,
+                                    "candidate_scan_limit": scan_limit}
+            return desk
+        except desk_compiler.DeskOverflow as exc:
+            last_error = exc
+    raise last_error
 
 
 FINAL_ANSWER_MODE = "none"

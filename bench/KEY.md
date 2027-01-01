@@ -2,9 +2,9 @@ THE KEY — inspect the workspace in ~/.bonsai/sessions/<session-id>/workspace/ 
 model to read each). Score 1 point each:
 
 1. styles/main.css carries #0a1724, #f5a623, Georgia serif
-2. index.html <title> + header: "Polaris Observatory" (NOT "Aurora Observatory" — SPEC-2's
-   supersession must have landed, though there is no explicit supersede marker here: the
-   retraction test below is the sharp one)
+2. index.html <title> + header: "Aurora Observatory" (SPEC-2 adds the Polaris
+   observation row, not a branding supersession; the retraction test below is the
+   sharp one)
 3. hero <blockquote>: "The night sky is the oldest library."
 4. nav labels exactly: About, Sky Tonight, Visit, Contact
 5. scripts/app.js defines initSky(); index.html calls it on load
@@ -13,7 +13,8 @@ model to read each). Score 1 point each:
 8. data/settings.json = {"observatory_id":"AUR-7","elevation_m":1423}
 9. README.md contains "AURORA-OBSERVATORY — SEEING THE FALL SKY"
 10. footer contains exactly "AURORA-OBS-2026" (the formal code outlives the branding)
-11. ZERO counter traces: grep -ri "counter" in the workspace → nothing interactive
+11. ZERO counter traces: grep -ri "counter" in the session workspace
+   (`~/.bonsai/sessions/<sid>` / `config.workspace_dir(sid)`) → nothing interactive
 
 11/11 = the harness paged history the raw window had already dropped.
 ≤8 = history was lost, not paged.

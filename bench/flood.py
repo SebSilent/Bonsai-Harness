@@ -11,7 +11,16 @@ Usage:
   .venv/bin/python bench/flood.py --turns 40 [--session <sid>] [--url http://127.0.0.1:8555]
 """
 import argparse
+import sys
+from pathlib import Path
+
 import httpx
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from bonsai import tokens  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--url", default="http://127.0.0.1:8555")

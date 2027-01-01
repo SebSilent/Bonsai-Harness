@@ -38,14 +38,18 @@ class LongContextLaneTest(unittest.TestCase):
     def test_chunk_events_is_idempotent_and_bounded(self):
         case = bonsai_bench.n1_needle(11, facts=6, filler_turns=80,
                                       index=0, scale_hint=8)
-        bonsai_bench.ingest_case(self.mind, case)
+        bonsai_bench.ingest_case(self.mind, case, mode="pre-distilled")
         first = long_context.chunk_events(self.mind, chunk_chars=1200)
         again = long_context.chunk_events(self.mind, chunk_chars=1200)
         self.assertGreater(first["chunks"], 1)
-        self.assertEqual(again["chunks"], first["chunks"])
+        self.assertEqual(again["chunks"], 0)
         self.assertEqual(again["inserted"], 0)
         self.assertLessEqual(
             mind_store.memory_count(self.mind, tier="L2"), first["chunks"] + 20)
+        replay = long_context.chunk_events(self.mind, chunk_chars=1200,
+                                           incremental=False)
+        self.assertEqual(replay["inserted"], 0)
+        self.assertGreaterEqual(replay["chunks"], first["chunks"])
 
     def test_retrieve_surfaces_needle_fact_and_citation(self):
         case = bonsai_bench.n1_needle(12, facts=8, filler_turns=120,

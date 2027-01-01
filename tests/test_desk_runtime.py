@@ -129,6 +129,24 @@ class DeskRuntimeTest(unittest.TestCase):
         verdicts = mind_store.recent_commit_verdicts(self.mind)
         self.assertTrue(all(v["kind"] == "commit" for v in verdicts))
 
+    def test_save_directive_is_stale_against_execution_time_revision(self):
+        # Simulate a commit landing after the desk was compiled at revision 0.
+        mind_store.apply_commit(
+            self.mind, commit_id="c-race",
+            delta={"ops": [{"op": "save", "key": "race.first", "tier": "L1",
+                            "body": "first"}]},
+            base_revision=0)
+        r = desk_runtime.process_reply(
+            self.mind,
+            "[DIRECTIVES]\nSAVE pool.notes TIER L2 BODY stale proposal\n"
+            "[/DIRECTIVES]",
+            state_revision=0)
+        row = r["directives"][0]
+        self.assertFalse(row["ok"])
+        self.assertEqual(row["reason"], "stale_revision")
+        self.assertIn("re-propose", row.get("repair", ""))
+        self.assertIsNone(mind_store.ledger_get(self.mind, "save.pool.notes"))
+
     def test_omitted_delta_is_a_legal_noop_with_no_rejection(self):
         before_rejections = len(mind_store.recent_commit_verdicts(
             self.mind, limit=50))
