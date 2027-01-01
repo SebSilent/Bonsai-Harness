@@ -137,6 +137,15 @@ def prime(mind_id: str, *, chunk_chars: int = CHUNK_CHARS,
     return {"ok": True, "chunks": chunks, "indexer": index}
 
 
+def _marker_num(hit: dict) -> int:
+    src = str(hit.get("source_event") or "")
+    m = re.search(r"(?:EP:|\.)([0-9]+)$", src) or re.search(r"(EP:)?([0-9]+)", src)
+    try:
+        return int(m.group(1 if m.lastindex == 1 else 2)) if m else -1
+    except (TypeError, ValueError):
+        return -1
+
+
 def retrieve(mind_id: str, query: str, *, limit: int = 8,
              pool: int = RETRIEVAL_POOL) -> list[dict]:
     """Hybrid retrieval over chunk digests and structured memory rows.
@@ -145,11 +154,16 @@ def retrieve(mind_id: str, query: str, *, limit: int = 8,
     crowded out by broad digests. The lane therefore reserves part of the
     result window for L1 facts and part for L2/L3 navigation rows.
     """
-    raw = mind_store.memory_search(mind_id, query, limit=max(limit * 4, 24),
+    raw = mind_store.memory_search(mind_id, query, limit=max(limit * 8, 64),
                                    pool=pool)
     facts = [h for h in raw if h.get("tier") == "L1"]
     nav = [h for h in raw if h.get("tier") != "L1"]
-    hits = facts[:max(1, limit // 2)] + nav[:max(1, limit - len(facts[:max(1, limit // 2)]))]
+    facts.sort(key=lambda h: (-float(h.get("score") or 0), -_marker_num(h),
+                              str(h.get("item_id"))))
+    nav.sort(key=lambda h: (-float(h.get("score") or 0), -_marker_num(h),
+                            str(h.get("item_id"))))
+    fact_limit = max(1, int(limit * 2 / 3))
+    hits = facts[:fact_limit] + nav[:max(1, limit - fact_limit)]
     out = []
     for h in hits:
         src = h.get("source_event") or ""
@@ -188,7 +202,7 @@ def _retrieval_queries(question: str) -> list[str]:
     return list(dict.fromkeys(queries))
 
 
-def multi_query_retrieve(mind_id: str, question: str, *, limit: int = 12) -> list[dict]:
+def multi_query_retrieve(mind_id: str, question: str, *, limit: int = 24) -> list[dict]:
     """Run the long-context retrieval fan-out and deduplicate hits."""
     seen = set()
     retrieved = []
@@ -242,7 +256,7 @@ def answer_for_case(mind_id: str, case: dict) -> dict:
     """
     prime(mind_id)
     question = case.get("question") or ""
-    retrieved = multi_query_retrieve(mind_id, question, limit=12)
+    retrieved = multi_query_retrieve(mind_id, question, limit=24)
     search = _empty_search()
     # N1/N2/N8 exact-with-citation cases: prefer the retrieved fact text and
     # its marker over the raw search partial, because the bench grader expects
@@ -275,7 +289,7 @@ def answer_for_case(mind_id: str, case: dict) -> dict:
                   f"Evidence: multi-query retrieval covered all required markers")
         return {"answer": answer, "search": search, "retrieved": retrieved}
     search = search_answer(mind_id, question)
-    retrieved = multi_query_retrieve(mind_id, question, limit=12)
+    retrieved = multi_query_retrieve(mind_id, question, limit=24)
     best = None
     if required:
         best = next((h for h in retrieved if h.get("src") in required
@@ -455,7 +469,7 @@ def ingest_long_text(mind_id: str, text: str, *, task_id: str = "query",
 
 def long_context_request(mind_id: str, task_id: str, text: str, *,
                          window: int = 16384, question: str | None = None,
-                         limit: int = 12) -> dict:
+                         limit: int = 24) -> dict:
     """Build a bounded first-class request for an oversized ordinary query."""
     ingested = ingest_long_text(mind_id, text, task_id=task_id)
     q = question or _extract_question(text)
@@ -523,7 +537,7 @@ def current_state_lines(mind_id: str, question: str, *, limit: int = 8) -> list[
     return lines
 
 
-def evidence_messages(mind_id: str, case: dict, *, limit: int = 12,
+def evidence_messages(mind_id: str, case: dict, *, limit: int = 24,
                      max_evidence_chars: int = 12000) -> list[dict]:
     """Build an evidence-first chat request for the final answer.
 
@@ -564,7 +578,7 @@ def evidence_messages(mind_id: str, case: dict, *, limit: int = 12,
             {"role": "user", "content": user}]
 
 
-def final_answer_request(mind_id: str, case: dict, *, limit: int = 12,
+def final_answer_request(mind_id: str, case: dict, *, limit: int = 24,
                          max_evidence_chars: int = 12000) -> dict:
     """Return the final long-context answer request with lazy grammar disabled.
 
