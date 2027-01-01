@@ -102,6 +102,20 @@ class LongContextLaneTest(unittest.TestCase):
         self.assertIn("Accepted answer", messages[1]["content"])
         self.assertIn(key["citation"], messages[1]["content"])
 
+    def test_augment_citations_appends_only_retrieved_markers(self):
+        case = bonsai_bench.n2_multihop(41, index=0, hops=4)
+        bonsai_bench.ingest_case(self.mind, case)
+        long_context.prime(self.mind)
+        retrieved = long_context.retrieve(self.mind, case["question"], limit=8)
+        key = case["answer_key"]
+        answer = f"terminal code {key['value']}"
+        out = long_context.augment_citations(case, answer, retrieved)
+        self.assertTrue(long_context.safe_followup(case, out))
+        self.assertTrue(all(c in out for c in key["citation"]))
+        # missing retrieved evidence must not be fabricated
+        out2 = long_context.augment_citations(case, answer, [])
+        self.assertEqual(out2, answer)
+
     def test_answer_for_case_grades_against_bench(self):
         case = bonsai_bench.n1_needle(15, facts=6, filler_turns=80,
                                       index=0, scale_hint=8)

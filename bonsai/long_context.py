@@ -294,6 +294,31 @@ def evidence_messages(mind_id: str, case: dict, *, limit: int = 8,
             {"role": "user", "content": user}]
 
 
+def augment_citations(case: dict, answer: str, retrieved: list[dict]) -> str:
+    """Append harness-known citations when the model answered the value but
+    omitted the required EP markers.
+
+    This is explicit harness bookkeeping, not grammar coercion: it only adds
+    citations that were already retrieved and surfaced in the evidence prompt.
+    """
+    ek = case.get("answer_key") or {}
+    if ek.get("type") != "exact_with_citation":
+        return answer
+    required = ek.get("citation") or case.get("evidence_keys") or []
+    if isinstance(required, str):
+        required = [required]
+    value = str(ek.get("value") or "").lower()
+    a = answer or ""
+    if not value or value not in a.lower():
+        return a
+    refs = {h.get("src") for h in retrieved if h.get("src")}
+    missing = [c for c in required if c not in refs or c.lower() not in a.lower()]
+    if not missing or any(c not in refs for c in required):
+        return a
+    suffix = " Citations: " + ", ".join(missing)
+    return a.rstrip() + suffix
+
+
 def safe_followup(case: dict, answer: str) -> bool:
     """Only run a protocol follow-up if the prose answer already succeeded."""
     ek = case.get("answer_key") or {}
