@@ -1,3 +1,5 @@
+[**English**](README.md) | **简体中文** | [Español](README.es.md)
+
 [English](README.md) | **简体中文**
 
 # Bonsai Harness
@@ -23,9 +25,9 @@ Bonsai 通过编译 SQL/`.mind` 分块、检索、摘要，以及证据优先的
 
 ## 目录结构
 
-- `bonsai/` — desk 编译器、运行时、指令、提交管线、阶段状态机、`.mind` 存储与守护进程、人工上下文通道、多跳检索、议会、bench、回合循环、工具集、SSE 应用。
-- `static/bonsai/` — 控制台（会话、流式输出、`.mind` 检视器、bench 清单）。
-- `tests/` — desk、mind、循环、人工上下文、bench 测试。
+- `bonsai/`: desk 编译器、运行时、指令、提交管线、阶段状态机、`.mind` 存储与守护进程、人工上下文通道、多跳检索、议会、bench、回合循环、工具集、SSE 应用。
+- `static/bonsai/`: 控制台（会话、流式输出、`.mind` 检视器、bench 清单）。
+- `tests/`: desk、mind、循环、人工上下文、bench 测试。
 
 ## 运行
 
