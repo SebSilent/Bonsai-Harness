@@ -102,6 +102,15 @@ class LongContextLaneTest(unittest.TestCase):
         self.assertIn("Accepted answer", messages[1]["content"])
         self.assertIn(key["citation"], messages[1]["content"])
 
+    def test_current_state_lines_surface_pins(self):
+        case = bonsai_bench.n12_long_superseded(43, index=0, updates=4,
+                                                filler_turns=40, scale_hint=6)
+        bonsai_bench.ingest_case(self.mind, case)
+        lines = long_context.current_state_lines(
+            self.mind, case["question"])
+        self.assertTrue(any("pin lease.current" in line for line in lines), lines)
+        self.assertTrue(any(case["answer_key"]["value"] in line for line in lines), lines)
+
     def test_final_long_context_answer_disables_lazy_grammar(self):
         case = bonsai_bench.n1_needle(42, facts=4, filler_turns=30,
                                       index=0, scale_hint=6)

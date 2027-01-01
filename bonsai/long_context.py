@@ -323,6 +323,37 @@ def compile_long_desk(mind_id: str, task_id: str, percept: str, *,
 FINAL_ANSWER_MODE = "none"
 
 
+def current_state_lines(mind_id: str, question: str, *, limit: int = 8) -> list[str]:
+    """Surface durable pins/ledger projections relevant to the question."""
+    terms = _terms(question)
+    lines = []
+    for pin in mind_store.get_pins(mind_id):
+        key = str(pin.get("key") or "")
+        value = str(pin.get("value") or "")
+        if not key or not value:
+            continue
+        if terms and not (terms & _terms(key + " " + value)):
+            continue
+        marker = _marker_from_evidence(pin.get("evidence"))
+        lines.append(f"- pin {key} = {value} at {marker or 'unknown'}")
+        if len(lines) >= limit:
+            break
+    for row in mind_store.ledger_all(mind_id):
+        path = str(row.get("path") or "")
+        value = str(row.get("value") or "")
+        if not path or not value:
+            continue
+        if terms and not (terms & _terms(path + " " + value)):
+            continue
+        marker = _marker_from_evidence(row.get("evidence"))
+        line = f"- ledger {path} = {value} at {marker or 'unknown'}"
+        if line not in lines:
+            lines.append(line)
+        if len(lines) >= limit:
+            break
+    return lines
+
+
 def evidence_messages(mind_id: str, case: dict, *, limit: int = 12,
                      max_evidence_chars: int = 12000) -> list[dict]:
     """Build an evidence-first chat request for the final answer.
@@ -333,8 +364,14 @@ def evidence_messages(mind_id: str, case: dict, *, limit: int = 12,
     prime(mind_id)
     question = str(case.get("question") or "")
     retrieved = multi_query_retrieve(mind_id, question, limit=limit)
+    state_lines = current_state_lines(mind_id, question, limit=8)
     lines = []
     used = 0
+    for line in state_lines:
+        if used + len(line) > max_evidence_chars:
+            break
+        lines.append(line)
+        used += len(line)
     for hit in retrieved:
         marker = hit.get("src") or hit.get("ref") or ""
         text = (hit.get("text") or "").replace("\n", " ").strip()
