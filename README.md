@@ -1,3 +1,5 @@
+**English** | [简体中文](README.zh-CN.md)
+
 # Bonsai Harness
 
 The standalone desk harness for the Bonsai models.
