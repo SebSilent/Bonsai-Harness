@@ -25,7 +25,9 @@ from collections import Counter
 from . import desk_compiler, mind_daemons, mind_search, mind_store, tokens
 
 CHUNK_CHARS = 6000
-MAX_CHUNKS = 256
+# A 500k-token real corpus is roughly 2M characters. At 6k chars/chunk that is
+# ~334 chunks; keep headroom for larger artificial-context sessions.
+MAX_CHUNKS = 1024
 RETRIEVAL_POOL = 5000
 
 _TERM = re.compile(r"[A-Za-z0-9_]{3,}")
