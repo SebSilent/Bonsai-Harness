@@ -228,12 +228,22 @@ def _marker_from_evidence(evidence: str | list | None) -> str:
     return ref
 
 
+def _empty_search() -> dict:
+    return {"answer": "", "search": {"status": "not-run", "steps": 0},
+            "citations": []}
+
+
 def answer_for_case(mind_id: str, case: dict) -> dict:
-    """Produce a deterministic long-context answer attempt for a bench case."""
+    """Produce a deterministic long-context answer attempt for a bench case.
+
+    The fast path uses retrieval and durable pins. The durable multi-hop search
+    is only run when retrieval alone cannot cover the required citations, so a
+    500k-like archive does not pay for a full search on every single-fact task.
+    """
     prime(mind_id)
     question = case.get("question") or ""
-    search = search_answer(mind_id, question)
     retrieved = multi_query_retrieve(mind_id, question, limit=12)
+    search = _empty_search()
     # N1/N2/N8 exact-with-citation cases: prefer the retrieved fact text and
     # its marker over the raw search partial, because the bench grader expects
     # the value plus at least one accepted citation form.
@@ -257,6 +267,15 @@ def answer_for_case(mind_id: str, case: dict) -> dict:
                               f"Evidence: pin {pin.get('key')} = {value}")
                     return {"answer": answer, "search": search,
                             "retrieved": retrieved}
+    refs = {h.get("src") for h in retrieved if h.get("src")}
+    texts = " ".join(h.get("text", "") for h in retrieved)
+    if value and required and all(c in refs for c in required) and value in texts:
+        marker = ", ".join(required)
+        answer = (f"Retrieved: {value} at {marker}. "
+                  f"Evidence: multi-query retrieval covered all required markers")
+        return {"answer": answer, "search": search, "retrieved": retrieved}
+    search = search_answer(mind_id, question)
+    retrieved = multi_query_retrieve(mind_id, question, limit=12)
     best = None
     if required:
         best = next((h for h in retrieved if h.get("src") in required
