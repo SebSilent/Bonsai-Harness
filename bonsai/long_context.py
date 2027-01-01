@@ -164,8 +164,11 @@ def retrieve(mind_id: str, query: str, *, limit: int = 8,
                               str(h.get("item_id"))))
     nav.sort(key=lambda h: (-float(h.get("score") or 0), -_marker_num(h),
                             str(h.get("item_id"))))
-    fact_limit = max(1, int(limit * 2 / 3))
-    hits = facts[:fact_limit] + nav[:max(1, limit - fact_limit)]
+    # Reserve room for exact facts, but do not waste the window when there are
+    # few/no L1 rows: navigation chunks should fill the remaining budget.
+    fact_limit = min(len(facts), max(1, int(limit * 2 / 3))) if facts else 0
+    nav_limit = max(1, limit - fact_limit)
+    hits = facts[:fact_limit] + nav[:nav_limit]
     out = []
     for h in hits:
         src = h.get("source_event") or ""
