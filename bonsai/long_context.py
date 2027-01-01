@@ -274,7 +274,8 @@ def evidence_messages(mind_id: str, case: dict, *, limit: int = 8,
     queries = [question]
     q = question.lower()
     if "hand" in q and "stage" in q:
-        queries.append("handoff stage terminal security code")
+        queries.append("handoff")
+        queries.append("stage alpha beta gamma delta epsilon zeta terminal code")
     if "pin value" in q or "recorded" in q:
         queries.append("pin recorded value")
     seen = set()
