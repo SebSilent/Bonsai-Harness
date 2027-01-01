@@ -66,20 +66,22 @@ def run_model_lane(cases: list[dict], *, port: int, followup_mode: str,
     for case in cases:
         started = time.time()
         mind = _sub_mind(base_mind, case["id"])
-        bonsai_bench.ingest_case(mind, case)
+        ingest = bonsai_bench.ingest_case(mind, case, mode="raw")
         final_request = long_context.final_answer_request(mind, case)
         messages = final_request["messages"]
         try:
             out = _post_chat(port, messages, mode=final_request["mode"])
-            reply = out["reply"]
+            raw_reply = out["reply"]
             usage = out["usage"]
         except Exception as exc:  # noqa: BLE001
-            reply = ""
+            raw_reply = ""
             usage = {"error": f"{type(exc).__name__}: {exc}"}
         retrieved = long_context.multi_query_retrieve(mind, case["question"], limit=12)
         retrieval = long_context.evaluate_retrieval(case, retrieved)
-        reply = long_context.augment_citations(case, reply, retrieved)
-        scored = bonsai_bench.evaluate(mind, case, reply)
+        reply = long_context.augment_citations(case, raw_reply, retrieved)
+        scored_pair = bonsai_bench.score_live_reply(mind, case, raw_reply, reply)
+        scored = scored_pair["model_only"]
+        augmented_scored = scored_pair["augmented"]
         safe = long_context.safe_followup(case, reply)
         followup = None
         if safe and followup_mode in GRAMMAR_FILES:
@@ -94,11 +96,14 @@ def run_model_lane(cases: list[dict], *, port: int, followup_mode: str,
             "case": case["id"],
             "family": case["family"],
             "mode": f"evidence_first+{followup_mode}",
+            "ingest": ingest["mode"],
             "passed": bool(scored.get("passed")),
             "metrics": scored.get("metrics", {}),
+            "scoring": {"model_only": scored, "augmented": augmented_scored},
             "retrieval": retrieval,
             "followup_safe": safe,
             "followup": followup,
+            "raw_reply_len": len(raw_reply),
             "reply_len": len(reply),
             "usage": usage,
             "wall_s": round(time.time() - started, 2),

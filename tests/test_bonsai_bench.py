@@ -263,6 +263,19 @@ class BenchTest(unittest.TestCase):
         self.assertTrue(good["passed"], good)
         self.assertFalse(bad["passed"])
 
+    # ── live scoring order ───────────────────────────────────────────────
+    def test_live_scoring_separates_model_only_from_augmented(self):
+        case = bonsai_bench.n1_needle(77, facts=4, filler_turns=30,
+                                      index=0, scale_hint=6)
+        key = case["answer_key"]
+        raw = f"the pin value is {key['value']}"
+        augmented = f"{raw}, cited {key['citation']}"
+        pair = bonsai_bench.score_live_reply(self.mind, case, raw, augmented)
+        self.assertFalse(pair["model_only"]["passed"])
+        self.assertTrue(pair["model_only"]["metrics"]["value"])
+        self.assertFalse(pair["model_only"]["metrics"]["citation"])
+        self.assertTrue(pair["augmented"]["passed"])
+
     # ── N4 ───────────────────────────────────────────────────────────────
     def test_n4_horizon_pair_scales_the_story_not_the_keys(self):
         pair = bonsai_bench.n4_horizon_pair(2, index=0)

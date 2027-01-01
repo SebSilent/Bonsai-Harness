@@ -406,3 +406,24 @@ lucky timing run.
     “memory” wording from published docs
   - updated README, docs, and main site copy to call the path artificial context
   - verified live Pages URLs after publish
+
+## Eval-integrity and portability overhaul
+
+- Phase 1 — remove bench answers from production code:
+  - `long_context._retrieval_queries()` no longer contains N-suite vocabulary or
+    fixed bench entity strings. It now fans out only from the question text:
+    verbatim question, quoted spans, capitalized runs, entity runs, and generic
+    content-word bigrams/trigrams, capped at 10 queries.
+  - `bonsai_bench.ingest_case()` gained `mode="raw"` as the default. Raw mode
+    writes only events and L2 chunk digests; it does not seed L1 facts, pins, or
+    ledger state from generator metadata.
+  - `mode="pre-distilled"` preserves the old oracle behavior and is explicitly
+    labeled in result rows.
+  - Live scripts switched to raw ingest. Oracle scripts switched to
+    pre-distilled and record `"ingest": "pre-distilled"`.
+  - Live scoring now separates `model_only` from `augmented`; augmentation runs
+    after primary grading.
+  - `harness_app` no longer imports `bonsai_bench` at module scope.
+  - Tests added for generic retrieval fan-out, static bench-vocabulary absence,
+    raw ingest not seeding facts/pins, pre-distilled labeling, and model-only vs
+    augmented scoring.

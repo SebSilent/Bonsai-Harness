@@ -60,7 +60,7 @@ _PREFERENCE_MARK = re.compile(
     r"\b(always|never|prefer|from now on|i like|i want|keep\b.*\bdo not|should)\b", re.I)
 _ENTITY = re.compile(
     r"(?<![\w/])("
-    r"[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]+)+"                 # CamelCase: AuthService, PaymentService
+    r"[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]+)+"                 # CamelCase entity names
     r"|[A-Z][A-Za-z0-9_]{2,}(?:[./_-][A-Za-z0-9_]+)+"    # dotted/pathed: config.json, a.b.c
     r"|[A-Z][a-z]{2,}(?: [A-Z][a-z]{2,}){0,3}"           # Title Case words: Postgres, Payment Service
     r")(?![\w])")

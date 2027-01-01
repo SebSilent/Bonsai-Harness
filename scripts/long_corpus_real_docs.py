@@ -187,7 +187,7 @@ def run(cases: list[dict], *, budget_tokens: int = 16384) -> dict:
     for case in cases:
         started = time.time()
         mind = _sub_mind(f"long-docs-{stamp}", case["id"])
-        bonsai_bench.ingest_case(mind, case)
+        ingest = bonsai_bench.ingest_case(mind, case, mode="pre-distilled")
         out = long_context.answer_for_case(mind, case)
         scored = bonsai_bench.evaluate(mind, case, out["answer"])
         retrieval = long_context.evaluate_retrieval(case, out["retrieved"])
@@ -197,6 +197,7 @@ def run(cases: list[dict], *, budget_tokens: int = 16384) -> dict:
         naive_scored = bonsai_bench.evaluate(mind_store.create()["mind_id"], case, naive["answer"])
         rows.append({
             "case": case["id"], "family": case["family"],
+            "ingest": ingest["mode"],
             "passed": bool(scored.get("passed")),
             "metrics": scored.get("metrics", {}),
             "retrieval": retrieval,

@@ -50,7 +50,7 @@ class LongContextLaneTest(unittest.TestCase):
     def test_retrieve_surfaces_needle_fact_and_citation(self):
         case = bonsai_bench.n1_needle(12, facts=8, filler_turns=120,
                                       index=0, scale_hint=12)
-        bonsai_bench.ingest_case(self.mind, case)
+        bonsai_bench.ingest_case(self.mind, case, mode="pre-distilled")
         long_context.prime(self.mind)
         hits = long_context.retrieve(self.mind, case["question"], limit=12)
         metrics = long_context.evaluate_retrieval(case, hits)
@@ -59,7 +59,7 @@ class LongContextLaneTest(unittest.TestCase):
 
     def test_search_answer_returns_citations_for_multihop(self):
         case = bonsai_bench.n2_multihop(13, index=0, hops=4)
-        bonsai_bench.ingest_case(self.mind, case)
+        bonsai_bench.ingest_case(self.mind, case, mode="pre-distilled")
         long_context.prime(self.mind)
         out = long_context.search_answer(self.mind, case["question"])
         self.assertTrue(out["citations"], out["search"])
@@ -68,7 +68,7 @@ class LongContextLaneTest(unittest.TestCase):
     def test_compile_long_desk_pages_retrieved_refs(self):
         case = bonsai_bench.n1_needle(14, facts=6, filler_turns=80,
                                       index=0, scale_hint=8)
-        bonsai_bench.ingest_case(self.mind, case)
+        bonsai_bench.ingest_case(self.mind, case, mode="pre-distilled")
         long_context.prime(self.mind)
         desk = long_context.compile_long_desk(
             self.mind, "task", case["question"], window=24000)
@@ -80,7 +80,7 @@ class LongContextLaneTest(unittest.TestCase):
 
     def test_evidence_messages_are_prose_first_and_citation_bearing(self):
         case = bonsai_bench.n2_multihop(31, index=0, hops=4)
-        bonsai_bench.ingest_case(self.mind, case)
+        bonsai_bench.ingest_case(self.mind, case, mode="pre-distilled")
         messages = long_context.evidence_messages(self.mind, case)
         self.assertEqual(messages[0]["role"], "system")
         self.assertIn("Evidence:", messages[1]["content"])
@@ -90,7 +90,7 @@ class LongContextLaneTest(unittest.TestCase):
     def test_followup_is_gated_on_a_safe_answer(self):
         case = bonsai_bench.n1_needle(32, facts=4, filler_turns=30,
                                       index=0, scale_hint=6)
-        bonsai_bench.ingest_case(self.mind, case)
+        bonsai_bench.ingest_case(self.mind, case, mode="pre-distilled")
         key = case["answer_key"]
         bad = long_context.safe_followup(case, "maybe the value exists")
         good = long_context.safe_followup(
@@ -213,21 +213,65 @@ class LongContextLaneTest(unittest.TestCase):
     def test_adversarial_distractor_and_superseded_regression(self):
         distract = bonsai_bench.n13_long_near_duplicate(
             77, index=0, entities=25, filler_turns=120, scale_hint=8)
-        bonsai_bench.ingest_case(self.mind, distract)
+        bonsai_bench.ingest_case(self.mind, distract, mode="pre-distilled")
         out = long_context.answer_for_case(self.mind, distract)
         self.assertTrue(bonsai_bench.evaluate(self.mind, distract, out["answer"])["passed"])
 
         super_mind = mind_store.create()["mind_id"]
         superseded = bonsai_bench.n12_long_superseded(
             78, index=0, updates=8, filler_turns=120, scale_hint=8)
-        bonsai_bench.ingest_case(super_mind, superseded)
+        bonsai_bench.ingest_case(super_mind, superseded, mode="pre-distilled")
         out2 = long_context.answer_for_case(super_mind, superseded)
         self.assertTrue(bonsai_bench.evaluate(super_mind, superseded, out2["answer"])["passed"])
+
+    def test_retrieval_queries_are_question_derived_not_bench_hardcoded(self):
+        f1 = long_context._retrieval_queries("What is the exact pin value for Aurora?")
+        f2 = long_context._retrieval_queries("Which module implements the Desk Compiler?")
+        self.assertNotEqual(f1, f2)
+        self.assertEqual(f1[0], "What is the exact pin value for Aurora?")
+        self.assertEqual(f2[0], "Which module implements the Desk Compiler?")
+        for q in ("What does the Widget do?", "Where is the bridge configured?",
+                  "Which engine handles the payment service?"):
+            for query in long_context._retrieval_queries(q):
+                low = query.lower()
+                self.assertNotIn("vaultkey", low)
+                self.assertNotIn("authservice", low)
+                self.assertNotIn("terminal code", low)
+                self.assertNotIn("lease current", low)
+
+    def test_no_bench_answer_vocabulary_in_production_modules(self):
+        banned = ("VaultKey", "AuthService", "terminal code", "lease current")
+        for path in (ROOT / "bonsai").glob("*.py"):
+            if path.name == "bonsai_bench.py":
+                continue
+            text = path.read_text(encoding="utf-8")
+            for token in banned:
+                self.assertNotIn(token, text, f"{path.name} contains {token!r}")
+
+    def test_raw_ingest_does_not_seed_bench_facts_or_pins(self):
+        case = bonsai_bench.n1_needle(17, facts=4, filler_turns=30,
+                                      index=0, scale_hint=6)
+        res = bonsai_bench.ingest_case(self.mind, case, mode="raw")
+        self.assertEqual(res["mode"], "raw")
+        self.assertEqual(res["facts"], 0)
+        self.assertEqual(mind_store.memory_count(self.mind, tier="L1"), 0)
+        self.assertGreater(mind_store.memory_count(self.mind, tier="L2"), 0)
+        self.assertEqual(mind_store.get_pins(self.mind), [])
+        self.assertEqual(mind_store.ledger_all(self.mind), [])
+
+    def test_pre_distilled_ingest_is_labeled_and_seeds_facts(self):
+        case = bonsai_bench.n1_needle(18, facts=4, filler_turns=30,
+                                      index=0, scale_hint=6)
+        res = bonsai_bench.ingest_case(self.mind, case, mode="pre-distilled")
+        self.assertEqual(res["mode"], "pre-distilled")
+        self.assertGreater(res["facts"], 0)
+        self.assertGreater(mind_store.memory_count(self.mind, tier="L1"), 0)
+        self.assertTrue(mind_store.get_pins(self.mind))
 
     def test_current_state_lines_surface_pins(self):
         case = bonsai_bench.n12_long_superseded(43, index=0, updates=4,
                                                 filler_turns=40, scale_hint=6)
-        bonsai_bench.ingest_case(self.mind, case)
+        bonsai_bench.ingest_case(self.mind, case, mode="pre-distilled")
         lines = long_context.current_state_lines(
             self.mind, case["question"])
         self.assertTrue(any("pin lease.current" in line for line in lines), lines)
@@ -236,7 +280,7 @@ class LongContextLaneTest(unittest.TestCase):
     def test_final_long_context_answer_disables_lazy_grammar(self):
         case = bonsai_bench.n1_needle(42, facts=4, filler_turns=30,
                                       index=0, scale_hint=6)
-        bonsai_bench.ingest_case(self.mind, case)
+        bonsai_bench.ingest_case(self.mind, case, mode="pre-distilled")
         req = long_context.final_answer_request(self.mind, case)
         self.assertEqual(req["mode"], "none")
         self.assertNotEqual(req["mode"], "lazy")
@@ -245,7 +289,7 @@ class LongContextLaneTest(unittest.TestCase):
 
     def test_augment_citations_appends_only_retrieved_markers(self):
         case = bonsai_bench.n2_multihop(41, index=0, hops=4)
-        bonsai_bench.ingest_case(self.mind, case)
+        bonsai_bench.ingest_case(self.mind, case, mode="pre-distilled")
         long_context.prime(self.mind)
         retrieved = long_context.retrieve(self.mind, case["question"], limit=8)
         key = case["answer_key"]
@@ -260,7 +304,7 @@ class LongContextLaneTest(unittest.TestCase):
     def test_answer_for_case_grades_against_bench(self):
         case = bonsai_bench.n1_needle(15, facts=6, filler_turns=80,
                                       index=0, scale_hint=8)
-        bonsai_bench.ingest_case(self.mind, case)
+        bonsai_bench.ingest_case(self.mind, case, mode="pre-distilled")
         out = long_context.answer_for_case(self.mind, case)
         scored = bonsai_bench.evaluate(self.mind, case, out["answer"])
         self.assertTrue(scored["passed"], scored)

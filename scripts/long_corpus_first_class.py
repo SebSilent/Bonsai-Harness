@@ -58,8 +58,11 @@ def run_first_class(cases: list[dict], *, port: int | None, base_mind: str,
     rows = []
     for case in cases:
         started = time.time()
-        mind = _sub_mind(base_mind, case["id"])
-        bonsai_bench.ingest_case(mind, case)
+        live_mind = _sub_mind(base_mind + ".raw", case["id"])
+        oracle_mind = _sub_mind(base_mind + ".pre", case["id"])
+        live_ingest = bonsai_bench.ingest_case(live_mind, case, mode="raw")
+        oracle_ingest = bonsai_bench.ingest_case(oracle_mind, case,
+                                                 mode="pre-distilled")
 
         # First-class oversized-query request. The "percept" is the full corpus
         # plus the question, exactly as an ordinary harness turn would receive it.
@@ -67,39 +70,49 @@ def run_first_class(cases: list[dict], *, port: int | None, base_mind: str,
             f"[{t.get('marker')}] {t.get('text')}" for t in case["turns"]
         ) + "\n\n" + case["question"]
         is_oversized = long_context.should_use_long_context(
-            oversized_text, budget_tokens)
+            oversized_text, budget_tokens, mind_id=live_mind)
         req = long_context.long_context_request(
-            mind, case["id"], oversized_text, window=budget_tokens,
+            live_mind, case["id"], oversized_text, window=budget_tokens,
             question=case["question"], limit=12)
         prompt_estimate = tokens.estimate_messages_tokens(req["messages"])
 
         retrieved = long_context.multi_query_retrieve(
-            mind, case["question"], limit=12)
+            live_mind, case["question"], limit=12)
         retrieval = long_context.evaluate_retrieval(case, retrieved)
-        oracle = long_context.answer_for_case(mind, case)
-        oracle_score = bonsai_bench.evaluate(mind, case, oracle["answer"])
+        oracle = long_context.answer_for_case(oracle_mind, case)
+        oracle_score = bonsai_bench.evaluate(oracle_mind, case, oracle["answer"])
 
         naive = long_context.naive_truncation_answer(case, budget_tokens=budget_tokens)
         naive_score = bonsai_bench.evaluate(mind_store.create()["mind_id"], case,
                                             naive["answer"])
 
         live = None
-        live_score = None
+        live_scores = {"model_only": {"passed": False, "metrics": {}},
+                       "augmented": {"passed": False, "metrics": {}}}
         if port is not None:
             try:
                 out = _post_chat(port, req["messages"])
-                reply = long_context.augment_citations(case, out["reply"], retrieved)
-                live = {"reply_len": len(reply), "usage": out["usage"],
-                        "model": out.get("model")}
-                live_score = bonsai_bench.evaluate(mind, case, reply)
+                raw_reply = out["reply"]
+                reply = long_context.augment_citations(case, raw_reply, retrieved)
+                live = {"raw_reply_len": len(raw_reply), "reply_len": len(reply),
+                        "usage": out["usage"], "model": out.get("model")}
+                live_scores = bonsai_bench.score_live_reply(
+                    live_mind, case, raw_reply, reply)
             except Exception as exc:  # noqa: BLE001
                 live = {"error": f"{type(exc).__name__}: {exc}"}
-                live_score = {"passed": False, "metrics": {"error": str(exc)}}
+                live_scores = {
+                    "model_only": {"passed": False,
+                                   "metrics": {"error": str(exc)}},
+                    "augmented": {"passed": False,
+                                  "metrics": {"error": str(exc)}},
+                }
 
         rows.append({
             "case": case["id"],
             "family": case["family"],
             "first_class_triggered": bool(is_oversized),
+            "ingest": {"live": live_ingest["mode"],
+                       "oracle": oracle_ingest["mode"]},
             "corpus_tokens_estimate": case.get("corpus_tokens_estimate"),
             "prompt_tokens_estimate": prompt_estimate,
             "retrieval": retrieval,
@@ -107,8 +120,10 @@ def run_first_class(cases: list[dict], *, port: int | None, base_mind: str,
             "oracle_metrics": oracle_score.get("metrics", {}),
             "naive_passed": bool(naive_score.get("passed")),
             "naive_truncated": naive["truncated"],
-            "live_passed": bool(live_score.get("passed")) if live_score else None,
-            "live_metrics": live_score.get("metrics", {}) if live_score else {},
+            "live_passed": bool(live_scores["model_only"].get("passed")) if port else None,
+            "live_model_only": live_scores["model_only"],
+            "live_augmented": live_scores["augmented"],
+            "live_metrics": live_scores["model_only"].get("metrics", {}) if port else {},
             "live": live,
             "wall_s": round(time.time() - started, 2),
         })

@@ -732,15 +732,19 @@ def _ext(case_id: str, i: int) -> str:
     return f"case.{case_id.replace('/', '.')}.{i}"
 
 
-def ingest_case(mind_id: str, case: dict) -> dict:
+def ingest_case(mind_id: str, case: dict, *, mode: str = "raw") -> dict:
     """Feed a case's turns into the mind. Replay-safe by stable ids.
 
-    Every turn → one event (`case.<case_id>.<i>`, marker in text), every
-    declared fact → one L1 memory item whose `source_event` is the marker
-    (SRC/FOCUS provenance carries the episode the desk cites), and every
-    fact name → a PIN seeded with that event as evidence, so PINS/LEDGER
-    rows cite episodes instead of asserting provenance-free.
+    `mode="raw"` is the eval-integrity default: write raw events and let the
+    artificial-context lane derive L2 chunk digests. It does not seed L1 facts,
+    pins, or ledger state from generator metadata.
+
+    `mode="pre-distilled"` preserves the old oracle behavior: every declared
+    fact becomes an L1 row and the latest fact per name is seeded into pins and
+    the ledger. Any result using it must be labeled as pre-distilled.
     """
+    if mode not in ("raw", "pre-distilled"):
+        raise ValueError("ingest mode must be raw or pre-distilled")
     added = events = facts = 0
     for i, turn in enumerate(case["turns"]):
         marker = turn.get("marker", f"{MARK_PAD}{i}")
@@ -748,26 +752,32 @@ def ingest_case(mind_id: str, case: dict) -> dict:
         r = mind_store.record_event(mind_id, ext_id=_ext(case["id"], i),
                                     role=turn["role"], text=text)
         events += 1 if r.get("inserted") else 0
-        for fact in turn.get("facts") or []:
-            item = mind_store.memory_add(
-                mind_id, tier="L1", kind="fact",
-                text=f"{fact['name']} is {fact['value']}",
-                salience=2.5, source_event=marker)
-            facts += 1 if item.get("item_id") else 0
+        if mode == "pre-distilled":
+            for fact in turn.get("facts") or []:
+                item = mind_store.memory_add(
+                    mind_id, tier="L1", kind="fact",
+                    text=f"{fact['name']} is {fact['value']}",
+                    salience=2.5, source_event=marker)
+                facts += 1 if item.get("item_id") else 0
         added += 1
-    # State seeding: the LAST fact of each name is the projection, with its
-    # episode as the evidence the desk's LEDGER/PINS lines carry.
-    latest: dict = {}
-    for i, turn in enumerate(case["turns"]):
-        for fact in turn.get("facts") or []:
-            latest[fact["name"]] = (fact["value"], i, turn.get("marker", ""))
-    for name, (value, i, _marker) in sorted(latest.items()):
-        ev = f"ev:{_ext(case['id'], i)}"
-        mind_store.ledger_upsert(mind_id, path=f"state.{name}", value=value,
-                                 commit_id="case-seed", evidence=[ev])
-        mind_store.put_pin(mind_id, key=name, kind="value", value=value,
-                           evidence=[ev])
-    return {"ok": True, "turns": added, "events": events, "facts": facts}
+
+    if mode == "pre-distilled":
+        latest: dict = {}
+        for i, turn in enumerate(case["turns"]):
+            for fact in turn.get("facts") or []:
+                latest[fact["name"]] = (fact["value"], i, turn.get("marker", ""))
+        for name, (value, i, _marker) in sorted(latest.items()):
+            ev = f"ev:{_ext(case['id'], i)}"
+            mind_store.ledger_upsert(mind_id, path=f"state.{name}", value=value,
+                                     commit_id="case-seed", evidence=[ev])
+            mind_store.put_pin(mind_id, key=name, kind="value", value=value,
+                               evidence=[ev])
+    else:
+        from . import long_context
+        long_context.chunk_events(mind_id)
+
+    return {"ok": True, "turns": added, "events": events, "facts": facts,
+            "mode": mode}
 
 
 def drive_pipeline(mind_id: str, case: dict) -> list[dict]:
@@ -874,6 +884,21 @@ def grade_batch(mind_id: str, cases: list[dict],
             "by_family": by_family,
             "rows": rows,
             "model_fingerprint": fingerprint}
+
+
+def score_live_reply(mind_id: str, case: dict, raw_reply: str,
+                     augmented_reply: str, *, model_fingerprint=None) -> dict:
+    """Score live output before and after harness citation augmentation.
+
+    The primary model score is always `model_only`: the raw served reply,
+    unmutated. `augmented` is a separate harness-assisted score and must not be
+    used as the headline model number.
+    """
+    model_only = evaluate(mind_id, case, raw_reply,
+                          model_fingerprint=model_fingerprint)
+    augmented = evaluate(mind_id, case, augmented_reply,
+                         model_fingerprint=model_fingerprint)
+    return {"model_only": model_only, "augmented": augmented}
 
 
 def _citation_forms(case: dict, ek: dict) -> list[list[str]]:

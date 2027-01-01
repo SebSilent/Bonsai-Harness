@@ -186,26 +186,48 @@ def retrieve(mind_id: str, query: str, *, limit: int = 8,
     return out
 
 
+_QUOTED = re.compile(r"[\"'“‘]([^\"'”’]{2,120})[\"'”’]")
+_CAPITALIZED_RUN = re.compile(
+    r"\b[A-Z][A-Za-z0-9_]*(?:[ ._-][A-Z][A-Za-z0-9_]*){1,4}\b")
+_MAX_QUERIES = 10
+
+
+def _content_tokens(text: str) -> list[str]:
+    return [t for t in re.findall(r"[A-Za-z0-9_]+", (text or "").lower())
+            if t not in _STOP]
+
+
+def _ngrams(tokens: list[str], n: int) -> list[str]:
+    if len(tokens) < n:
+        return []
+    return [" ".join(tokens[i:i + n]) for i in range(len(tokens) - n + 1)]
+
+
 def _retrieval_queries(question: str) -> list[str]:
-    """Deterministic query fan-out for long-context evidence retrieval."""
-    q = str(question or "")
-    lower = q.lower()
+    """Deterministic query fan-out derived only from the question text.
+
+    No bench vocabulary lives here. The fan-out is deliberately small:
+    verbatim question, quoted spans, capitalized/entity runs, then generic
+    content-word bigrams and trigrams.
+    """
+    q = str(question or "").strip()
+    if not q:
+        return []
     queries = [q]
-    if "hand" in lower and "stage" in lower:
-        queries.extend([
-            "handoff",
-            "branch alpha beta gamma delta epsilon zeta eta theta terminal code",
-            "stage alpha beta gamma delta epsilon zeta terminal code",
-        ])
-    if "pin value" in lower or "recorded" in lower:
-        queries.append("pin recorded value")
-    if "lease" in lower or "current" in lower:
-        queries.append("lease current update")
-    if "near-duplicate" in lower or "vaultkey" in lower:
-        queries.append("VaultKey pin")
-    if "authservice" in lower or "engine" in lower:
-        queries.append("AuthService current engine authoritative")
-    return list(dict.fromkeys(queries))
+    for m in _QUOTED.finditer(q):
+        span = m.group(1).strip()
+        if span:
+            queries.append(span)
+    for run in _CAPITALIZED_RUN.findall(q):
+        run = run.strip(" ._-")
+        if run:
+            queries.append(run)
+    for ent in _entities(q):
+        queries.append(ent)
+    toks = _content_tokens(q)
+    queries.extend(_ngrams(toks, 2))
+    queries.extend(_ngrams(toks, 3))
+    return list(dict.fromkeys(queries))[:_MAX_QUERIES]
 
 
 def multi_query_retrieve(mind_id: str, question: str, *, limit: int = 64) -> list[dict]:

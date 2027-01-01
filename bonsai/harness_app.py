@@ -20,9 +20,9 @@ from fastapi.responses import (HTMLResponse, JSONResponse, Response,
                                StreamingResponse)
 from fastapi.staticfiles import StaticFiles
 
-from . import (bonsai_bench, bonsai_store as store, c1, desk_directives,
-               desk_runtime, long_context, loop, mind_daemons, mind_search,
-               mind_store, session_memory)
+from . import (bonsai_store as store, c1, desk_directives, desk_runtime,
+               long_context, loop, mind_daemons, mind_search, mind_store,
+               session_memory)
 from . import config
 
 _PREF_KEY = "harness"
@@ -298,6 +298,7 @@ def build_app() -> FastAPI:
 
     @app.get("/api/bench/manifest")
     def bench_manifest():
+        from . import bonsai_bench
         cases = bonsai_bench.build_suite(42)
         return {"ok": True, **bonsai_bench.manifest(cases)}
 
