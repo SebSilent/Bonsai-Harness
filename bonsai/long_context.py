@@ -202,7 +202,7 @@ def _retrieval_queries(question: str) -> list[str]:
     return list(dict.fromkeys(queries))
 
 
-def multi_query_retrieve(mind_id: str, question: str, *, limit: int = 24) -> list[dict]:
+def multi_query_retrieve(mind_id: str, question: str, *, limit: int = 64) -> list[dict]:
     """Run the long-context retrieval fan-out and deduplicate hits."""
     seen = set()
     retrieved = []
@@ -256,7 +256,7 @@ def answer_for_case(mind_id: str, case: dict) -> dict:
     """
     prime(mind_id)
     question = case.get("question") or ""
-    retrieved = multi_query_retrieve(mind_id, question, limit=24)
+    retrieved = multi_query_retrieve(mind_id, question, limit=64)
     search = _empty_search()
     # N1/N2/N8 exact-with-citation cases: prefer the retrieved fact text and
     # its marker over the raw search partial, because the bench grader expects
@@ -289,7 +289,7 @@ def answer_for_case(mind_id: str, case: dict) -> dict:
                   f"Evidence: multi-query retrieval covered all required markers")
         return {"answer": answer, "search": search, "retrieved": retrieved}
     search = search_answer(mind_id, question)
-    retrieved = multi_query_retrieve(mind_id, question, limit=24)
+    retrieved = multi_query_retrieve(mind_id, question, limit=64)
     best = None
     if required:
         best = next((h for h in retrieved if h.get("src") in required
