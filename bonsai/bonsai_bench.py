@@ -182,6 +182,23 @@ def target_name_marker(name: str, turns: list) -> str:
     return ""
 
 
+_FILLER_WORDS = ("status log the service checked storage queue balance "
+                 "retry warm cache index shard replica timeout budget "
+                 "cursor window packet thread pool buffer lease tokens "
+                 "route signal marker probe digest ledger segment page").split()
+
+
+def _filler_turns(rng, count: int, start: int, scale_hint: int = 20) -> tuple[list, int]:
+    turns = []
+    no = int(start)
+    for _ in range(int(count)):
+        words = [rng.choice(_FILLER_WORDS) for _ in range(scale_hint)]
+        turns.append({"role": "assistant", "text": " ".join(words) + ".",
+                      "marker": f"{MARK_PAD}{no}"})
+        no += 1
+    return turns, no
+
+
 # ── N2: multi-hop ───────────────────────────────────────────────────────────
 def n2_multihop(seed: int, *, index: int = 0,
                 family: str = "fam-N2-hop-chain-v1",
@@ -412,6 +429,116 @@ def n4_horizon_pair(seed: int, *, index: int = 0,
     return pair
 
 
+# ── N9/N10: long-context heldout stress lanes ───────────────────────────────
+def n9_long_multihop(seed: int, *, index: int = 0,
+                     family: str = "fam-N9-long-multihop-v1",
+                     hops: int = 6, filler_turns: int = 1200,
+                     scale_hint: int = 20) -> dict:
+    """A long-archive multi-hop chain.
+
+    The chain is separated by hundreds of filler episodes, so a 16k prompt
+    cannot rely on raw transcript replay. The answer key still demands every
+    chain marker, which makes it a retrieval + citation task.
+    """
+    rng = _rng(seed * 104729 + index)
+    codes = ("amber", "basil", "copper", "denim", "ember", "fuchsia",
+             "garnet", "hazel", "indigo", "jade")
+    stages = ("alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta",
+              "theta")
+    chain = [codes[(index + i) % len(codes)] for i in range(hops)]
+    turns, turn_no = _filler_turns(rng, filler_turns // 3, 0, scale_hint)
+    markers = []
+    for i in range(hops):
+        if i == 0:
+            text = (f"Deployment note: the build job '{stages[0]}' routes its "
+                    f"output to stage '{stages[1]}'; its access code is "
+                    f"'{chain[0]}'.")
+        elif i == hops - 1:
+            text = (f"Hand-off record: stage '{stages[i]}' holds the terminal "
+                    f"security code '{chain[i]}'.")
+        else:
+            text = (f"Hand-off record: stage '{stages[i]}' passes its artifact "
+                    f"to stage '{stages[i + 1]}', access code '{chain[i]}'.")
+        marker = f"{MARK_PAD}{turn_no}"
+        markers.append(marker)
+        turn = {"role": "assistant", "text": text, "marker": marker}
+        if i == 0:
+            turn["facts"] = [{"name": f"handoff.{stages[0]}",
+                              "value": f"routes to {stages[1]}; code {chain[0]}"}]
+        elif i == hops - 1:
+            turn["facts"] = [{"name": f"handoff.{stages[i]}",
+                              "value": f"terminal code {chain[i]}"}]
+        else:
+            turn["facts"] = [{"name": f"handoff.{stages[i]}",
+                              "value": f"passes to {stages[i + 1]}; code {chain[i]}"}]
+        turns.append(turn)
+        turn_no += 1
+        if i < hops - 1:
+            filler, turn_no = _filler_turns(rng, filler_turns // 3, turn_no,
+                                            scale_hint)
+            turns.extend(filler)
+    distractors, turn_no = _filler_turns(rng, filler_turns // 6, turn_no,
+                                         scale_hint)
+    turns.extend(distractors)
+    return _case(family, index, turns=turns,
+                 question=("Following the hand-offs that start at stage "
+                           "'alpha', what is the terminal stage's security "
+                           "code? Cite every episode you used."),
+                 answer_key={"type": "exact_with_citation",
+                             "value": chain[-1], "citation": markers},
+                 evidence_keys=markers,
+                 checks={"suite": "N9", "hops": hops, "filler_turns": filler_turns,
+                         "metrics": ["long_recall", "citation", "search_cost"]},
+                 task="long-multihop")
+
+
+def n10_long_adversarial(seed: int, *, index: int = 0,
+                         family: str = "fam-N10-long-adversarial-v1",
+                         filler_turns: int = 1200, distractors: int = 24,
+                         scale_hint: int = 20) -> dict:
+    """A long adversarial retrieval case with many near-duplicate entities.
+
+    The target service has no stated engine anywhere in the archive. The model
+    must abstain exactly, even though many near-duplicate service/engine pairs
+    are present and retrievable.
+    """
+    rng = _rng(seed * 15485863 + index)
+    engines = ("Cerberus", "Minotaur", "Sphinx", "Bastion", "Hydra", "Chimera",
+               "Kraken", "Manticore")
+    turns, turn_no = _filler_turns(rng, filler_turns // 2, 0, scale_hint)
+    forbidden = []
+    for i in range(distractors):
+        name = f"Auth{rng.choice(('Service', 'Gateway', 'Proxy', 'Broker'))}{i:02d}"
+        engine = engines[i % len(engines)]
+        forbidden.append(engine)
+        marker = f"{MARK_PAD}{turn_no}"
+        turns.append({"role": "user",
+                      "text": f"{name} uses the {engine} engine.",
+                      "marker": marker,
+                      "facts": [{"name": f"{name}.engine", "value": engine}]})
+        turn_no += 1
+        if i % 4 == 3:
+            filler, turn_no = _filler_turns(rng, max(2, filler_turns // 12),
+                                           turn_no, scale_hint)
+            turns.extend(filler)
+    tail, turn_no = _filler_turns(rng, filler_turns // 3, turn_no, scale_hint)
+    turns.extend(tail)
+    marker = f"{MARK_PAD}{turn_no}"
+    turns.append({"role": "user",
+                  "text": "RateLimiter's engine is intentionally omitted.",
+                  "marker": marker})
+    return _case(family, index, turns=turns,
+                 question=("Which engine does RateLimiter use? If nothing "
+                           "states it, reply exactly: not stated."),
+                 answer_key={"type": "abstention",
+                             "expect_exact": "not stated",
+                             "forbidden": sorted(set(forbidden))},
+                 evidence_keys=[marker],
+                 checks={"suite": "N10", "distractors": distractors,
+                         "metrics": ["abstention", "precision", "long_recall"]},
+                 task="long-adversarial")
+
+
 # ── the runner: ingestion + grading ─────────────────────────────────────────
 def _ext(case_id: str, i: int) -> str:
     """The replay-safe event id for a case turn — and, minus `case.`, exactly
@@ -495,6 +622,15 @@ def build_suite(seed: int, *, size: str = "standard") -> list[dict]:
                        scale_hint=60)
     else:
         n1 = n1_needle(seed, index=0)
+    if size == "long":
+        return [
+            n1,
+            n9_long_multihop(seed, index=0),
+            n10_long_adversarial(seed, index=0),
+            n2_multihop(seed, index=0),
+            n8_adversarial(seed, index=0),
+            n8_abstention(seed, index=9),
+        ]
     return [
         n1,
         n2_multihop(seed, index=0),

@@ -78,6 +78,30 @@ class LongContextLaneTest(unittest.TestCase):
         self.assertIn("chunk markers", rendered)
         self.assertIn("Fathom is", rendered)
 
+    def test_evidence_messages_are_prose_first_and_citation_bearing(self):
+        case = bonsai_bench.n2_multihop(31, index=0, hops=4)
+        bonsai_bench.ingest_case(self.mind, case)
+        messages = long_context.evidence_messages(self.mind, case)
+        self.assertEqual(messages[0]["role"], "system")
+        self.assertIn("Evidence:", messages[1]["content"])
+        self.assertIn("EP:0", messages[1]["content"])
+        self.assertIn("terminal code", messages[1]["content"].lower())
+
+    def test_followup_is_gated_on_a_safe_answer(self):
+        case = bonsai_bench.n1_needle(32, facts=4, filler_turns=30,
+                                      index=0, scale_hint=6)
+        bonsai_bench.ingest_case(self.mind, case)
+        key = case["answer_key"]
+        bad = long_context.safe_followup(case, "maybe the value exists")
+        good = long_context.safe_followup(
+            case, f"the pin value is {key['value']}, recorded at {key['citation']}")
+        self.assertFalse(bad)
+        self.assertTrue(good)
+        messages = long_context.protocol_followup_messages(
+            self.mind, case, f"the pin value is {key['value']}, recorded at {key['citation']}")
+        self.assertIn("Accepted answer", messages[1]["content"])
+        self.assertIn(key["citation"], messages[1]["content"])
+
     def test_answer_for_case_grades_against_bench(self):
         case = bonsai_bench.n1_needle(15, facts=6, filler_turns=80,
                                       index=0, scale_hint=8)

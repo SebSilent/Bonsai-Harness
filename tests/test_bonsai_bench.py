@@ -190,6 +190,32 @@ class BenchTest(unittest.TestCase):
         self.assertEqual(len(no_show), 1)
         self.assertFalse(no_show[0]["passed"], "no-show is not exempt")
 
+    # ── N9 / N10 long heldout stress ─────────────────────────────────────
+    def test_n9_long_multihop_requires_all_chain_citations(self):
+        case = bonsai_bench.n9_long_multihop(21, index=0, hops=6,
+                                             filler_turns=180, scale_hint=8)
+        self.assertEqual(len(case["answer_key"]["citation"]), 6)
+        self.assertGreater(len(case["turns"]), 180)
+        bonsai_bench.ingest_case(self.mind, case)
+        markers = case["answer_key"]["citation"]
+        answer = f"terminal code {case['answer_key']['value']}, cited {', '.join(markers)}"
+        scored = bonsai_bench.evaluate(self.mind, case, answer)
+        self.assertTrue(scored["passed"], scored)
+        bad = bonsai_bench.evaluate(self.mind, case,
+                                    f"terminal code {case['answer_key']['value']}, cited EP:0")
+        self.assertFalse(bad["passed"])
+
+    def test_n10_long_adversarial_requires_clean_abstention(self):
+        case = bonsai_bench.n10_long_adversarial(22, index=0,
+                                                 filler_turns=120,
+                                                 distractors=8, scale_hint=8)
+        self.assertGreater(len(case["turns"]), 120)
+        bonsai_bench.ingest_case(self.mind, case)
+        good = bonsai_bench.evaluate(self.mind, case, "not stated")
+        self.assertTrue(good["passed"], good)
+        bad = bonsai_bench.evaluate(self.mind, case, "RateLimiter uses Cerberus")
+        self.assertFalse(bad["passed"])
+
     # ── N4 ───────────────────────────────────────────────────────────────
     def test_n4_horizon_pair_scales_the_story_not_the_keys(self):
         pair = bonsai_bench.n4_horizon_pair(2, index=0)

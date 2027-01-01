@@ -33,18 +33,23 @@ def _sub_mind(base: str, case_id: str) -> str:
 
 
 def build_long_cases(seed: int) -> list[dict]:
-    """Heldout long-context cases: 1M-ish needle, horizon pair, 4-hop."""
+    """Heldout long-context cases: needle, horizon pair, multi-hop, stress."""
     n1 = bonsai_bench.n1_needle(seed, facts=12, filler_turns=4200,
                                 index=0, scale_hint=60)
     n4 = bonsai_bench.n4_horizon_pair(seed, index=0, short_filler=80,
                                       long_filler=1200)
     n2 = bonsai_bench.n2_multihop(seed, index=0, hops=4)
+    n9 = bonsai_bench.n9_long_multihop(seed, index=0, hops=6,
+                                       filler_turns=1200, scale_hint=20)
+    n10 = bonsai_bench.n10_long_adversarial(seed, index=0,
+                                            filler_turns=1200,
+                                            distractors=24, scale_hint=20)
     # N4 is a pair object; grade its short and long halves as separate cases.
     short = dict(n4["short"])
     long_case = dict(n4["long"])
     short["id"] = f"{n4['id']}/short"
     long_case["id"] = f"{n4['id']}/long"
-    return [n1, short, long_case, n2]
+    return [n1, short, long_case, n2, n9, n10]
 
 
 def run_long_lane(cases: list[dict], *, base_mind: str = "") -> dict:

@@ -60,42 +60,48 @@ def _post_chat(port: int, messages: list[dict], *, mode: str,
     }
 
 
-def run_model_lane(cases: list[dict], *, port: int, mode: str,
+def run_model_lane(cases: list[dict], *, port: int, followup_mode: str,
                    base_mind: str) -> dict:
     rows = []
     for case in cases:
         started = time.time()
         mind = _sub_mind(base_mind, case["id"])
         bonsai_bench.ingest_case(mind, case)
-        long_context.prime(mind)
-        # Conservative 16k lane: the harness token estimate is heuristic, while
-        # llama-prism counts the exact chat-template prompt. 10k estimated desk
-        # leaves room for the exact tokenization plus the 320-token reserve.
-        built = long_context.compile_long_desk(
-            mind, "task", case["question"], window=10000, limit=3)
-        messages = [{"role": "system", "content": built["rendered"]}]
-        if built.get("user_message"):
-            messages.append({"role": "user", "content": built["user_message"]})
+        messages = long_context.evidence_messages(mind, case)
         try:
-            out = _post_chat(port, messages, mode=mode)
+            out = _post_chat(port, messages, mode="none")
             reply = out["reply"]
             usage = out["usage"]
         except Exception as exc:  # noqa: BLE001
             reply = ""
             usage = {"error": f"{type(exc).__name__}: {exc}"}
         scored = bonsai_bench.evaluate(mind, case, reply)
+        safe = long_context.safe_followup(case, reply)
+        followup = None
+        if safe and followup_mode in GRAMMAR_FILES:
+            followup_messages = long_context.protocol_followup_messages(
+                mind, case, reply)
+            try:
+                followup = _post_chat(port, followup_messages,
+                                      mode=followup_mode, max_tokens=160)
+            except Exception as exc:  # noqa: BLE001
+                followup = {"error": f"{type(exc).__name__}: {exc}"}
         rows.append({
             "case": case["id"],
             "family": case["family"],
-            "mode": mode,
+            "mode": f"evidence_first+{followup_mode}",
             "passed": bool(scored.get("passed")),
             "metrics": scored.get("metrics", {}),
+            "followup_safe": safe,
+            "followup": followup,
             "reply_len": len(reply),
             "usage": usage,
             "wall_s": round(time.time() - started, 2),
         })
     passed = sum(1 for r in rows if r["passed"])
-    return {"lane": f"model_{mode}", "total": len(rows), "passed": passed,
+    followups = sum(1 for r in rows if r.get("followup"))
+    return {"lane": f"evidence_first_{followup_mode}", "total": len(rows),
+            "passed": passed, "followups": followups,
             "rate": round(passed / max(1, len(rows)), 4), "rows": rows}
 
 
@@ -103,7 +109,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8080)
     ap.add_argument("--seed", type=int, default=99)
-    ap.add_argument("--modes", nargs="*", default=["lazy", "gbnf"],
+    ap.add_argument("--followup-modes", nargs="*", default=["none", "lazy", "gbnf"],
                     choices=["none", "lazy", "gbnf"])
     ap.add_argument("--out", type=Path,
                     default=ROOT / "eval-artifacts" / "long_context_model_experiment.json")
@@ -112,8 +118,8 @@ def main() -> int:
     cases = build_long_cases(a.seed)
     base_mind = f"long-model-{a.seed}-{int(time.time())}"
     runs = []
-    for mode in a.modes:
-        runs.append(run_model_lane(cases, port=a.port, mode=mode,
+    for mode in a.followup_modes:
+        runs.append(run_model_lane(cases, port=a.port, followup_mode=mode,
                                    base_mind=f"{base_mind}-{mode}"))
     manifest = {
         "generated": int(time.time()),
