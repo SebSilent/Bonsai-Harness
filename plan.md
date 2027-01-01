@@ -394,3 +394,8 @@ lucky timing run.
     artifact hashes.
   - `README.md` now leads with **artificial context**, not memory, and links the
     docs/results.
+- GitHub Pages created for this repo:
+  - workflow `.github/workflows/pages.yml` deploys `docs/`
+  - Pages enabled with `build_type=workflow`
+  - published URL: `https://sebsilent.dev/Bonsai-Harness/`
+  - landing page: `docs/index.html`

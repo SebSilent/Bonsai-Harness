@@ -83,7 +83,8 @@ Run the deterministic real docs/code stress without a live engine:
 
 ## Published result summary
 
-See [`artificial-context-results.json`](artificial-context-results.json).
+- Published site: [https://sebsilent.dev/Bonsai-Harness/](https://sebsilent.dev/Bonsai-Harness/)
+- Machine-readable summary: [`artificial-context-results.json`](artificial-context-results.json)
 
 Raw machine outputs are written under `eval-artifacts/` and are intentionally
 not committed. The curated JSON records the important metrics and artifact

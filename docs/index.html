@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonsai Harness · Artificial Context</title>
+<meta name="description" content="Bonsai Harness artificial-context stress results: a 16k model window answering ~500k-token corpora through .mind chunking, retrieval, and evidence-first prompting.">
+<link rel="canonical" href="https://sebsilent.dev/Bonsai-Harness/">
+<style>
+:root { --bg:#0d1112; --panel:#151b1d; --text:#e8eef0; --muted:#a7b4b8; --accent:#61aabc; --line:#263033; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+.wrap { max-width:1080px; margin:0 auto; padding:32px 20px 72px; }
+header { border-bottom:1px solid var(--line); margin-bottom:28px; padding-bottom:18px; }
+a { color:var(--accent); }
+h1 { margin:0 0 10px; font-size:clamp(30px,5vw,54px); line-height:1.05; letter-spacing:-.03em; }
+h2 { margin:34px 0 12px; font-size:24px; }
+p { color:var(--muted); }
+.lead { font-size:20px; color:var(--text); max-width:820px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:22px 0 30px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; }
+.k { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.08em; }
+.v { font-size:28px; font-weight:700; margin-top:8px; }
+table { width:100%; border-collapse:collapse; margin:16px 0 28px; }
+th,td { border-bottom:1px solid var(--line); padding:10px; text-align:left; vertical-align:top; }
+th { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.08em; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:#101719; border:1px solid var(--line); border-radius:6px; padding:1px 5px; }
+.note { border-left:3px solid var(--accent); padding:12px 16px; color:var(--muted); background:rgba(97,170,188,.06); }
+footer { color:var(--muted); border-top:1px solid var(--line); margin-top:36px; padding-top:18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Bonsai Harness: Artificial Context</h1>
+<p class="lead">A 16k model window can answer queries from a ~500k-token raw corpus by compiling bounded evidence through SQL/`.mind`. This is artificial context, not “memory” in the `.md`/`.txt` sense.</p>
+<p><a href="https://github.com/SebSilent/Bonsai-Harness">Source repository</a> · <a href="https://sebsilent.dev/work/bonsai-harness/">Case study</a> · <a href="artificial-context-results.json">Machine-readable results</a></p>
+</header>
+
+<section>
+<h2>Headline result</h2>
+<div class="grid">
+<div class="card"><div class="k">Raw corpus</div><div class="v">592,086</div><p>estimated tokens from real repo docs/code</p></div>
+<div class="card"><div class="k">Live prompt</div><div class="v">6,154</div><p>actual prompt tokens used by the 16k model</p></div>
+<div class="card"><div class="k">Naive truncation</div><div class="v">Fails</div><p>needle is outside the raw 16k prefix</p></div>
+<div class="card"><div class="k">Artificial context</div><div class="v">Passes</div><p>C1 and base lanes answer the needle correctly</p></div>
+</div>
+<p class="note">The point is not that the model has a 500k window. The point is that the harness builds a bounded artificial context from `.mind` so the 16k window behaves like it can work across a much larger corpus.</p>
+</section>
+
+<section>
+<h2>Stress matrix</h2>
+<table>
+<thead><tr><th>Stress</th><th>Raw corpus</th><th>Naive truncation</th><th>Artificial context</th><th>Live result</th></tr></thead>
+<tbody>
+<tr><td>Single big needle prompt</td><td>592,086 estimated tokens</td><td>fails</td><td>retrieval hit; 3,613 estimated prompt tokens</td><td>C1 correct, base correct</td></tr>
+<tr><td>First-class 5-case stress</td><td>~637k estimated tokens per case</td><td>0/5</td><td>5/5 deterministic oracle</td><td>C1 5/5, base 5/5</td></tr>
+<tr><td>Real docs/code 5-case stress</td><td>~616k estimated tokens per case</td><td>0/5</td><td>5/5 deterministic oracle</td><td>—</td></tr>
+<tr><td>Heldout long-context bench</td><td>mixed long cases</td><td>—</td><td>10/10 deterministic oracle</td><td>C1 10/10, base 10/10</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>How it works</h2>
+<p>The first-class path is wired into the ordinary harness turn:</p>
+<table>
+<thead><tr><th>Stage</th><th>Behavior</th></tr></thead>
+<tbody>
+<tr><td>Detect</td><td>`should_use_long_context()` triggers on oversized percepts or an active `.mind` corpus.</td></tr>
+<tr><td>Ingest</td><td>`ingest_long_text()` splits the corpus into durable `.mind` events and chunk digests.</td></tr>
+<tr><td>Retrieve</td><td>Multi-query retrieval and multi-hop search select bounded evidence.</td></tr>
+<tr><td>Prompt</td><td>The harness builds an evidence-first prompt under the 16k budget.</td></tr>
+<tr><td>Answer</td><td>The final answer path stays lazy-grammar-free; grammar can only be an optional follow-up.</td></tr>
+<tr><td>Abstain</td><td>If retrieval cannot support the answer, the harness gracefully abstains instead of inventing context.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>Reproduce</h2>
+<pre><code>bash /home/silent/Projects/LLM/run_bonsai_c1.sh max
+
+cd "/home/silent/Projects/Bonsai Harness"
+.venv/bin/python scripts/big_prompt_artificial_context.py \
+  --target-tokens 500000 \
+  --port 8080 \
+  --out eval-artifacts/big_prompt_artificial_context_500k.json
+
+.venv/bin/python scripts/long_corpus_first_class.py \
+  --target-tokens 500000 \
+  --port 8080 \
+  --out eval-artifacts/long_corpus_first_class_500k_c1.json</code></pre>
+</section>
+
+<footer>
+<p>Bonsai Harness · MIT · published artificial-context stress results.</p>
+</footer>
+</div>
+</body>
+</html>

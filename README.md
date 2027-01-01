@@ -20,6 +20,8 @@ Published stress result: a real repo docs/code corpus of **592,086 estimated
 tokens** was answered correctly by live C1/base models using only **6,154
 actual prompt tokens**. Naive 16k truncation failed.
 
+Published site: [https://sebsilent.dev/Bonsai-Harness/](https://sebsilent.dev/Bonsai-Harness/)
+
 See [`docs/ARTIFICIAL_CONTEXT.md`](docs/ARTIFICIAL_CONTEXT.md) and
 [`docs/artificial-context-results.json`](docs/artificial-context-results.json).
 
