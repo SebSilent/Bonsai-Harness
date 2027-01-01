@@ -371,3 +371,19 @@ lucky timing run.
     should make the long-context model lane use no grammar for final answers,
     or split protocol enforcement into a second short desk turn after the
     evidence answer.
+- Terminology correction: this lane is **artificial context** built from SQL/`.mind`,
+  not "memory". `.md`/`.txt` agent logs are not the context mechanism; `.mind`
+  chunking/retrieval is the mechanism that extends a 16k window.
+- Big-prompt artificial-context stress (`scripts/big_prompt_artificial_context.py`):
+  - raw corpus built from real repo docs/code: **592,086 estimated tokens**
+  - naive truncation: **fails**, needle is outside the 16k prefix
+  - artificial context triggered automatically
+  - retrieval hit: **true**, 24 retrieved chunks
+  - artificial prompt estimate: **3,613 tokens**; live actual prompt: **6,154 tokens**
+  - live C1 answer: **correct needle**, latency **38.7s**
+  - live base answer: **correct needle**, latency **34.8s**
+  - outputs:
+    `eval-artifacts/big_prompt_artificial_context_500k.json`,
+    `eval-artifacts/big_prompt_artificial_context_500k_base.json`
+  - fixes required: raised chunk ceiling to 1024 and let retrieval fill unused
+    fact quota. Commits: `30380b5`, `36e5110`.

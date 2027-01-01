@@ -1,18 +1,19 @@
-"""Long-context emulation lane for the 16k desk harness.
+"""Artificial-context lane for the 16k desk harness.
 
-The goal is not to ship a 500k prompt. It is to make the 16k window behave as
-if it had a much larger working archive:
+The goal is not to ship a 500k prompt. It is to make a 16k window behave as if
+it had a much larger working context:
 
 1. raw events stay durable in `.mind`;
-2. bounded chunk digests turn a long archive into addressable memory rows;
+2. bounded chunk digests turn a long corpus into addressable artificial-context
+   rows;
 3. hybrid retrieval + multi-hop search selects only the evidence that fits the
    desk;
 4. the normal Desk Compiler remains the sole authority for what enters the
    model request.
 
-This module is deterministic and model-free. It is the harness-side memory lane
-that can be compared against the C1/base grammar baselines without pretending
-that grammar alone solves long-context recall.
+This module is deterministic and model-free. It is the harness-side artificial
+context path that can be compared against C1/base grammar baselines without
+pretending that grammar alone solves long-context recall.
 """
 
 from __future__ import annotations
