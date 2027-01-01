@@ -228,9 +228,14 @@ lucky timing run.
   - **Base lane, max mode** (`run_bonsai.sh max`, stable):
     no grammar **0/10**, lazy grammar **6/10**, wire grammar **4/10**.
     Manifest: `eval-artifacts/p1_matrix_base.json`.
-  - **C1 max mode blocker:** `run_bonsai_c1.sh max` crashes reproducibly on the
-    M-003 `c06-stale-redo` request (`server_context_impl::update_slots()` abort,
-    exit -6), with no model result for that case. The stable C1 correctness
-    matrix above therefore uses `plain` mode; max-mode timing/correctness needs
-    a separate llama-prism/MTP investigation before promotion.
+  - **C1 max-mode crash reproduced and mitigated:** the crash is tied to
+    `--spec-draft-n-max 2` in `run_bonsai_c1.sh max`. It aborts on
+    `c06-stale-redo` (`server_context_impl::update_slots()`, exit -6).
+    `--spec-draft-n-max 1` completes the full ladder with lazy grammar and
+    wire grammar. `run_bonsai_c1.sh max` is now pinned to **n_max 1** for the
+    C1 desk lane until the llama-prism MTP bug is fixed.
+  - **C1 lane, max mode with n_max 1**: no grammar **1/10**, lazy grammar
+    **8/10**, wire grammar **8/10**. Manifest:
+    `eval-artifacts/p1_matrix_c1_nmax1.json`. A script rerun after the change
+    also passed lazy **8/10** (`eval-artifacts/p1_matrix_c1_script_nmax1_lazy.json`).
   - No engine was left running after the rerun.
