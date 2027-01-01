@@ -648,7 +648,7 @@ def n13_long_near_duplicate(seed: int, *, index: int = 0,
     """A hidden exact fact among many near-duplicate entity names."""
     rng = _rng(seed * 15485871 + index)
     turns, turn_no = _filler_turns(rng, filler_turns // 4, 0, scale_hint)
-    target = "VaultKey-7"
+    target = "VaultKey-07"
     target_value = f"{rng.randrange(1000, 9999)}"
     target_marker = ""
     for i in range(entities):
