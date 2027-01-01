@@ -279,13 +279,17 @@ def evidence_messages(mind_id: str, case: dict, *, limit: int = 8,
             break
         lines.append(line)
         used += len(line)
+    markers = [h.get("src") for h in retrieved if h.get("src")]
+    marker_line = ", ".join(dict.fromkeys(markers))
     system = (
         "You are answering from retrieved evidence only. Do not invent missing "
         "facts. Give a direct prose answer and cite every EP marker shown in "
-        "the evidence that you used. If the evidence says a fact is omitted or "
+        "the evidence that you used. For multi-hop chains, cite every chain "
+        "marker in the order used. If the evidence says a fact is omitted or "
         "not stated, answer exactly: not stated."
     )
-    user = f"Question: {question}\n\nEvidence:\n" + "\n".join(lines)
+    user = (f"Question: {question}\n\nEvidence:\n" + "\n".join(lines) +
+            f"\n\nAvailable EP markers: {marker_line}")
     return [{"role": "system", "content": system},
             {"role": "user", "content": user}]
 
