@@ -255,6 +255,48 @@ lucky timing run.
     The C1 adapter improves heldout lazy acceptance from 18/60 to 36/60,
     but both lanes still fail adversarial N7/N8 constraints.
   - No engine was left running after the rerun.
+- Long-context mode is now a first-class harness path:
+  - `long_context.should_use_long_context()` detects ordinary percepts that are
+    too large for the 16k budget.
+  - `long_context.ingest_long_text()` automatically chunks oversized input into
+    durable `.mind` events and chunk digests.
+  - `long_context.long_context_request()` builds a bounded evidence-first
+    request and trims the retrieval window until the prompt fits.
+  - `loop.run_turn()` and the harness turn endpoint now route oversized
+    percepts through this path instead of overflowing the desk compiler.
+  - Integration tests cover automatic chunking/retrieval/summarization,
+    real repo text/code budget fit, loop routing, naive truncation comparison,
+    adversarial distractors/superseded facts, and graceful abstention.
+- 500k-equivalent synthetic stress (`scripts/long_corpus_experiment.py`,
+  seed 101, target 500k):
+  - Evidence-first oracle: **5/5**.
+  - Naive truncation oracle: **1/5**.
+  - Citation recall: 1.0 for needle/multihop/near-duplicate; 0.0 for
+    superseded/abstention rows where the oracle used the durable pin or abstention
+    path rather than retrieved citation markers.
+  - Estimated corpus sizes: N1 550k, N9 1.56M, N10 825k, N12 2.34M, N13 1.61M
+    harness-estimated tokens.
+  - Evidence prompt estimates stayed under 1.7k tokens.
+- Real long-document/code stress (`scripts/long_corpus_real_docs.py`,
+  repo files repeated to ~500k estimated tokens):
+  - Evidence-first oracle: **5/5**.
+  - Naive truncation oracle: **0/5**.
+  - Citation recall: **1.0** for needle, multi-hop, superseded, and distractor;
+    abstention reports 0.0 by design.
+  - Estimated corpus sizes: ~616k tokens per case; prompt estimates 1.0k–3.0k.
+- Live long-context lanes (120k target, 5 cases, final answer lazy-grammar-free):
+  - C1 adapter: no follow-up **5/5**, lazy follow-up **5/5**, wire follow-up **5/5**;
+    prompt tokens 8.9k total, wall time 168–311s.
+  - Base model: no follow-up **5/5**, lazy follow-up **5/5**, wire follow-up **5/5**;
+    prompt tokens 8.9k total, wall time 151–178s.
+  - Outputs:
+    `eval-artifacts/long_corpus_live_c1_120k.json`,
+    `eval-artifacts/long_corpus_live_base_120k.json`,
+    `eval-artifacts/long_corpus_500k.json`,
+    `eval-artifacts/long_corpus_real_docs_500k.json`.
+  - Interpretation: the harness memory lane, not grammar, is doing the long-context
+    work. Grammar follow-ups no longer change final acceptance because the final
+    answer path is evidence-first and lazy-grammar-free.
 - Heldout long-context bench expanded with 4 harder tasks:
   - `n11_long_branch_chain`: 8-hop chain with decoy hand-offs.
   - `n12_long_superseded`: repeated lease updates; only latest marker is valid.
