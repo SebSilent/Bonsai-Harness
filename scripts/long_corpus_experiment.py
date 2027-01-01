@@ -35,9 +35,10 @@ def build_corpus_cases(seed: int = 101, *, target_tokens: int = 500_000) -> list
     `target_tokens` is a harness estimate, not provider-exact. The cases are:
     needle, multi-hop, superseded fact, distractor/near-duplicate, abstention.
     """
-    # A conservative word is ~6 chars and the harness estimate is 4 chars/token.
-    filler_turns = max(1200, int(target_tokens * 4 / 6 / 12))
-    scale_hint = max(40, int(target_tokens * 4 / 6 / max(1, filler_turns)))
+    # The harness estimates 4 chars/token and filler words average ~6 chars,
+    # so one `scale_hint=60` filler turn is roughly 90 estimated tokens.
+    scale_hint = 60
+    filler_turns = max(800, int(target_tokens / 90))
     n1 = bonsai_bench.n1_needle(seed, facts=12, filler_turns=filler_turns,
                                 index=0, scale_hint=scale_hint)
     n9 = bonsai_bench.n9_long_multihop(seed, index=0, hops=8,
