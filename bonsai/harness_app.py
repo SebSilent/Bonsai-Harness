@@ -224,10 +224,12 @@ def build_app() -> FastAPI:
         def gen():
             # the desk compiles first; a refusal is announced, never silent
             try:
-                if long_context.should_use_long_context(text, _desk_window()):
+                if long_context.should_use_long_context(text, _desk_window(),
+                                                         mind_id=sid):
                     built = long_context.long_context_request(
                         sid, sid, text, window=_desk_window())
                     desk_note = "long " + built["desk"]["hash"][:12]
+                    pointer["long_context_telemetry"] = built.get("telemetry")
                 else:
                     built = desk_runtime.build_request(
                         sid, sid, text, window=_desk_window(), variant="B")
@@ -260,6 +262,8 @@ def build_app() -> FastAPI:
                         pass
                     rec["updated"] = __import__("time").time()
                     rec["model_fingerprint"] = fingerprint
+                    if pointer.get("long_context_telemetry"):
+                        rec["long_context_telemetry"] = pointer["long_context_telemetry"]
                     store.save(rec)
                     # the directive seam: parse + execute (verdicts render
                     # into the NEXT desk automatically)

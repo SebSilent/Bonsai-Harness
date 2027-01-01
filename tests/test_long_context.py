@@ -165,6 +165,65 @@ class LongContextLaneTest(unittest.TestCase):
         self.assertLessEqual(pointer["invocations"][0]["messages_tokens"],
                              16384)
 
+    def test_long_context_remains_active_for_continuation(self):
+        doc = ("needle: VaultKey-999 value 12345\n" +
+               ("filler line with many repeated words. " * 2000) +
+               "\nWhat is the VaultKey-999 value?")
+        long_context.long_context_request(self.mind, "task", doc, window=16384)
+        self.assertTrue(long_context.is_active(self.mind))
+        self.assertTrue(long_context.should_use_long_context(
+            "What is the VaultKey-999 value?", 16384, mind_id=self.mind))
+
+    def test_long_context_memory_persists_across_reopen(self):
+        doc = "\n".join(f"EP:{i} service {i} uses engine{i}." for i in range(500))
+        doc += "\nQuestion: Which engine does service 401 use?"
+        long_context.ingest_long_text(self.mind, doc, task_id="persist")
+        reopened = mind_store.create(self.mind)["mind_id"]
+        self.assertGreaterEqual(mind_store.memory_count(reopened, tier="L2"), 3)
+        raw = mind_store.memory_search(reopened, "service 401 engine", limit=10,
+                                       pool=5000)
+        self.assertTrue(any("401" in (r.get("text") or "") for r in raw), raw)
+        hits = long_context.multi_query_retrieve(reopened, "service 401 engine")
+        self.assertTrue(hits)
+
+    def test_long_context_request_telemetry(self):
+        doc = ("needle: VaultKey-999 value 12345\n" +
+               ("filler line with many repeated words. " * 2000) +
+               "\nWhat is the VaultKey-999 value?")
+        req = long_context.long_context_request(self.mind, "task", doc,
+                                                window=16384)
+        tel = req["telemetry"]
+        self.assertEqual(tel["mode"], "oversized_query")
+        self.assertGreater(tel["retrieval_hits"], 0)
+        self.assertLess(tel["budget_ratio"], 1.0)
+        self.assertGreater(tel["prompt_tokens_estimate"], 0)
+
+    def test_fallback_abstention_is_graceful(self):
+        case = {"answer_key": {"type": "abstention", "expect_exact": "not stated"}}
+        self.assertEqual(long_context.fallback_abstention(case, "guess", []),
+                         "not stated")
+        exact = {"answer_key": {"type": "exact_with_citation", "value": "x",
+                                "citation": "EP:1"}}
+        self.assertEqual(long_context.fallback_abstention(exact, "x", []),
+                         "not stated in retrieved evidence")
+        good = long_context.fallback_abstention(
+            exact, "x at EP:1", [{"src": "EP:1", "text": "x"}])
+        self.assertEqual(good, "x at EP:1")
+
+    def test_adversarial_distractor_and_superseded_regression(self):
+        distract = bonsai_bench.n13_long_near_duplicate(
+            77, index=0, entities=25, filler_turns=120, scale_hint=8)
+        bonsai_bench.ingest_case(self.mind, distract)
+        out = long_context.answer_for_case(self.mind, distract)
+        self.assertTrue(bonsai_bench.evaluate(self.mind, distract, out["answer"])["passed"])
+
+        super_mind = mind_store.create()["mind_id"]
+        superseded = bonsai_bench.n12_long_superseded(
+            78, index=0, updates=8, filler_turns=120, scale_hint=8)
+        bonsai_bench.ingest_case(super_mind, superseded)
+        out2 = long_context.answer_for_case(super_mind, superseded)
+        self.assertTrue(bonsai_bench.evaluate(super_mind, superseded, out2["answer"])["passed"])
+
     def test_current_state_lines_surface_pins(self):
         case = bonsai_bench.n12_long_superseded(43, index=0, updates=4,
                                                 filler_turns=40, scale_hint=6)

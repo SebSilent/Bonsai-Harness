@@ -66,9 +66,19 @@ def run_turn(mind_id: str, task_id: str, percept: str, *, session: str,
     if memory_pointer is not None:
         memory_pointer["model_fingerprint"] = fingerprint
         memory_pointer["invocations"] = invocations
-    if long_context.should_use_long_context(percept, window):
-        built = long_context.long_context_request(
-            mind_id, task_id, percept, window=window)
+    if long_context.should_use_long_context(percept, window, mind_id=mind_id):
+        try:
+            built = long_context.long_context_request(
+                mind_id, task_id, percept, window=window)
+            if memory_pointer is not None:
+                memory_pointer["long_context_telemetry"] = built.get("telemetry")
+            yield {"type": "long_context", "state": built.get("telemetry", {})}
+        except Exception as exc:  # noqa: BLE001 - loud, bounded fallback
+            yield {"type": "notify", "level": "warn",
+                   "message": f"long-context fallback: {type(exc).__name__}"}
+            built = desk_runtime.build_request(mind_id, task_id, percept,
+                                               window=window, tools=schemas,
+                                               variant="B")
     else:
         built = desk_runtime.build_request(mind_id, task_id, percept,
                                            window=window, tools=schemas,

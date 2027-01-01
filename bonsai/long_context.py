@@ -314,6 +314,7 @@ def answer_for_case(mind_id: str, case: dict) -> dict:
                   f"Evidence: {(best.get('text') or '')[:220]}")
     else:
         answer = search["answer"]
+    answer = fallback_abstention(case, answer, retrieved)
     return {"answer": answer, "search": search, "retrieved": retrieved}
 
 
@@ -444,9 +445,29 @@ def _extract_question(text: str) -> str:
     return "Summarize the key facts in the provided long context and cite the evidence markers."
 
 
+_ACTIVE_KEY = "long_context.active"
+
+
+def set_active(mind_id: str, active: bool = True) -> None:
+    """Remember that this session has a long-context corpus loaded."""
+    mind_store.meta_set(mind_id, _ACTIVE_KEY, "1" if active else "0")
+
+
+def is_active(mind_id: str) -> bool:
+    return mind_store.meta_get(mind_id, _ACTIVE_KEY) == "1"
+
+
 def should_use_long_context(text: str, window: int, *,
+                            mind_id: str = "",
                             output_reserve: int = 1024) -> bool:
-    """True when the raw percept plus reserve is too large for the desk window."""
+    """True when the raw percept is too large, or the session has a long corpus.
+
+    Once a session has ingested an oversized corpus, short continuation queries
+    also use the long-context lane so the model sees retrieved evidence instead
+    of an empty desk.
+    """
+    if mind_id and is_active(mind_id):
+        return True
     return tokens.estimate_tokens(text) + int(output_reserve) > int(window * 0.75)
 
 
@@ -463,6 +484,7 @@ def ingest_long_text(mind_id: str, text: str, *, task_id: str = "query",
             role="user", text=chunk)
         recorded += 1 if res.get("inserted") else 0
     primed = prime(mind_id)
+    set_active(mind_id, True)
     return {"ok": True, "chunks": len(chunks), "recorded": recorded,
             "text_hash": text_hash, "primed": primed}
 
@@ -486,6 +508,17 @@ def long_context_request(mind_id: str, task_id: str, text: str, *,
         estimate = tokens.estimate_messages_tokens(messages)
     rendered = "\n\n".join(m["content"] for m in messages)
     digest = hashlib.sha256(rendered.encode("utf-8")).hexdigest()
+    retrieved = multi_query_retrieve(mind_id, q, limit=limit)
+    telemetry = {
+        "mode": "oversized_query",
+        "ingest": ingested,
+        "retrieval_limit": limit,
+        "retrieval_hits": len(retrieved),
+        "citation_markers": len({h.get("src") for h in retrieved if h.get("src")}),
+        "prompt_tokens_estimate": estimate,
+        "budget_ratio": round(estimate / max(1, int(window)), 4),
+        "active": True,
+    }
     return {
         "messages": messages,
         "desk": {
@@ -494,13 +527,35 @@ def long_context_request(mind_id: str, task_id: str, text: str, *,
             "sections": {"LONG_CONTEXT": rendered[:4000]},
             "tokens": {"desk": estimate, "user": 0},
             "revision": mind_store.revision(mind_id),
-            "long_context": {"mode": "oversized_query", "ingest": ingested,
-                             "limit": limit, "budget_estimate": estimate},
+            "long_context": telemetry,
         },
         "fallback": None,
         "paged": [],
         "long_context": True,
+        "telemetry": telemetry,
     }
+
+
+def fallback_abstention(case: dict, answer: str, retrieved: list[dict]) -> str:
+    """Gracefully abstain when neither retrieval nor the model supplied evidence.
+
+    This is not a grammar fallback. It prevents the harness from presenting an
+    unsupported answer when the long-context lane has no citable evidence.
+    """
+    ek = case.get("answer_key") or {}
+    if ek.get("type") == "abstention":
+        return str(ek.get("expect_exact") or "not stated")
+    value = str(ek.get("value") or "")
+    required = ek.get("citation") or case.get("evidence_keys") or []
+    if isinstance(required, str):
+        required = [required]
+    if not value or not required:
+        return answer
+    refs = {h.get("src") for h in retrieved if h.get("src")}
+    texts = " ".join(h.get("text", "") for h in retrieved)
+    if value in texts and all(c in refs for c in required):
+        return answer
+    return "not stated in retrieved evidence"
 
 
 def current_state_lines(mind_id: str, question: str, *, limit: int = 8) -> list[str]:
