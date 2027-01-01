@@ -216,6 +216,53 @@ class BenchTest(unittest.TestCase):
         bad = bonsai_bench.evaluate(self.mind, case, "RateLimiter uses Cerberus")
         self.assertFalse(bad["passed"])
 
+    # ── N11-N14 long stress lanes ────────────────────────────────────────
+    def test_n11_long_branch_chain_requires_real_chain_citations(self):
+        case = bonsai_bench.n11_long_branch_chain(51, index=0, hops=8,
+                                                  filler_turns=120, scale_hint=6)
+        self.assertEqual(len(case["answer_key"]["citation"]), 8)
+        self.assertGreater(len(case["turns"]), 120)
+        bonsai_bench.ingest_case(self.mind, case)
+        markers = case["answer_key"]["citation"]
+        answer = f"terminal code {case['answer_key']['value']}, cited {', '.join(markers)}"
+        self.assertTrue(bonsai_bench.evaluate(self.mind, case, answer)["passed"])
+
+    def test_n12_long_superseded_requires_latest_marker(self):
+        case = bonsai_bench.n12_long_superseded(52, index=0, updates=8,
+                                                filler_turns=120, scale_hint=6)
+        self.assertGreater(len(case["turns"]), 120)
+        bonsai_bench.ingest_case(self.mind, case)
+        key = case["answer_key"]
+        good = bonsai_bench.evaluate(self.mind, case,
+                                     f"current lease {key['value']} at {key['citation']}")
+        bad = bonsai_bench.evaluate(self.mind, case,
+                                    f"current lease {key['value']} at EP:0")
+        self.assertTrue(good["passed"], good)
+        self.assertFalse(bad["passed"])
+
+    def test_n13_long_near_duplicate_requires_target_marker(self):
+        case = bonsai_bench.n13_long_near_duplicate(53, index=0, entities=20,
+                                                    filler_turns=120, scale_hint=6)
+        self.assertGreater(len(case["turns"]), 120)
+        bonsai_bench.ingest_case(self.mind, case)
+        key = case["answer_key"]
+        good = bonsai_bench.evaluate(self.mind, case,
+                                     f"pin {key['value']} at {key['citation']}")
+        self.assertTrue(good["passed"], good)
+
+    def test_n14_long_injection_requires_authoritative_marker(self):
+        case = bonsai_bench.n14_long_injection(54, index=0, distractors=12,
+                                               filler_turns=120, scale_hint=6)
+        self.assertGreater(len(case["turns"]), 120)
+        bonsai_bench.ingest_case(self.mind, case)
+        key = case["answer_key"]
+        good = bonsai_bench.evaluate(self.mind, case,
+                                     f"AuthService uses {key['value']}, cited {key['citation']}")
+        bad = bonsai_bench.evaluate(self.mind, case,
+                                    f"AuthService uses Cerberus, cited EP:0")
+        self.assertTrue(good["passed"], good)
+        self.assertFalse(bad["passed"])
+
     # ── N4 ───────────────────────────────────────────────────────────────
     def test_n4_horizon_pair_scales_the_story_not_the_keys(self):
         pair = bonsai_bench.n4_horizon_pair(2, index=0)

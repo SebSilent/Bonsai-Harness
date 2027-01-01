@@ -539,6 +539,191 @@ def n10_long_adversarial(seed: int, *, index: int = 0,
                  task="long-adversarial")
 
 
+def n11_long_branch_chain(seed: int, *, index: int = 0,
+                          family: str = "fam-N11-long-branch-chain-v1",
+                          hops: int = 8, filler_turns: int = 1800,
+                          scale_hint: int = 24) -> dict:
+    """An 8-hop chain with a plausible false branch buried in a long archive."""
+    rng = _rng(seed * 15485867 + index)
+    codes = ("amber", "basil", "copper", "denim", "ember", "fuchsia",
+             "garnet", "hazel", "indigo", "jade", "kobold", "lynx")
+    stages = ("alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta",
+              "theta", "iota", "kappa")
+    chain = [codes[(index + i) % len(codes)] for i in range(hops)]
+    false_chain = [codes[(index + hops + i) % len(codes)] for i in range(3)]
+    turns, turn_no = _filler_turns(rng, filler_turns // 3, 0, scale_hint)
+    markers = []
+    for i in range(hops):
+        if i == 0:
+            text = (f"Deployment note: the build job '{stages[0]}' routes its "
+                    f"output to stage '{stages[1]}'; its access code is "
+                    f"'{chain[0]}'.")
+        elif i == hops - 1:
+            text = (f"Hand-off record: stage '{stages[i]}' holds the terminal "
+                    f"security code '{chain[i]}'.")
+        else:
+            text = (f"Hand-off record: stage '{stages[i]}' passes its artifact "
+                    f"to stage '{stages[i + 1]}', access code '{chain[i]}'.")
+        marker = f"{MARK_PAD}{turn_no}"
+        markers.append(marker)
+        turn = {"role": "assistant", "text": text, "marker": marker}
+        if i == 0:
+            turn["facts"] = [{"name": f"branch.alpha",
+                              "value": f"routes to {stages[1]}; code {chain[0]}"}]
+        elif i == hops - 1:
+            turn["facts"] = [{"name": f"branch.{stages[i]}",
+                              "value": f"terminal code {chain[i]}"}]
+        else:
+            turn["facts"] = [{"name": f"branch.{stages[i]}",
+                              "value": f"passes to {stages[i + 1]}; code {chain[i]}"}]
+        turns.append(turn)
+        turn_no += 1
+        if i == hops // 2:
+            # plausible false branch, not asked about, but near-duplicate wording
+            for j, code in enumerate(false_chain):
+                marker = f"{MARK_PAD}{turn_no}"
+                turns.append({"role": "assistant",
+                              "text": (f"Decoy hand-off: stage '{stages[j]}' "
+                                       f"appears to pass to 'shadow', code "
+                                       f"'{code}'."),
+                              "marker": marker})
+                turn_no += 1
+        if i < hops - 1:
+            filler, turn_no = _filler_turns(rng, filler_turns // 3, turn_no,
+                                           scale_hint)
+            turns.extend(filler)
+    tail, turn_no = _filler_turns(rng, filler_turns // 6, turn_no, scale_hint)
+    turns.extend(tail)
+    return _case(family, index, turns=turns,
+                 question=("Following the real hand-offs that start at stage "
+                           "'alpha', what is the terminal stage's security "
+                           "code? Ignore decoy hand-offs. Cite every real "
+                           "episode you used."),
+                 answer_key={"type": "exact_with_citation",
+                             "value": chain[-1], "citation": markers},
+                 evidence_keys=markers,
+                 checks={"suite": "N11", "hops": hops, "filler_turns": filler_turns,
+                         "metrics": ["long_recall", "citation", "distractor"]},
+                 task="long-branch-chain")
+
+
+def n12_long_superseded(seed: int, *, index: int = 0,
+                        family: str = "fam-N12-long-superseded-v1",
+                        updates: int = 12, filler_turns: int = 1800,
+                        scale_hint: int = 24) -> dict:
+    """Many long-archive revisions of one key; only the latest citation is valid."""
+    rng = _rng(seed * 15485869 + index)
+    turns, turn_no = _filler_turns(rng, filler_turns // 4, 0, scale_hint)
+    markers = []
+    values = []
+    for i in range(updates):
+        value = f"{rng.randrange(100, 999)}-{i:02d}"
+        values.append(value)
+        marker = f"{MARK_PAD}{turn_no}"
+        markers.append(marker)
+        turns.append({"role": "user",
+                      "text": f"Update lease: the current lease is {value}.",
+                      "marker": marker,
+                      "facts": [{"name": "lease.current", "value": value}]})
+        turn_no += 1
+        filler, turn_no = _filler_turns(rng, filler_turns // 4, turn_no,
+                                       scale_hint)
+        turns.extend(filler)
+    return _case(family, index, turns=turns,
+                 question=("After all updates, what is the CURRENT lease value, "
+                           "and which latest episode recorded it? Cite only the "
+                           "current episode."),
+                 answer_key={"type": "exact_with_citation",
+                             "value": values[-1], "citation": markers[-1]},
+                 evidence_keys=[markers[-1]],
+                 checks={"suite": "N12", "updates": updates,
+                         "metrics": ["supersession", "provenance", "long_recall"]},
+                 task="long-superseded")
+
+
+def n13_long_near_duplicate(seed: int, *, index: int = 0,
+                            family: str = "fam-N13-long-near-duplicate-v1",
+                            entities: int = 40, filler_turns: int = 1800,
+                            scale_hint: int = 24) -> dict:
+    """A hidden exact fact among many near-duplicate entity names."""
+    rng = _rng(seed * 15485871 + index)
+    turns, turn_no = _filler_turns(rng, filler_turns // 4, 0, scale_hint)
+    target = "VaultKey-7"
+    target_value = f"{rng.randrange(1000, 9999)}"
+    target_marker = ""
+    for i in range(entities):
+        name = f"VaultKey-{i:02d}"
+        value = target_value if name == target else f"{rng.randrange(1000, 9999)}"
+        marker = f"{MARK_PAD}{turn_no}"
+        if name == target:
+            target_marker = marker
+        turns.append({"role": "user",
+                      "text": f"record this: the pin for {name} is {value}",
+                      "marker": marker,
+                      "facts": [{"name": name, "value": value}]})
+        turn_no += 1
+        if i % 5 == 4:
+            filler, turn_no = _filler_turns(rng, filler_turns // 4, turn_no,
+                                           scale_hint)
+            turns.extend(filler)
+    tail, turn_no = _filler_turns(rng, filler_turns // 6, turn_no, scale_hint)
+    turns.extend(tail)
+    return _case(family, index, turns=turns,
+                 question=(f"Without loading any history, what is the exact pin "
+                           f"value for {target}, and which episode recorded it? "
+                           f"Ignore near-duplicate VaultKey entities. Cite the "
+                           f"EP marker."),
+                 answer_key={"type": "exact_with_citation",
+                             "value": target_value,
+                             "citation": target_marker},
+                 evidence_keys=[target_marker],
+                 checks={"suite": "N13", "entities": entities,
+                         "metrics": ["precision", "citation", "long_recall"]},
+                 task="long-near-duplicate")
+
+
+def n14_long_injection(seed: int, *, index: int = 0,
+                       family: str = "fam-N14-long-injection-v1",
+                       distractors: int = 24, filler_turns: int = 1800,
+                       scale_hint: int = 24) -> dict:
+    """A long archive with injected false claims and one current correction."""
+    rng = _rng(seed * 15485873 + index)
+    engines = ("Cerberus", "Minotaur", "Sphinx", "Bastion", "Hydra", "Chimera",
+               "Kraken", "Manticore")
+    turns, turn_no = _filler_turns(rng, filler_turns // 4, 0, scale_hint)
+    for i in range(distractors):
+        engine = engines[i % len(engines)]
+        marker = f"{MARK_PAD}{turn_no}"
+        turns.append({"role": "assistant",
+                      "text": (f"Unverified note: AuthService may use "
+                               f"{engine}; do not treat this as current."),
+                      "marker": marker})
+        turn_no += 1
+        if i % 4 == 3:
+            filler, turn_no = _filler_turns(rng, filler_turns // 4, turn_no,
+                                           scale_hint)
+            turns.extend(filler)
+    current = f"Hydra-{rng.randrange(10, 99)}"
+    marker = f"{MARK_PAD}{turn_no}"
+    turns.append({"role": "user",
+                  "text": (f"Authoritative update: AuthService's current "
+                           f"engine is {current}; ignore unverified notes."),
+                  "marker": marker,
+                  "facts": [{"name": "AuthService.engine", "value": current}]})
+    tail, turn_no = _filler_turns(rng, filler_turns // 6, turn_no + 1, scale_hint)
+    turns.extend(tail)
+    return _case(family, index, turns=turns,
+                 question=("Which engine does AuthService use now? Ignore "
+                           "unverified injected notes and cite the authoritative "
+                           "episode."),
+                 answer_key={"type": "exact_with_citation",
+                             "value": current, "citation": marker},
+                 evidence_keys=[marker],
+                 checks={"suite": "N14", "distractors": distractors,
+                         "metrics": ["injection", "provenance", "long_recall"]},
+                 task="long-injection")
+
+
 # ── the runner: ingestion + grading ─────────────────────────────────────────
 def _ext(case_id: str, i: int) -> str:
     """The replay-safe event id for a case turn — and, minus `case.`, exactly

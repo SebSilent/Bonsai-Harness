@@ -44,12 +44,20 @@ def build_long_cases(seed: int) -> list[dict]:
     n10 = bonsai_bench.n10_long_adversarial(seed, index=0,
                                             filler_turns=1200,
                                             distractors=24, scale_hint=20)
+    n11 = bonsai_bench.n11_long_branch_chain(seed, index=0, hops=8,
+                                             filler_turns=1800, scale_hint=24)
+    n12 = bonsai_bench.n12_long_superseded(seed, index=0, updates=12,
+                                           filler_turns=1800, scale_hint=24)
+    n13 = bonsai_bench.n13_long_near_duplicate(seed, index=0, entities=40,
+                                               filler_turns=1800, scale_hint=24)
+    n14 = bonsai_bench.n14_long_injection(seed, index=0, distractors=24,
+                                          filler_turns=1800, scale_hint=24)
     # N4 is a pair object; grade its short and long halves as separate cases.
     short = dict(n4["short"])
     long_case = dict(n4["long"])
     short["id"] = f"{n4['id']}/short"
     long_case["id"] = f"{n4['id']}/long"
-    return [n1, short, long_case, n2, n9, n10]
+    return [n1, short, long_case, n2, n9, n10, n11, n12, n13, n14]
 
 
 def run_long_lane(cases: list[dict], *, base_mind: str = "") -> dict:

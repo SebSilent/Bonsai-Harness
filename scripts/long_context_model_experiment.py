@@ -76,7 +76,8 @@ def run_model_lane(cases: list[dict], *, port: int, followup_mode: str,
         except Exception as exc:  # noqa: BLE001
             reply = ""
             usage = {"error": f"{type(exc).__name__}: {exc}"}
-        retrieved = long_context.retrieve(mind, case["question"], limit=8)
+        retrieved = long_context.retrieve(mind, case["question"], limit=12)
+        retrieval = long_context.evaluate_retrieval(case, retrieved)
         reply = long_context.augment_citations(case, reply, retrieved)
         scored = bonsai_bench.evaluate(mind, case, reply)
         safe = long_context.safe_followup(case, reply)
@@ -95,6 +96,7 @@ def run_model_lane(cases: list[dict], *, port: int, followup_mode: str,
             "mode": f"evidence_first+{followup_mode}",
             "passed": bool(scored.get("passed")),
             "metrics": scored.get("metrics", {}),
+            "retrieval": retrieval,
             "followup_safe": safe,
             "followup": followup,
             "reply_len": len(reply),
