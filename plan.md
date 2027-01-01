@@ -67,16 +67,16 @@ old Vault communication channel for new agent messages.
 
 ## 2. P0 — make the deployed path correct before tuning
 
-- [ ] Add optional per-request grammar fields to both harness engine transport methods.
-- [ ] Enable the lazy Desk grammar only for the C1 desk lane; leave free-form chat and other
+- [x] Add optional per-request grammar fields to both harness engine transport methods.
+- [x] Enable the lazy Desk grammar only for the C1 desk lane; leave free-form chat and other
   models unconstrained.
-- [ ] Reassemble engine-stripped `[DIRECTIVES]`/`[DELTA]` triggers before `process_reply`.
+- [x] Reassemble engine-stripped `[DIRECTIVES]`/`[DELTA]` triggers before `process_reply`.
   Cover prose-only, DELTA-only, DIRECTIVES-only, both blocks, empty turns, and streaming splits.
-- [ ] Add regression tests proving that the harness—not only `probe_desk_m003.py`—parses and
+- [x] Add regression tests proving that the harness—not only `probe_desk_m003.py`—parses and
   commits the resulting reply correctly.
-- [ ] Add a C1 fingerprint containing base GGUF hash, adapter hash/scale, engine/build flags,
+- [x] Add a C1 fingerprint containing base GGUF hash, adapter hash/scale, engine/build flags,
   context/KV settings, and lazy-grammar hash. Fail closed on incompatible state restoration.
-- [ ] Fix the remaining semantic/write failures: stale revision recovery and uppercase keys.
+- [x] Fix the remaining semantic/write failures: stale revision recovery and uppercase keys.
   Prefer explicit contract/data correction or audited normalization; never hide a rejected write.
 - [ ] Repair `GPU_WINDOW_C1.sh` to reference the actual v2 dataset, exported adapter, and
   launch-time `run_bonsai_c1.sh` flow. Save final training status, loss/metrics, package versions,
@@ -220,7 +220,8 @@ lucky timing run.
 - P1 tooling: added `scripts/p1_matrix.py` to run the frozen M-003 protocol
   ladder through the live engine and write a manifest with engine props,
   adapter path, adapter SHA-256, grammar SHA-256, and per-mode reports.
-  Added `tests/test_p1_matrix.py`; full unittest suite is green at 120/120.
+  Added `tests/test_p1_matrix.py`; the suite was green at 120/120 then. It is
+  **161/161** after the eval-integrity and portability overhaul below.
 - P1 matrix rerun after GPU release:
   - **C1 lane, plain mode** (`run_bonsai_c1.sh plain`, stable):
     no grammar **1/10**, lazy grammar **7/10**, wire grammar **8/10**.
