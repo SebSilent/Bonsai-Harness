@@ -259,6 +259,9 @@ def compile_long_desk(mind_id: str, task_id: str, percept: str, *,
         desk_compiler._CANDIDATE_SCAN_LIMIT = original_scan
 
 
+FINAL_ANSWER_MODE = "none"
+
+
 def evidence_messages(mind_id: str, case: dict, *, limit: int = 12,
                      max_evidence_chars: int = 12000) -> list[dict]:
     """Build an evidence-first chat request for the final answer.
@@ -309,6 +312,19 @@ def evidence_messages(mind_id: str, case: dict, *, limit: int = 12,
             f"\n\nAvailable EP markers: {marker_line}")
     return [{"role": "system", "content": system},
             {"role": "user", "content": user}]
+
+
+def final_answer_request(mind_id: str, case: dict, *, limit: int = 12,
+                         max_evidence_chars: int = 12000) -> dict:
+    """Return the final long-context answer request with lazy grammar disabled.
+
+    The final answer path must not use the protocol lazy grammar: live probes
+    showed it can suppress prose and citations on long-context tasks. The mode
+    is fixed to ``none`` so callers cannot accidentally reintroduce it here.
+    """
+    messages = evidence_messages(
+        mind_id, case, limit=limit, max_evidence_chars=max_evidence_chars)
+    return {"mode": FINAL_ANSWER_MODE, "messages": messages}
 
 
 def augment_citations(case: dict, answer: str, retrieved: list[dict]) -> str:

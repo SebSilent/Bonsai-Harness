@@ -67,9 +67,10 @@ def run_model_lane(cases: list[dict], *, port: int, followup_mode: str,
         started = time.time()
         mind = _sub_mind(base_mind, case["id"])
         bonsai_bench.ingest_case(mind, case)
-        messages = long_context.evidence_messages(mind, case)
+        final_request = long_context.final_answer_request(mind, case)
+        messages = final_request["messages"]
         try:
-            out = _post_chat(port, messages, mode="none")
+            out = _post_chat(port, messages, mode=final_request["mode"])
             reply = out["reply"]
             usage = out["usage"]
         except Exception as exc:  # noqa: BLE001

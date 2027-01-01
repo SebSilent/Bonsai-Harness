@@ -102,6 +102,16 @@ class LongContextLaneTest(unittest.TestCase):
         self.assertIn("Accepted answer", messages[1]["content"])
         self.assertIn(key["citation"], messages[1]["content"])
 
+    def test_final_long_context_answer_disables_lazy_grammar(self):
+        case = bonsai_bench.n1_needle(42, facts=4, filler_turns=30,
+                                      index=0, scale_hint=6)
+        bonsai_bench.ingest_case(self.mind, case)
+        req = long_context.final_answer_request(self.mind, case)
+        self.assertEqual(req["mode"], "none")
+        self.assertNotEqual(req["mode"], "lazy")
+        self.assertNotIn("grammar", req)
+        self.assertIn("Evidence:", req["messages"][1]["content"])
+
     def test_augment_citations_appends_only_retrieved_markers(self):
         case = bonsai_bench.n2_multihop(41, index=0, hops=4)
         bonsai_bench.ingest_case(self.mind, case)
