@@ -21,8 +21,8 @@ from fastapi.responses import (HTMLResponse, JSONResponse, Response,
 from fastapi.staticfiles import StaticFiles
 
 from . import (bonsai_bench, bonsai_store as store, c1, desk_directives,
-               desk_runtime, loop, mind_daemons, mind_search, mind_store,
-               session_memory)
+               desk_runtime, long_context, loop, mind_daemons, mind_search,
+               mind_store, session_memory)
 from . import config
 
 _PREF_KEY = "harness"
@@ -224,9 +224,14 @@ def build_app() -> FastAPI:
         def gen():
             # the desk compiles first; a refusal is announced, never silent
             try:
-                built = desk_runtime.build_request(
-                    sid, sid, text, window=_desk_window(), variant="B")
-                desk_note = built["desk"]["hash"][:14]
+                if long_context.should_use_long_context(text, _desk_window()):
+                    built = long_context.long_context_request(
+                        sid, sid, text, window=_desk_window())
+                    desk_note = "long " + built["desk"]["hash"][:12]
+                else:
+                    built = desk_runtime.build_request(
+                        sid, sid, text, window=_desk_window(), variant="B")
+                    desk_note = built["desk"]["hash"][:14]
             except Exception as build_exc:  # noqa: BLE001 - loud fallback
                 built = None
                 desk_note = f"fallback: {type(build_exc).__name__}"

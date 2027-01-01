@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from bonsai import bonsai_bench, config, long_context, mind_store  # noqa: E402
+from bonsai import bonsai_bench, config, long_context, loop, mind_store  # noqa: E402
 from tests.helpers import state_paths  # noqa: E402
 
 
@@ -116,6 +116,54 @@ class LongContextLaneTest(unittest.TestCase):
         scored = bonsai_bench.evaluate(self.mind, case, out["answer"])
         self.assertFalse(out["truncated"])
         self.assertTrue(scored["passed"], (out, scored))
+
+    def test_long_context_request_fits_budget_for_real_repo_text(self):
+        # Use actual harness source/docs as a non-synthetic long corpus.
+        parts = []
+        for rel in ("bonsai/mind_store.py", "bonsai/desk_compiler.py",
+                    "README.md", "plan.md"):
+            p = ROOT / rel
+            if p.is_file():
+                parts.append(f"FILE {rel}\n{p.read_text(encoding='utf-8')}")
+        text = "\n\n".join(parts) + "\n\nWhich module implements the Desk Compiler?"
+        self.assertTrue(long_context.should_use_long_context(text, 16384))
+        req = long_context.long_context_request(self.mind, "task", text,
+                                                window=16384)
+        prompt_tokens = sum(len(m["content"]) // 4 for m in req["messages"])
+        self.assertLessEqual(prompt_tokens, 16384)
+        self.assertTrue(req["long_context"])
+        self.assertIn("Desk Compiler", req["messages"][1]["content"])
+
+    def test_ingest_long_text_primes_retrievable_summaries(self):
+        doc = "\n".join(f"EP:{i} service {i} uses engine{i}." for i in range(1000))
+        doc += "\nQuestion: Which engine does service 777 use?"
+        res = long_context.ingest_long_text(self.mind, doc, task_id="docs")
+        self.assertGreater(res["chunks"], 1)
+        hits = long_context.retrieve(self.mind, "service 777 engine", limit=8)
+        self.assertTrue(any("777" in h.get("text", "") for h in hits), hits)
+
+    def test_loop_automatically_uses_long_context_for_oversized_percept(self):
+        import unittest.mock as mock
+        pointer = {}
+        text = ("needle: VaultKey-999 value 12345\n" +
+                ("filler line with many repeated words. " * 5000) +
+                "\nWhat is the VaultKey-999 value?")
+        self.assertTrue(long_context.should_use_long_context(text, 16384))
+
+        def fake_stream(messages, *, tools=None, temperature=None,
+                        max_tokens=None, protocol=None):
+            yield {"type": "text", "delta": "12345"}
+            yield {"type": "protocol", "state": {}}
+
+        with mock.patch("bonsai.loop.stream_chat", fake_stream):
+            events = list(loop.run_turn(
+                self.mind, "task", text, session=self.mind, window=16384,
+                max_steps=1, memory_pointer=pointer))
+        self.assertTrue(any(e["type"] == "done" and e["status"] == "completed"
+                            for e in events))
+        self.assertTrue(pointer["invocations"])
+        self.assertLessEqual(pointer["invocations"][0]["messages_tokens"],
+                             16384)
 
     def test_current_state_lines_surface_pins(self):
         case = bonsai_bench.n12_long_superseded(43, index=0, updates=4,

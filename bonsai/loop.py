@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import time
 
-from . import c1, desk_runtime, mind_store, tools, tokens
+from . import c1, desk_runtime, long_context, mind_store, tools, tokens
 from .engine import EngineError, stream_chat
 
 SEVERED = "ERROR: the call was cut off mid-arguments by the output ceiling"
@@ -66,9 +66,13 @@ def run_turn(mind_id: str, task_id: str, percept: str, *, session: str,
     if memory_pointer is not None:
         memory_pointer["model_fingerprint"] = fingerprint
         memory_pointer["invocations"] = invocations
-    built = desk_runtime.build_request(mind_id, task_id, percept,
-                                       window=window, tools=schemas,
-                                       variant="B")
+    if long_context.should_use_long_context(percept, window):
+        built = long_context.long_context_request(
+            mind_id, task_id, percept, window=window)
+    else:
+        built = desk_runtime.build_request(mind_id, task_id, percept,
+                                           window=window, tools=schemas,
+                                           variant="B")
     desk_msgs = list(built["messages"])
     desk_hash = built["desk"]["hash"]
     _commit_tail and None

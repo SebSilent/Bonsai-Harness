@@ -397,6 +397,98 @@ def naive_truncation_answer(case: dict, *, budget_tokens: int = 16384) -> dict:
     }
 
 
+def _split_chunks(text: str, chunk_chars: int, max_chunks: int) -> list[str]:
+    raw = str(text or "")
+    chunks = []
+    cur = []
+    size = 0
+    for line in raw.splitlines(keepends=True):
+        add = len(line)
+        if cur and size + add > int(chunk_chars):
+            chunks.append("".join(cur))
+            cur = []
+            size = 0
+            if len(chunks) >= max_chunks:
+                break
+        cur.append(line)
+        size += add
+    if cur and len(chunks) < max_chunks:
+        chunks.append("".join(cur))
+    return chunks
+
+
+def _extract_question(text: str) -> str:
+    """Best-effort question extraction from an oversized document/query."""
+    lines = [line.strip() for line in str(text or "").splitlines() if line.strip()]
+    for line in reversed(lines):
+        if line.endswith("?") and len(line) <= 800:
+            return line
+    for line in reversed(lines):
+        low = line.lower()
+        if any(k in low for k in ("summarize", "answer", "what", "which", "find", "cite")):
+            return line[:800]
+    return "Summarize the key facts in the provided long context and cite the evidence markers."
+
+
+def should_use_long_context(text: str, window: int, *,
+                            output_reserve: int = 1024) -> bool:
+    """True when the raw percept plus reserve is too large for the desk window."""
+    return tokens.estimate_tokens(text) + int(output_reserve) > int(window * 0.75)
+
+
+def ingest_long_text(mind_id: str, text: str, *, task_id: str = "query",
+                     chunk_chars: int = CHUNK_CHARS,
+                     max_chunks: int = MAX_CHUNKS) -> dict:
+    """Store an oversized document/query as durable events, then prime chunks."""
+    chunks = _split_chunks(text, chunk_chars, max_chunks)
+    text_hash = hashlib.sha256((text or "").encode("utf-8")).hexdigest()[:16]
+    recorded = 0
+    for i, chunk in enumerate(chunks):
+        res = mind_store.record_event(
+            mind_id, ext_id=f"longctx/{task_id}/{text_hash}/{i}",
+            role="user", text=chunk)
+        recorded += 1 if res.get("inserted") else 0
+    primed = prime(mind_id)
+    return {"ok": True, "chunks": len(chunks), "recorded": recorded,
+            "text_hash": text_hash, "primed": primed}
+
+
+def long_context_request(mind_id: str, task_id: str, text: str, *,
+                         window: int = 16384, question: str | None = None,
+                         limit: int = 12) -> dict:
+    """Build a bounded first-class request for an oversized ordinary query."""
+    ingested = ingest_long_text(mind_id, text, task_id=task_id)
+    q = question or _extract_question(text)
+    case = {"question": q, "answer_key": {}}
+    max_chars = max(2000, int(window * 3))
+    messages = evidence_messages(mind_id, case, limit=limit,
+                                max_evidence_chars=max_chars)
+    estimate = tokens.estimate_messages_tokens(messages)
+    # Trim the navigation window until the request is safely under budget.
+    while estimate > int(window * 0.72) and limit > 2:
+        limit -= 2
+        messages = evidence_messages(mind_id, case, limit=limit,
+                                     max_evidence_chars=max_chars)
+        estimate = tokens.estimate_messages_tokens(messages)
+    rendered = "\n\n".join(m["content"] for m in messages)
+    digest = hashlib.sha256(rendered.encode("utf-8")).hexdigest()
+    return {
+        "messages": messages,
+        "desk": {
+            "hash": digest,
+            "rendered": rendered,
+            "sections": {"LONG_CONTEXT": rendered[:4000]},
+            "tokens": {"desk": estimate, "user": 0},
+            "revision": mind_store.revision(mind_id),
+            "long_context": {"mode": "oversized_query", "ingest": ingested,
+                             "limit": limit, "budget_estimate": estimate},
+        },
+        "fallback": None,
+        "paged": [],
+        "long_context": True,
+    }
+
+
 def current_state_lines(mind_id: str, question: str, *, limit: int = 8) -> list[str]:
     """Surface durable pins/ledger projections relevant to the question."""
     terms = _terms(question)
