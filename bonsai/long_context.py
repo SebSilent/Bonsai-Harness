@@ -259,7 +259,7 @@ def compile_long_desk(mind_id: str, task_id: str, percept: str, *,
         desk_compiler._CANDIDATE_SCAN_LIMIT = original_scan
 
 
-def evidence_messages(mind_id: str, case: dict, *, limit: int = 8,
+def evidence_messages(mind_id: str, case: dict, *, limit: int = 12,
                      max_evidence_chars: int = 12000) -> list[dict]:
     """Build an evidence-first chat request for the final answer.
 
