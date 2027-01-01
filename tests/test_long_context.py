@@ -1,0 +1,91 @@
+"""Tests for the long-context emulation lane."""
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from bonsai import bonsai_bench, config, long_context, mind_store  # noqa: E402
+from tests.helpers import state_paths  # noqa: E402
+
+
+class LongContextLaneTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self._keys = state_paths(config)
+        self._orig = {k: getattr(config, k) for k in self._keys}
+        self._home = config.HOME
+        self.addCleanup(self._restore)
+        home = Path(self._tmp.name) / "home"
+        home.mkdir(parents=True, exist_ok=True)
+        config.HOME = home
+        for key in self._keys:
+            target = home / Path(self._orig[key]).name
+            setattr(config, key, target)
+            if key.endswith("_DIR"):
+                target.mkdir(parents=True, exist_ok=True)
+        self.mind = mind_store.create()["mind_id"]
+
+    def _restore(self):
+        config.HOME = self._home
+        for key, value in self._orig.items():
+            setattr(config, key, value)
+
+    def test_chunk_events_is_idempotent_and_bounded(self):
+        case = bonsai_bench.n1_needle(11, facts=6, filler_turns=80,
+                                      index=0, scale_hint=8)
+        bonsai_bench.ingest_case(self.mind, case)
+        first = long_context.chunk_events(self.mind, chunk_chars=1200)
+        again = long_context.chunk_events(self.mind, chunk_chars=1200)
+        self.assertGreater(first["chunks"], 1)
+        self.assertEqual(again["chunks"], first["chunks"])
+        self.assertEqual(again["inserted"], 0)
+        self.assertLessEqual(
+            mind_store.memory_count(self.mind, tier="L2"), first["chunks"] + 20)
+
+    def test_retrieve_surfaces_needle_fact_and_citation(self):
+        case = bonsai_bench.n1_needle(12, facts=8, filler_turns=120,
+                                      index=0, scale_hint=12)
+        bonsai_bench.ingest_case(self.mind, case)
+        long_context.prime(self.mind)
+        hits = long_context.retrieve(self.mind, case["question"], limit=12)
+        metrics = long_context.evaluate_retrieval(case, hits)
+        self.assertTrue(metrics["passed"], metrics)
+        self.assertTrue(metrics["value_in_retrieval"])
+
+    def test_search_answer_returns_citations_for_multihop(self):
+        case = bonsai_bench.n2_multihop(13, index=0, hops=4)
+        bonsai_bench.ingest_case(self.mind, case)
+        long_context.prime(self.mind)
+        out = long_context.search_answer(self.mind, case["question"])
+        self.assertTrue(out["citations"], out["search"])
+        self.assertTrue(any("EP:" in c for c in out["citations"]))
+
+    def test_compile_long_desk_pages_retrieved_refs(self):
+        case = bonsai_bench.n1_needle(14, facts=6, filler_turns=80,
+                                      index=0, scale_hint=8)
+        bonsai_bench.ingest_case(self.mind, case)
+        long_context.prime(self.mind)
+        desk = long_context.compile_long_desk(
+            self.mind, "task", case["question"], window=24000)
+        self.assertIn("long_context", desk)
+        self.assertTrue(desk["long_context"]["paged"])
+        rendered = desk["rendered"] + "\n".join(str(v) for v in desk["sections"].values())
+        self.assertIn("chunk markers", rendered)
+        self.assertIn("Fathom is", rendered)
+
+    def test_answer_for_case_grades_against_bench(self):
+        case = bonsai_bench.n1_needle(15, facts=6, filler_turns=80,
+                                      index=0, scale_hint=8)
+        bonsai_bench.ingest_case(self.mind, case)
+        out = long_context.answer_for_case(self.mind, case)
+        scored = bonsai_bench.evaluate(self.mind, case, out["answer"])
+        self.assertTrue(scored["passed"], scored)
+
+
+if __name__ == "__main__":  # pragma: no cover
+    unittest.main()

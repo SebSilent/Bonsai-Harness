@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Run live long-context model attempts over the emulation lane.
+
+This is separate from the deterministic oracle experiment. It asks the served
+model to answer long-context bench cases after the harness has primed chunk
+digests and paged retrieved evidence into the desk.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from bonsai import bonsai_bench, config, long_context, mind_store  # noqa: E402
+from scripts.long_context_experiment import build_long_cases  # noqa: E402
+
+GRAMMAR_FILES = {
+    "lazy": Path("/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf"),
+    "gbnf": Path("/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.wire.gbnf"),
+}
+
+
+def _sub_mind(base: str, case_id: str) -> str:
+    safe = "".join(ch if ch.isalnum() or ch in "._-" else "." for ch in case_id)
+    return mind_store.create(f"{base}.model.{safe}")["mind_id"]
+
+
+def _post_chat(port: int, messages: list[dict], *, mode: str,
+               max_tokens: int = 320) -> dict:
+    import httpx
+    body = {
+        "messages": messages,
+        "model": config.ENGINE_NAME or "bonsai",
+        "temperature": 0.0,
+        "max_tokens": max_tokens,
+        "stream": False,
+    }
+    if mode in GRAMMAR_FILES:
+        body["grammar"] = GRAMMAR_FILES[mode].read_text(encoding="utf-8")
+        if mode == "lazy":
+            body["grammar_lazy"] = True
+            body["grammar_triggers"] = ["[DIRECTIVES]", "[DELTA]"]
+    with httpx.Client(timeout=600.0) as client:
+        r = client.post(f"http://127.0.0.1:{port}/v1/chat/completions",
+                        headers={"Content-Type": "application/json"},
+                        json=body)
+        r.raise_for_status()
+        data = r.json()
+    choice = (data.get("choices") or [{}])[0]
+    return {
+        "reply": ((choice.get("message") or {}).get("content") or ""),
+        "usage": data.get("usage") or {},
+        "model": data.get("model"),
+    }
+
+
+def run_model_lane(cases: list[dict], *, port: int, mode: str,
+                   base_mind: str) -> dict:
+    rows = []
+    for case in cases:
+        started = time.time()
+        mind = _sub_mind(base_mind, case["id"])
+        bonsai_bench.ingest_case(mind, case)
+        long_context.prime(mind)
+        # Conservative 16k lane: the harness token estimate is heuristic, while
+        # llama-prism counts the exact chat-template prompt. 10k estimated desk
+        # leaves room for the exact tokenization plus the 320-token reserve.
+        built = long_context.compile_long_desk(
+            mind, "task", case["question"], window=10000, limit=3)
+        messages = [{"role": "system", "content": built["rendered"]}]
+        if built.get("user_message"):
+            messages.append({"role": "user", "content": built["user_message"]})
+        try:
+            out = _post_chat(port, messages, mode=mode)
+            reply = out["reply"]
+            usage = out["usage"]
+        except Exception as exc:  # noqa: BLE001
+            reply = ""
+            usage = {"error": f"{type(exc).__name__}: {exc}"}
+        scored = bonsai_bench.evaluate(mind, case, reply)
+        rows.append({
+            "case": case["id"],
+            "family": case["family"],
+            "mode": mode,
+            "passed": bool(scored.get("passed")),
+            "metrics": scored.get("metrics", {}),
+            "reply_len": len(reply),
+            "usage": usage,
+            "wall_s": round(time.time() - started, 2),
+        })
+    passed = sum(1 for r in rows if r["passed"])
+    return {"lane": f"model_{mode}", "total": len(rows), "passed": passed,
+            "rate": round(passed / max(1, len(rows)), 4), "rows": rows}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--port", type=int, default=8080)
+    ap.add_argument("--seed", type=int, default=99)
+    ap.add_argument("--modes", nargs="*", default=["lazy", "gbnf"],
+                    choices=["none", "lazy", "gbnf"])
+    ap.add_argument("--out", type=Path,
+                    default=ROOT / "eval-artifacts" / "long_context_model_experiment.json")
+    a = ap.parse_args()
+
+    cases = build_long_cases(a.seed)
+    base_mind = f"long-model-{a.seed}-{int(time.time())}"
+    runs = []
+    for mode in a.modes:
+        runs.append(run_model_lane(cases, port=a.port, mode=mode,
+                                   base_mind=f"{base_mind}-{mode}"))
+    manifest = {
+        "generated": int(time.time()),
+        "seed": a.seed,
+        "bench_manifest": bonsai_bench.manifest(cases),
+        "runs": runs,
+    }
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n",
+                     encoding="utf-8")
+    print(json.dumps({"out": str(a.out),
+                      "runs": [{"mode": r["lane"], "passed": r["passed"],
+                                "total": r["total"]} for r in runs]},
+                     indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
