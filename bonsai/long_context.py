@@ -323,6 +323,61 @@ def compile_long_desk(mind_id: str, task_id: str, percept: str, *,
 FINAL_ANSWER_MODE = "none"
 
 
+def naive_truncation_answer(case: dict, *, budget_tokens: int = 16384) -> dict:
+    """Deterministic naive baseline: take the raw transcript until the prompt
+    budget is exhausted, then answer only from that truncated prefix.
+
+    This is deliberately not a memory lane. It measures what a 16k model would
+    see if the harness simply replayed history and cut it off.
+    """
+    ek = case.get("answer_key") or {}
+    required = ek.get("citation") or case.get("evidence_keys") or []
+    if isinstance(required, str):
+        required = [required]
+    value = str(ek.get("value") or "")
+    parts = []
+    used = 0
+    included = 0
+    truncated = False
+    for turn in case.get("turns") or []:
+        marker = turn.get("marker") or ""
+        line = f"[{marker}] {turn.get('text') or ''}"
+        cost = tokens.estimate_tokens(line)
+        if used + cost > int(budget_tokens):
+            truncated = True
+            break
+        parts.append(line)
+        used += cost
+        included += 1
+    text = "\n".join(parts)
+    etype = ek.get("type")
+    if etype == "abstention":
+        forbidden = [str(f) for f in ek.get("forbidden", [])]
+        if value and value in text:
+            answer = f"Naive: {value}"
+        elif any(f.lower() in text.lower() for f in forbidden):
+            answer = forbidden[0]
+        else:
+            answer = str(ek.get("expect_exact") or "not stated")
+    elif etype == "exact_with_citation" and value and required:
+        if value in text and all(c in text for c in required):
+            answer = f"Naive: {value} at {', '.join(required)}."
+        elif value in text:
+            answer = f"Naive: {value}."
+        else:
+            answer = "Naive: not stated in truncated prefix."
+    else:
+        answer = f"Naive: {value}" if value and value in text else "Naive: not stated in truncated prefix."
+    return {
+        "answer": answer,
+        "included_turns": included,
+        "total_turns": len(case.get("turns") or []),
+        "truncated": truncated,
+        "prompt_tokens_estimate": used,
+        "included_chars": len(text),
+    }
+
+
 def current_state_lines(mind_id: str, question: str, *, limit: int = 8) -> list[str]:
     """Surface durable pins/ledger projections relevant to the question."""
     terms = _terms(question)

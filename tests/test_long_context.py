@@ -102,6 +102,21 @@ class LongContextLaneTest(unittest.TestCase):
         self.assertIn("Accepted answer", messages[1]["content"])
         self.assertIn(key["citation"], messages[1]["content"])
 
+    def test_naive_truncation_fails_when_needle_is_outside_budget(self):
+        case = bonsai_bench.n1_needle(44, facts=6, filler_turns=400,
+                                      index=0, scale_hint=40)
+        out = long_context.naive_truncation_answer(case, budget_tokens=1000)
+        scored = bonsai_bench.evaluate(self.mind, case, out["answer"])
+        self.assertTrue(out["truncated"])
+        self.assertFalse(scored["passed"])
+
+    def test_naive_truncation_passes_when_all_evidence_is_included(self):
+        case = bonsai_bench.n2_multihop(45, index=0, hops=4)
+        out = long_context.naive_truncation_answer(case, budget_tokens=8000)
+        scored = bonsai_bench.evaluate(self.mind, case, out["answer"])
+        self.assertFalse(out["truncated"])
+        self.assertTrue(scored["passed"], (out, scored))
+
     def test_current_state_lines_surface_pins(self):
         case = bonsai_bench.n12_long_superseded(43, index=0, updates=4,
                                                 filler_turns=40, scale_hint=6)
