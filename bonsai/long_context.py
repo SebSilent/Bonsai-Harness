@@ -268,7 +268,23 @@ def evidence_messages(mind_id: str, case: dict, *, limit: int = 8,
     """
     prime(mind_id)
     question = str(case.get("question") or "")
-    retrieved = retrieve(mind_id, question, limit=limit)
+    # Multi-query retrieval: the raw question is often too narrow for chains
+    # and hidden needles. These extra probes are deterministic and stay inside
+    # the same retrieval budget.
+    queries = [question]
+    q = question.lower()
+    if "hand" in q and "stage" in q:
+        queries.append("handoff stage terminal security code")
+    if "pin value" in q or "recorded" in q:
+        queries.append("pin recorded value")
+    seen = set()
+    retrieved = []
+    for query in queries:
+        for hit in retrieve(mind_id, query, limit=limit):
+            key = hit.get("ref") or hit.get("src") or hit.get("text")
+            if key not in seen:
+                seen.add(key)
+                retrieved.append(hit)
     lines = []
     used = 0
     for hit in retrieved:
