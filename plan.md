@@ -297,6 +297,23 @@ lucky timing run.
   - Interpretation: the harness memory lane, not grammar, is doing the long-context
     work. Grammar follow-ups no longer change final acceptance because the final
     answer path is evidence-first and lazy-grammar-free.
+- True ~500k-token first-class stress (`scripts/long_corpus_first_class.py`):
+  - Real repo docs/code corpus repeated to ~630k estimated tokens per case.
+  - First-class path triggered for all 5 cases:
+    `should_use_long_context -> ingest_long_text -> chunk/retrieve -> bounded request`.
+  - Deterministic oracle: **5/5**.
+  - Naive truncation baseline: **0/5**.
+  - Retrieval hit rate: **1.0** for needle/multi-hop/superseded/distractor;
+    abstention has no value/citation hit by design.
+  - Citation recall: **1.0** for all exact-with-citation cases; abstention 0 by design.
+  - Estimated prompt tokens per first-class request: **731–1217**.
+  - Live C1 first-class model lane: **5/5**, actual prompt tokens **931–1741**,
+    wall **13.9–16.6s per case**.
+  - Live base first-class model lane: **5/5**, actual prompt tokens **931–1741**,
+    wall **12.9–14.7s per case**.
+  - Fixes made during this stress: retrieval ranking now prefers exact L1 facts
+    and marker recency, and the oracle retrieval window was widened to survive
+    duplicated real-doc noise. Commits: `2e85fb9`, `3f0a5f4`.
 - Heldout long-context bench expanded with 4 harder tasks:
   - `n11_long_branch_chain`: 8-hop chain with decoy hand-offs.
   - `n12_long_superseded`: repeated lease updates; only latest marker is valid.
