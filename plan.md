@@ -427,3 +427,18 @@ lucky timing run.
   - Tests added for generic retrieval fan-out, static bench-vocabulary absence,
     raw ingest not seeding facts/pins, pre-distilled labeling, and model-only vs
     augmented scoring.
+- Phase 2 — clean-clone portability:
+  - `c1.enabled()` now returns true only when the C1 base model, adapter, and
+    grammar artifacts all exist and `BONSAI_C1_LAZY` is not explicitly disabled.
+  - Added `c1.generic_request_state()` for OpenAI-compatible engines without the
+    local C1 lane.
+  - `loop.run_turn()` uses generic request state when the C1 lane is inactive,
+    so a clean clone does not hit missing local artifacts.
+  - Added `tests/helpers.fake_c1_lane()` and switched C1-lane tests to it.
+  - Added `tests/test_portability.py` proving missing artifacts force generic
+    mode, `BONSAI_C1_LAZY=0` forces generic mode, and a fake-engine turn completes
+    with no C1 artifacts.
+  - Added `.github/workflows/ci.yml` running the suite on Python 3.11 and 3.12
+    with missing C1 artifact paths.
+  - Documented generic-engine mode in `README.md`, `README.es.md`, and
+    `README.zh-CN.md`.

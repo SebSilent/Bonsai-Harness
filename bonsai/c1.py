@@ -40,10 +40,25 @@ _model_file_cache: dict[str, Path] = {}
 _FINGERPRINT: dict[tuple | None, dict] = {}
 
 
+def _artifacts_exist() -> bool:
+    """All C1 lane artifacts must exist before the lane can be considered on."""
+    try:
+        return (_model_path().is_file() and _adapter_path().is_file() and
+                _grammar_path().is_file())
+    except Exception:  # noqa: BLE001 - missing lane is a generic-engine mode
+        return False
+
+
 def enabled() -> bool:
-    """Whether the desk lane sends lazy grammar and carries the C1 fingerprint."""
-    raw = os.environ.get("BONSAI_C1_LAZY", "1")
-    return raw.strip().lower() not in ("0", "off", "false", "no", "")
+    """Whether the desk lane sends lazy grammar and carries the C1 fingerprint.
+
+    The lane is opt-out only when the local artifacts actually exist. A clean
+    clone with no model files runs in generic-engine mode by default.
+    """
+    raw = os.environ.get("BONSAI_C1_LAZY")
+    if raw is not None and raw.strip().lower() in ("0", "off", "false", "no"):
+        return False
+    return _artifacts_exist()
 
 
 def _served_pin_enabled() -> bool:
@@ -310,6 +325,22 @@ def served_matches() -> dict:
             "model_ok": model_ok, "adapter_ok": adapter_ok,
             "props": identity.get("props") or {},
             "adapters": adapters}
+
+
+def generic_request_state(mode: str = "desk_turn") -> dict:
+    """Request state for generic OpenAI-compatible engines (no C1 artifacts)."""
+    fp = fingerprint()
+    return {
+        "mode": str(mode),
+        "grammar": None,
+        "grammar_lazy": False,
+        "grammar_triggers": None,
+        "fingerprint": fp,
+        "served": {"ok": False, "checked": False,
+                   "reason": "generic-engine mode"},
+        "adapter_sha256": None,
+        "grammar_sha256": None,
+    }
 
 
 def request_state(mode: str = "desk_turn", *, pin: bool | None = None) -> dict:

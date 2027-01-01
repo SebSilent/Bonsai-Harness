@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from bonsai import config  # noqa: E402
-from tests.helpers import HomeSwap  # noqa: E402
+from tests.helpers import HomeSwap, fake_c1_lane  # noqa: E402
 
 
 def load_module():
@@ -26,23 +26,9 @@ class P1MatrixScriptTest(unittest.TestCase):
     def setUp(self):
         self._swap = HomeSwap()
         self.addCleanup(self._swap.cleanup)
-        self._lane = tempfile.TemporaryDirectory()
-        self.addCleanup(self._lane.cleanup)
-        root = Path(self._lane.name)
-        base = root / "base.gguf"
-        adapter = root / "adapter.gguf"
-        grammar = root / "grammar.gbnf"
-        base.write_bytes(b"base")
-        adapter.write_bytes(b"adapter")
-        grammar.write_text("root ::= \"ok\"\n", encoding="utf-8")
-        self._env = mock.patch.dict(os.environ, {
-            "BONSAI_C1_MODEL": str(base),
-            "BONSAI_C1_ADAPTER": str(adapter),
-            "BONSAI_C1_LAZY_GRAMMAR": str(grammar),
-            "BONSAI_C1_SERVED_PIN": "0",
-        })
-        self._env.start()
-        self.addCleanup(self._env.stop)
+        self._lane_cm = fake_c1_lane()
+        self.lane = self._lane_cm.__enter__()
+        self.addCleanup(lambda: self._lane_cm.__exit__(None, None, None))
         self.mod = load_module()
 
     def test_run_probe_records_report_and_returncode(self):

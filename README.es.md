@@ -39,6 +39,13 @@ Serví el modelo con el runner de Bonsai (`run_bonsai.sh`) en :8080 y abrí
 `http://127.0.0.1:8555`. Variables del motor: `BONSAI_ENGINE`, `BONSAI_ENGINE_KEY`,
 `BONSAI_ENGINE_MODEL`, `BONSAI_TEMP`, `BONSAI_MAX_STEPS`.
 
+El modo de motor genérico funciona con cualquier endpoint compatible con
+OpenAI. Define `BONSAI_ENGINE=http://host:port/v1` y deja ausentes los
+artefactos locales del modelo C1; el harness no activa el carril de gramática
+perezosa C1 salvo que existan el modelo base, el adaptador y la gramática.
+`BONSAI_C1_LAZY=0` fuerza el modo genérico aunque esos artefactos estén
+presentes.
+
 ## Bench
 
 `bonsai/bonsai_bench.py` construye la serie N determinista (N1 needle, N2 cuatro saltos, N3 consistencia de estado, N7 corrupción, N8 adversarial, N4 horizontes) con claves exactas, y puntúa cuatro líneas base (desk / sólo-append / digest compacto / RAG léxico).

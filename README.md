@@ -55,6 +55,12 @@ Serve the model with the Bonsai runner (`run_bonsai.sh`) on :8080, then open
 `http://127.0.0.1:8555`. Engine env: `BONSAI_ENGINE`, `BONSAI_ENGINE_KEY`,
 `BONSAI_ENGINE_MODEL`, `BONSAI_TEMP`, `BONSAI_MAX_STEPS`.
 
+Generic-engine mode works with any OpenAI-compatible endpoint. Set
+`BONSAI_ENGINE=http://host:port/v1` and leave the local C1 model artifacts
+absent; the harness will not enable the C1 lazy-grammar lane unless the base
+model, adapter, and grammar files all exist. `BONSAI_C1_LAZY=0` forces generic
+mode even when those artifacts are present.
+
 ## Bench
 
 `bonsai/bonsai_bench.py` builds the deterministic N-suite

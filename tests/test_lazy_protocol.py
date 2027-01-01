@@ -16,7 +16,7 @@ from bonsai import c1, config, desk_directives, desk_runtime, engine, \
     lazy_protocol, loop, mind_store  # noqa: E402
 from bonsai import bonsai_bench as bench  # noqa: E402,E501
 import unittest.mock as mock  # noqa: E402
-from tests.helpers import HomeSwap  # noqa: E402
+from tests.helpers import HomeSwap, fake_c1_lane  # noqa: E402
 
 
 class LazyProtocolTest(unittest.TestCase):
@@ -26,23 +26,19 @@ class LazyProtocolTest(unittest.TestCase):
         self._swap = HomeSwap()
         self.addCleanup(self._swap.cleanup)
         self.mind = mind_store.create()["mind_id"]
-        self._tmp = tempfile.TemporaryDirectory()
-        self.root = Path(self._tmp.name).resolve()
-        self.base = self.root / "base.gguf"
-        self.adapter = self.root / "adapter.gguf"
-        self.grammar = self.root / "grammars" / "lazy.gbnf"
-        self.grammar.parent.mkdir(parents=True)
-        self.base.write_bytes(b"base-weights")
-        self.adapter.write_bytes(b"adapter")
-        self.grammar.write_text("root ::= \"ok\"\n", encoding="utf-8")
+        self._lane_cm = fake_c1_lane()
+        self.lane = self._lane_cm.__enter__()
+        self.addCleanup(lambda: self._lane_cm.__exit__(None, None, None))
+        self.root = self.lane["base"].parent
+        self.base = self.lane["base"]
+        self.adapter = self.lane["adapter"]
+        self.grammar = self.lane["grammar"]
 
     @contextmanager
     def _lane(self):
-        # Served-model pinning is tested separately over HTTP; offline lanes
-        # explicitly opt out so they can hash local artifacts with no server.
-        with c1.served_pin(False), c1.model_path(self.base), \
-                c1.adapter_path(self.adapter), c1.grammar_path(self.grammar):
-            yield
+        # The fixture is already active for the whole test; keep the context
+        # manager for readability and for tests that nest lane-sensitive calls.
+        yield
 
     def test_strip_delta_restores_opening_fence_for_parse(self):
         raw = "The value is 859-381.\n" \
@@ -154,16 +150,13 @@ class LazyProtocolEngineTest(unittest.TestCase):
         self._request = None
         self._streaming = False
         self.mind = mind_store.create()["mind_id"]
-        self._tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self._tmp.cleanup)
-        self.root = Path(self._tmp.name).resolve()
-        self.base = self.root / "base.gguf"
-        self.adapter = self.root / "adapter.gguf"
-        self.grammar = self.root / "grammars" / "lazy.gbnf"
-        self.grammar.parent.mkdir(parents=True)
-        self.base.write_bytes(b"base-weights")
-        self.adapter.write_bytes(b"adapter")
-        self.grammar.write_text("root ::= \"ok\"\n", encoding="utf-8")
+        self._lane_cm = fake_c1_lane()
+        self.lane = self._lane_cm.__enter__()
+        self.addCleanup(lambda: self._lane_cm.__exit__(None, None, None))
+        self.root = self.lane["base"].parent
+        self.base = self.lane["base"]
+        self.adapter = self.lane["adapter"]
+        self.grammar = self.lane["grammar"]
         self.served_model = str(self.base)
         self.served_adapter = str(self.adapter)
 
@@ -305,11 +298,9 @@ class LazyProtocolEngineTest(unittest.TestCase):
 
     @contextmanager
     def _lane(self):
-        # These tests exercise the transport itself; served-model matching is
-        # tested separately with real HTTP probes below.
-        with c1.served_pin(False), c1.model_path(self.base), \
-                c1.adapter_path(self.adapter), c1.grammar_path(self.grammar):
-            yield
+        # The fake C1 artifacts are already active from setUp. Served-pin
+        # behavior is controlled by the individual test.
+        yield
 
     def test_turn_invocation_rows_carry_the_model_fingerprint(self):
         pointer = {}

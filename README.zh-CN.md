@@ -41,6 +41,11 @@ BONSAI_ENGINE=http://127.0.0.1:8080/v1 \
 `http://127.0.0.1:8555`。引擎环境变量：`BONSAI_ENGINE`、`BONSAI_ENGINE_KEY`、
 `BONSAI_ENGINE_MODEL`、`BONSAI_TEMP`、`BONSAI_MAX_STEPS`。
 
+通用引擎模式适用于任何 OpenAI 兼容端点。设置
+`BONSAI_ENGINE=http://host:port/v1`，并保持本地 C1 模型工件不存在；只有当基础
+模型、适配器和语法文件都存在时，harness 才会启用 C1 惰性语法通道。即使这些工件
+存在，`BONSAI_C1_LAZY=0` 也会强制进入通用模式。
+
 ## Bench
 
 `bonsai/bonsai_bench.py` 构建确定性的 N 系列用例（N1 needle、N2 四跳、N3 状态一致性、N7 污染、N8 对抗、N4 视野），带精确的键，并对四条基线评分（desk / 只追加 / 紧凑摘要 / 词法 RAG）。

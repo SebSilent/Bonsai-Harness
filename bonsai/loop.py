@@ -33,7 +33,8 @@ def run_turn(mind_id: str, task_id: str, percept: str, *, session: str,
     evidence = {"checks": [], "verified": False, "last_write": 0.0,
                 "last_write_seq": 0}
     seq = [0]
-    protocol = c1.request_state()
+    protocol = (c1.request_state() if c1.enabled()
+                else c1.generic_request_state())
     fingerprint = protocol.get("fingerprint") or {}
     invocations: list[dict] = []
     if memory_pointer is not None:
