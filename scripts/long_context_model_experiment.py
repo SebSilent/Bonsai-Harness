@@ -76,7 +76,7 @@ def run_model_lane(cases: list[dict], *, port: int, followup_mode: str,
         except Exception as exc:  # noqa: BLE001
             reply = ""
             usage = {"error": f"{type(exc).__name__}: {exc}"}
-        retrieved = long_context.retrieve(mind, case["question"], limit=12)
+        retrieved = long_context.multi_query_retrieve(mind, case["question"], limit=12)
         retrieval = long_context.evaluate_retrieval(case, retrieved)
         reply = long_context.augment_citations(case, reply, retrieved)
         scored = bonsai_bench.evaluate(mind, case, reply)
