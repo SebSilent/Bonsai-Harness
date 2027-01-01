@@ -221,3 +221,16 @@ lucky timing run.
   ladder through the live engine and write a manifest with engine props,
   adapter path, adapter SHA-256, grammar SHA-256, and per-mode reports.
   Added `tests/test_p1_matrix.py`; full unittest suite is green at 120/120.
+- P1 matrix rerun after GPU release:
+  - **C1 lane, plain mode** (`run_bonsai_c1.sh plain`, stable):
+    no grammar **1/10**, lazy grammar **7/10**, wire grammar **8/10**.
+    Manifest: `eval-artifacts/p1_matrix_c1_plain.json`.
+  - **Base lane, max mode** (`run_bonsai.sh max`, stable):
+    no grammar **0/10**, lazy grammar **6/10**, wire grammar **4/10**.
+    Manifest: `eval-artifacts/p1_matrix_base.json`.
+  - **C1 max mode blocker:** `run_bonsai_c1.sh max` crashes reproducibly on the
+    M-003 `c06-stale-redo` request (`server_context_impl::update_slots()` abort,
+    exit -6), with no model result for that case. The stable C1 correctness
+    matrix above therefore uses `plain` mode; max-mode timing/correctness needs
+    a separate llama-prism/MTP investigation before promotion.
+  - No engine was left running after the rerun.
