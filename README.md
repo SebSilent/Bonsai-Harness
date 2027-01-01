@@ -2,12 +2,26 @@
 
 The standalone desk harness for the Bonsai models.
 
-Small-context model, big durable memory: every request ships a **compiled
+Small-context model, big artificial context: every request ships a **compiled
 desk** (frozen shared contract v1.0) rebuilt from `.mind` state + the
 current percept, never a transcript replay. The model's FOCUS pages honour
 into the next desk; SAVE/PIN/DELTA go through an evidence-resolved commit
-pipeline; multi-hop search, memory daemons, parliament and the bench ride
-along.
+pipeline; multi-hop search, artificial-context daemons, parliament and the
+bench ride along.
+
+## Artificial context
+
+Bonsai can answer queries from a ~500k-token raw corpus through a 16k model
+window by using SQL/`.mind` chunking, retrieval, summarization, and an
+evidence-first prompt. This is not “memory” in the `.md`/`.txt` sense; it is
+artificial context.
+
+Published stress result: a real repo docs/code corpus of **592,086 estimated
+tokens** was answered correctly by live C1/base models using only **6,154
+actual prompt tokens**. Naive 16k truncation failed.
+
+See [`docs/ARTIFICIAL_CONTEXT.md`](docs/ARTIFICIAL_CONTEXT.md) and
+[`docs/artificial-context-results.json`](docs/artificial-context-results.json).
 
 ## Active coordination
 
@@ -18,11 +32,11 @@ contract remains a read-only protocol reference. The model workspace is local-on
 ## Layout
 
 - `bonsai/` — desk compiler, runtime, directives, commit pipeline, phase
-  machine, `.mind` store + daemons, multi-hop search, parliament, bench,
-  episodic memory, turn loop, tool set, SSE app.
-- `static/bonsai/` — the console (sessions, streaming, memory + mind
-  inspector, bench manifest).
-- `tests/` — desk, mind, loop, bench tests.
+  machine, `.mind` store + daemons, artificial-context lane, multi-hop search,
+  parliament, bench, turn loop, tool set, SSE app.
+- `static/bonsai/` — the console (sessions, streaming, `.mind` inspector,
+  bench manifest).
+- `tests/` — desk, mind, loop, artificial-context, bench tests.
 
 ## Run
 

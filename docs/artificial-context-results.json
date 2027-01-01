@@ -1,0 +1,149 @@
+{
+  "title": "Bonsai artificial-context stress results",
+  "date": "2026-01-01",
+  "harness_commit": "38a04ea",
+  "terminology": {
+    "preferred": "artificial context",
+    "avoid": "memory",
+    "meaning": "SQL/.mind chunking, retrieval, summarization, and bounded evidence-first prompting that extends a 16k model window."
+  },
+  "big_prompt_single_needle": {
+    "script": "scripts/big_prompt_artificial_context.py",
+    "corpus_source": "real repo docs/code repeated until target size",
+    "corpus_tokens_estimate": 592086,
+    "model_window_tokens": 16384,
+    "naive_truncation": {
+      "passed": false,
+      "reason": "needle is outside the raw 16k prefix"
+    },
+    "artificial_context": {
+      "triggered": true,
+      "retrieval_hit": true,
+      "retrieved_chunks": 24,
+      "prompt_tokens_estimate": 3613,
+      "live_c1": {
+        "passed": true,
+        "actual_prompt_tokens": 6154,
+        "completion_tokens": 51,
+        "wall_s": 38.71
+      },
+      "live_base": {
+        "passed": true,
+        "actual_prompt_tokens": 6154,
+        "completion_tokens": 56,
+        "wall_s": 34.76
+      }
+    },
+    "artifacts": {
+      "c1": {
+        "path": "eval-artifacts/big_prompt_artificial_context_500k.json",
+        "sha256": "c1ca61e965abe9b200ce1557682de9d38b43b64ca39429ff996b5dee9874679a"
+      },
+      "base": {
+        "path": "eval-artifacts/big_prompt_artificial_context_500k_base.json",
+        "sha256": "dad627511d95ccb1fd2bc947f2f73bc6927957aa02e8999d42b996dd8b47f840"
+      }
+    }
+  },
+  "first_class_multi_case_500k": {
+    "script": "scripts/long_corpus_first_class.py",
+    "cases": [
+      "needle",
+      "multi-hop",
+      "superseded fact",
+      "distractor",
+      "abstention"
+    ],
+    "corpus_source": "real repo docs/code repeated per case",
+    "corpus_tokens_estimate_avg": 637064,
+    "deterministic_oracle": {
+      "passed": 5,
+      "total": 5,
+      "naive_truncation_passed": 0
+    },
+    "live_c1": {
+      "passed": 5,
+      "total": 5,
+      "avg_prompt_tokens_estimate": 966,
+      "actual_prompt_token_range": "907-1453",
+      "avg_wall_s_per_case": 14.3
+    },
+    "live_base": {
+      "passed": 5,
+      "total": 5,
+      "avg_prompt_tokens_estimate": 966,
+      "actual_prompt_token_range": "907-1453",
+      "avg_wall_s_per_case": 13.56
+    },
+    "artifacts": {
+      "oracle": {
+        "path": "eval-artifacts/long_corpus_first_class_500k_hardened.json",
+        "sha256": "451d2d2331a45ea17ee2f188d5ec998ca5c7784d33484949f1c9db03775cd0bd"
+      },
+      "c1": {
+        "path": "eval-artifacts/long_corpus_first_class_500k_c1_hardened.json",
+        "sha256": "5d9aca8eb30200a7ff3dd3b00c0d0c33dd621c3092f1dfe92e3993b4585037ed"
+      },
+      "base": {
+        "path": "eval-artifacts/long_corpus_first_class_500k_base_hardened.json",
+        "sha256": "14c5b5687ad692c8179398e15dafe4cdc0c270a9d1c7a3abc439dc38c5ce9349"
+      }
+    }
+  },
+  "real_docs_code_500k": {
+    "script": "scripts/long_corpus_real_docs.py",
+    "cases": [
+      "needle",
+      "multi-hop",
+      "superseded fact",
+      "distractor",
+      "abstention"
+    ],
+    "corpus_tokens_estimate_per_case": 616000,
+    "evidence_first_oracle": {
+      "passed": 5,
+      "total": 5,
+      "naive_truncation_passed": 0,
+      "avg_prompt_tokens_estimate": 2362,
+      "avg_wall_s_per_case": 10.25
+    },
+    "artifact": {
+      "path": "eval-artifacts/long_corpus_real_docs_500k.json",
+      "sha256": "313f8944a7d67e482f2fcb2334aadfe32c19a6fa7d1d67c0f6e03d3ede07caae"
+    }
+  },
+  "heldout_bench": {
+    "script": "scripts/long_context_experiment.py",
+    "cases": [
+      "N1 needle",
+      "N4 short/long continuity",
+      "N2 multi-hop",
+      "N9 long multi-hop",
+      "N10 long adversarial abstention",
+      "N11 long branch chain",
+      "N12 long superseded",
+      "N13 long near-duplicate",
+      "N14 long injection"
+    ],
+    "deterministic_oracle": {
+      "passed": 10,
+      "total": 10
+    },
+    "live_c1": {
+      "no_followup": "10/10",
+      "lazy_followup": "10/10",
+      "wire_followup": "10/10"
+    },
+    "live_base": {
+      "no_followup": "10/10",
+      "lazy_followup": "10/10",
+      "wire_followup": "10/10"
+    }
+  },
+  "interpretation": [
+    "The artificial-context path, not grammar, is what makes 500k-like behavior possible in a 16k window.",
+    "Naive truncation fails when the required evidence is outside the 16k prefix.",
+    "The final long-context answer path should stay lazy-grammar-free; grammar may only be used as an optional follow-up state extraction step.",
+    "The model can answer real ~500k-token corpus queries with prompts around 6k actual tokens."
+  ]
+}

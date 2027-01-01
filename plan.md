@@ -387,3 +387,10 @@ lucky timing run.
     `eval-artifacts/big_prompt_artificial_context_500k_base.json`
   - fixes required: raised chunk ceiling to 1024 and let retrieval fill unused
     fact quota. Commits: `30380b5`, `36e5110`.
+- Documentation published:
+  - `docs/ARTIFICIAL_CONTEXT.md` explains the artificial-context path,
+    reproduction commands, and design rules.
+  - `docs/artificial-context-results.json` records curated stress metrics and
+    artifact hashes.
+  - `README.md` now leads with **artificial context**, not memory, and links the
+    docs/results.
