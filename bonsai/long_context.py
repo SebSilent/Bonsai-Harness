@@ -326,13 +326,16 @@ FINAL_ANSWER_MODE = "none"
 def current_state_lines(mind_id: str, question: str, *, limit: int = 8) -> list[str]:
     """Surface durable pins/ledger projections relevant to the question."""
     terms = _terms(question)
+    # Exact entity names in the question are strong retrieval signals.
+    exact_names = set(re.findall(r"\b[A-Z][A-Za-z0-9]*(?:[-_.][A-Za-z0-9]+)*\b",
+                                 question or ""))
     lines = []
     for pin in mind_store.get_pins(mind_id):
         key = str(pin.get("key") or "")
         value = str(pin.get("value") or "")
         if not key or not value:
             continue
-        if terms and not (terms & _terms(key + " " + value)):
+        if key not in exact_names and terms and not (terms & _terms(key + " " + value)):
             continue
         marker = _marker_from_evidence(pin.get("evidence"))
         lines.append(f"- pin {key} = {value} at {marker or 'unknown'}")
