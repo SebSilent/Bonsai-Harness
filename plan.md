@@ -255,3 +255,28 @@ lucky timing run.
     The C1 adapter improves heldout lazy acceptance from 18/60 to 36/60,
     but both lanes still fail adversarial N7/N8 constraints.
   - No engine was left running after the rerun.
+- Long-context emulation lane implemented and validated:
+  - `bonsai/long_context.py` adds deterministic chunk digests, fact-preserving
+    retrieval, durable multi-hop search, and a bounded long-context desk
+    compiler lane. It is designed for 16k serving while the archive behaves
+    like a much larger durable memory.
+  - `scripts/long_context_experiment.py` runs a heldout long-context bench
+    set (seed 99: 1M-ish N1 needle, N4 short/long horizon pair, N2 4-hop).
+    Deterministic oracle result: **4/4 passed**, citation recall **1.0** on
+    all four cases. Bench manifest sha256:
+    `334d36c0c885a867259551161de1b7daa02d43e62f539ebf0e8ea1b4a7e71558`.
+    Output: `eval-artifacts/long_context_experiment.json`.
+  - Live model lane with the long-context desk (`scripts/long_context_model_experiment.py`,
+    conservative estimated window 10k to fit exact 16k tokenization):
+    - C1 adapter: no grammar **4/4**, wire grammar **3/4**, lazy grammar **0/4**.
+      Outputs: `eval-artifacts/long_context_model_experiment_c1_none.json`,
+      `..._c1_gbnf.json`, `..._c1_lazy.json`.
+    - Base model: no grammar **4/4**, wire grammar **1/4**, lazy grammar **0/4**.
+      Outputs: `eval-artifacts/long_context_model_experiment_base_none.json`,
+      `..._base_gbnf.json`, `..._base_lazy.json`.
+  - Interpretation: the long-context memory lane solves retrieval itself; the
+    current lazy grammar is not safe for long-context answers because it
+    suppresses prose/citations and produces whitespace tails. Next experiment
+    should make the long-context model lane use no grammar for final answers,
+    or split protocol enforcement into a second short desk turn after the
+    evidence answer.
