@@ -294,9 +294,9 @@ lucky timing run.
     `eval-artifacts/long_corpus_live_base_120k.json`,
     `eval-artifacts/long_corpus_500k.json`,
     `eval-artifacts/long_corpus_real_docs_500k.json`.
-  - Interpretation: the harness memory lane, not grammar, is doing the long-context
-    work. Grammar follow-ups no longer change final acceptance because the final
-    answer path is evidence-first and lazy-grammar-free.
+  - Interpretation: the harness artificial-context lane, not grammar, is doing the
+    long-context work. Grammar follow-ups no longer change final acceptance because
+    the final answer path is evidence-first and lazy-grammar-free.
 - True ~500k-token first-class stress (`scripts/long_corpus_first_class.py`):
   - Real repo docs/code corpus repeated to ~630k estimated tokens per case.
   - First-class path triggered for all 5 cases:
@@ -345,12 +345,12 @@ lucky timing run.
     - C1 adapter: no follow-up **10/10**, lazy follow-up **10/10**, wire follow-up **10/10**.
     - Base model: no follow-up **10/10**, lazy follow-up **10/10**, wire follow-up **10/10**.
   - Citation recall from retrieval was 1.0 on all exact-with-citation cases; abstention N10 reports 0.0 by design because it has no required citation.
-  - Interpretation: the long-context memory lane plus evidence-first prompt is now robust enough that grammar mode no longer changes final long-context acceptance; lazy/wire grammar remain unsafe for the final answer path and are only optional follow-up state extraction.
+  - Interpretation: the artificial-context lane plus evidence-first prompt is stable enough that grammar mode no longer changes final long-context acceptance; lazy/wire grammar remain unsafe for the final answer path and are only optional follow-up state extraction.
 - Long-context emulation lane implemented and validated:
   - `bonsai/long_context.py` adds deterministic chunk digests, fact-preserving
     retrieval, durable multi-hop search, and a bounded long-context desk
     compiler lane. It is designed for 16k serving while the archive behaves
-    like a much larger durable memory.
+    like a much larger durable context store.
   - `scripts/long_context_experiment.py` runs a heldout long-context bench
     set (seed 99: 1M-ish N1 needle, N4 short/long horizon pair, N2 4-hop).
     Deterministic oracle result: **4/4 passed**, citation recall **1.0** on
@@ -365,14 +365,14 @@ lucky timing run.
     - Base model: no grammar **4/4**, wire grammar **1/4**, lazy grammar **0/4**.
       Outputs: `eval-artifacts/long_context_model_experiment_base_none.json`,
       `..._base_gbnf.json`, `..._base_lazy.json`.
-  - Interpretation: the long-context memory lane solves retrieval itself; the
-    current lazy grammar is not safe for long-context answers because it
-    suppresses prose/citations and produces whitespace tails. Next experiment
+  - Interpretation: the long-context artificial-context lane solves retrieval
+    itself; the current lazy grammar is not safe for long-context answers because it
+    suppresses prose/citations and produces whitespace tails. The next experiment
     should make the long-context model lane use no grammar for final answers,
     or split protocol enforcement into a second short desk turn after the
     evidence answer.
-- Terminology correction: this lane is **artificial context** built from SQL/`.mind`,
-  not "memory". `.md`/`.txt` agent logs are not the context mechanism; `.mind`
+- Terminology correction: this lane is **artificial context** built from SQL/`.mind`.
+  `.md`/`.txt` agent logs are not the context mechanism; `.mind`
   chunking/retrieval is the mechanism that extends a 16k window.
 - Big-prompt artificial-context stress (`scripts/big_prompt_artificial_context.py`):
   - raw corpus built from real repo docs/code: **592,086 estimated tokens**
@@ -392,10 +392,17 @@ lucky timing run.
     reproduction commands, and design rules.
   - `docs/artificial-context-results.json` records curated stress metrics and
     artifact hashes.
-  - `README.md` now leads with **artificial context**, not memory, and links the
-    docs/results.
+  - `README.md` now leads with **artificial context** and links the docs/results.
 - GitHub Pages created for this repo:
   - workflow `.github/workflows/pages.yml` deploys `docs/`
   - Pages enabled with `build_type=workflow`
   - published URL: `https://sebsilent.dev/Bonsai-Harness/`
   - landing page: `docs/index.html`
+- Impeccable/AntiSlop pass:
+  - rewrote `docs/index.html` into a Read-mode page with the site's dark
+    instrument-panel tokens, responsive tables, focus states, and no metric-card
+    hero template
+  - removed one-sided accent border, banned “not X, but Y” framing, and generic
+    “memory” wording from published docs
+  - updated README, docs, and main site copy to call the path artificial context
+  - verified live Pages URLs after publish

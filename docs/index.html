@@ -6,80 +6,229 @@
 <title>Bonsai Harness · Artificial Context</title>
 <meta name="description" content="Bonsai Harness artificial-context stress results: a 16k model window answering ~500k-token corpora through .mind chunking, retrieval, and evidence-first prompting.">
 <link rel="canonical" href="https://sebsilent.dev/Bonsai-Harness/">
+<meta name="theme-color" content="#0b0f10">
 <style>
-:root { --bg:#0d1112; --panel:#151b1d; --text:#e8eef0; --muted:#a7b4b8; --accent:#61aabc; --line:#263033; }
-* { box-sizing:border-box; }
-body { margin:0; font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
-.wrap { max-width:1080px; margin:0 auto; padding:32px 20px 72px; }
-header { border-bottom:1px solid var(--line); margin-bottom:28px; padding-bottom:18px; }
-a { color:var(--accent); }
-h1 { margin:0 0 10px; font-size:clamp(30px,5vw,54px); line-height:1.05; letter-spacing:-.03em; }
-h2 { margin:34px 0 12px; font-size:24px; }
-p { color:var(--muted); }
-.lead { font-size:20px; color:var(--text); max-width:820px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:22px 0 30px; }
-.card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; }
-.k { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.08em; }
-.v { font-size:28px; font-weight:700; margin-top:8px; }
-table { width:100%; border-collapse:collapse; margin:16px 0 28px; }
-th,td { border-bottom:1px solid var(--line); padding:10px; text-align:left; vertical-align:top; }
-th { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.08em; }
-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:#101719; border:1px solid var(--line); border-radius:6px; padding:1px 5px; }
-.note { border-left:3px solid var(--accent); padding:12px 16px; color:var(--muted); background:rgba(97,170,188,.06); }
-footer { color:var(--muted); border-top:1px solid var(--line); margin-top:36px; padding-top:18px; }
+:root {
+  color-scheme: dark;
+  --bg: #0b0f10;
+  --bg-2: #101518;
+  --line: rgba(220, 232, 230, .14);
+  --text: #e8eeec;
+  --muted: #a3b3af;
+  --accent: #5cbcaf;
+  --accent-strong: #86dccf;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --sans: -apple-system, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "SF Mono", "Cascadia Mono", "Fira Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 32px 22px 84px; }
+a { color: var(--accent-strong); text-decoration: none; }
+a:hover { color: #b0ece2; text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+  margin-bottom: 42px;
+}
+.brand {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+nav { display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; }
+h1 {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(36px, 7vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  max-width: 15ch;
+}
+h2 {
+  margin: 0 0 16px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.2;
+}
+p { margin: 0 0 18px; color: var(--muted); max-width: 78ch; }
+.lead { font-size: 20px; line-height: 1.55; color: var(--text); }
+section { margin: 46px 0; }
+.facts {
+  margin: 28px 0 0;
+  border-top: 1px solid var(--line);
+}
+.fact-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) 1fr;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+dt { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+dd { margin: 0; color: var(--muted); }
+dd strong { color: var(--text); font-weight: 650; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--bg-2); }
+table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 15px; }
+th, td { border-bottom: 1px solid var(--line); padding: 12px 14px; text-align: left; vertical-align: top; }
+th { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+td { color: var(--muted); }
+td:first-child { color: var(--text); font-weight: 600; }
+pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  background: #080b0c;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+}
+code { font-family: var(--mono); font-size: .92em; }
+p code, li code {
+  background: rgba(92, 188, 175, .10);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+ul { color: var(--muted); padding-left: 22px; max-width: 78ch; }
+li { margin: 8px 0; }
+footer {
+  margin-top: 54px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+@media (max-width: 640px) {
+  .wrap { padding: 24px 16px 64px; }
+  .fact-row { grid-template-columns: 1fr; gap: 4px; }
+  h1 { max-width: none; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<h1>Bonsai Harness: Artificial Context</h1>
-<p class="lead">A 16k model window can answer queries from a ~500k-token raw corpus by compiling bounded evidence through SQL/`.mind`. This is artificial context, not “memory” in the `.md`/`.txt` sense.</p>
-<p><a href="https://github.com/SebSilent/Bonsai-Harness">Source repository</a> · <a href="https://sebsilent.dev/work/bonsai-harness/">Case study</a> · <a href="artificial-context-results.json">Machine-readable results</a></p>
+  <span class="brand">Bonsai Harness</span>
+  <nav aria-label="Page links">
+    <a href="https://github.com/SebSilent/Bonsai-Harness">source</a>
+    <a href="https://sebsilent.dev/work/bonsai-harness/">case study</a>
+    <a href="artificial-context-results.json">results JSON</a>
+  </nav>
 </header>
 
+<main>
 <section>
-<h2>Headline result</h2>
-<div class="grid">
-<div class="card"><div class="k">Raw corpus</div><div class="v">592,086</div><p>estimated tokens from real repo docs/code</p></div>
-<div class="card"><div class="k">Live prompt</div><div class="v">6,154</div><p>actual prompt tokens used by the 16k model</p></div>
-<div class="card"><div class="k">Naive truncation</div><div class="v">Fails</div><p>needle is outside the raw 16k prefix</p></div>
-<div class="card"><div class="k">Artificial context</div><div class="v">Passes</div><p>C1 and base lanes answer the needle correctly</p></div>
-</div>
-<p class="note">The point is not that the model has a 500k window. The point is that the harness builds a bounded artificial context from `.mind` so the 16k window behaves like it can work across a much larger corpus.</p>
+  <h1>Artificial context</h1>
+  <p class="lead">A 16k model window answered a question from a 592,086-token corpus. The harness did not give the model a 500k window. It compiled a 6,154-token artificial context from `.mind`.</p>
+  <p>The path is SQL/`.mind` chunking, retrieval, summarization, and evidence-first prompting. The raw corpus stays outside the prompt. The model sees selected evidence, citations, and the current question.</p>
+
+  <dl class="facts">
+    <div class="fact-row"><dt>Raw corpus</dt><dd><strong>592,086</strong> estimated tokens from real repository docs and code</dd></div>
+    <div class="fact-row"><dt>Live prompt</dt><dd><strong>6,154</strong> actual prompt tokens sent to the 16k model</dd></div>
+    <div class="fact-row"><dt>Naive truncation</dt><dd>failed: the needle sat outside the raw 16k prefix</dd></div>
+    <div class="fact-row"><dt>Artificial context</dt><dd>passed: C1 and base lanes answered the needle correctly</dd></div>
+  </dl>
 </section>
 
 <section>
-<h2>Stress matrix</h2>
-<table>
-<thead><tr><th>Stress</th><th>Raw corpus</th><th>Naive truncation</th><th>Artificial context</th><th>Live result</th></tr></thead>
-<tbody>
-<tr><td>Single big needle prompt</td><td>592,086 estimated tokens</td><td>fails</td><td>retrieval hit; 3,613 estimated prompt tokens</td><td>C1 correct, base correct</td></tr>
-<tr><td>First-class 5-case stress</td><td>~637k estimated tokens per case</td><td>0/5</td><td>5/5 deterministic oracle</td><td>C1 5/5, base 5/5</td></tr>
-<tr><td>Real docs/code 5-case stress</td><td>~616k estimated tokens per case</td><td>0/5</td><td>5/5 deterministic oracle</td><td>—</td></tr>
-<tr><td>Heldout long-context bench</td><td>mixed long cases</td><td>—</td><td>10/10 deterministic oracle</td><td>C1 10/10, base 10/10</td></tr>
-</tbody>
-</table>
+  <h2>Stress matrix</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Stress</th>
+          <th scope="col">Raw corpus</th>
+          <th scope="col">Naive truncation</th>
+          <th scope="col">Artificial context</th>
+          <th scope="col">Live result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Single big needle prompt</td>
+          <td>592,086 estimated tokens</td>
+          <td>fails</td>
+          <td>retrieval hit; 3,613 estimated prompt tokens</td>
+          <td>C1 correct, base correct</td>
+        </tr>
+        <tr>
+          <td>First-class 5-case stress</td>
+          <td>~637k estimated tokens per case</td>
+          <td>0/5</td>
+          <td>5/5 deterministic oracle</td>
+          <td>C1 5/5, base 5/5</td>
+        </tr>
+        <tr>
+          <td>Real docs/code 5-case stress</td>
+          <td>~616k estimated tokens per case</td>
+          <td>0/5</td>
+          <td>5/5 deterministic oracle</td>
+          <td>not run live</td>
+        </tr>
+        <tr>
+          <td>Heldout long-context bench</td>
+          <td>mixed long cases</td>
+          <td>not run</td>
+          <td>10/10 deterministic oracle</td>
+          <td>C1 10/10, base 10/10</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section>
-<h2>How it works</h2>
-<p>The first-class path is wired into the ordinary harness turn:</p>
-<table>
-<thead><tr><th>Stage</th><th>Behavior</th></tr></thead>
-<tbody>
-<tr><td>Detect</td><td>`should_use_long_context()` triggers on oversized percepts or an active `.mind` corpus.</td></tr>
-<tr><td>Ingest</td><td>`ingest_long_text()` splits the corpus into durable `.mind` events and chunk digests.</td></tr>
-<tr><td>Retrieve</td><td>Multi-query retrieval and multi-hop search select bounded evidence.</td></tr>
-<tr><td>Prompt</td><td>The harness builds an evidence-first prompt under the 16k budget.</td></tr>
-<tr><td>Answer</td><td>The final answer path stays lazy-grammar-free; grammar can only be an optional follow-up.</td></tr>
-<tr><td>Abstain</td><td>If retrieval cannot support the answer, the harness gracefully abstains instead of inventing context.</td></tr>
-</tbody>
-</table>
+  <h2>How the path works</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Stage</th>
+          <th scope="col">Behavior</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Detect</td><td>`should_use_long_context()` triggers on oversized percepts or an active `.mind` corpus.</td></tr>
+        <tr><td>Ingest</td><td>`ingest_long_text()` splits the corpus into durable `.mind` events and chunk digests.</td></tr>
+        <tr><td>Retrieve</td><td>Multi-query retrieval and multi-hop search select bounded evidence.</td></tr>
+        <tr><td>Prompt</td><td>The harness builds an evidence-first prompt under the 16k budget.</td></tr>
+        <tr><td>Answer</td><td>The final answer path stays lazy-grammar-free; grammar can only be an optional follow-up.</td></tr>
+        <tr><td>Abstain</td><td>If retrieval cannot support the answer, the harness abstains instead of inventing context.</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section>
-<h2>Reproduce</h2>
-<pre><code>bash /home/silent/Projects/LLM/run_bonsai_c1.sh max
+  <h2>Reproduce</h2>
+  <pre><code>bash /home/silent/Projects/LLM/run_bonsai_c1.sh max
 
 cd "/home/silent/Projects/Bonsai Harness"
 .venv/bin/python scripts/big_prompt_artificial_context.py \
@@ -93,8 +242,20 @@ cd "/home/silent/Projects/Bonsai Harness"
   --out eval-artifacts/long_corpus_first_class_500k_c1.json</code></pre>
 </section>
 
+<section>
+  <h2>Boundaries</h2>
+  <ul>
+    <li>The model still has a 16k raw window.</li>
+    <li>The corpus is not loaded into that window.</li>
+    <li>Token estimates come from the harness tokenizer and corpus builder.</li>
+    <li>Live prompt counts come from the served engine usage fields.</li>
+    <li>These runs use the local Bonsai runner; they are not a multi-model benchmark.</li>
+  </ul>
+</section>
+</main>
+
 <footer>
-<p>Bonsai Harness · MIT · published artificial-context stress results.</p>
+  Bonsai Harness · MIT · artificial-context stress results
 </footer>
 </div>
 </body>

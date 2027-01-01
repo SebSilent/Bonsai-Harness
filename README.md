@@ -11,14 +11,15 @@ bench ride along.
 
 ## Artificial context
 
-Bonsai can answer queries from a ~500k-token raw corpus through a 16k model
-window by using SQL/`.mind` chunking, retrieval, summarization, and an
-evidence-first prompt. This is not “memory” in the `.md`/`.txt` sense; it is
-artificial context.
+Bonsai answers queries from a ~500k-token raw corpus through a 16k model window
+by compiling SQL/`.mind` chunking, retrieval, summarization, and an
+evidence-first prompt. The old `.md`/`.txt` “memory” framing is not the
+mechanism.
 
 Published stress result: a real repo docs/code corpus of **592,086 estimated
 tokens** was answered correctly by live C1/base models using only **6,154
-actual prompt tokens**. Naive 16k truncation failed.
+actual prompt tokens**. Naive 16k truncation failed because the needle sat
+outside the raw prefix.
 
 Published site: [https://sebsilent.dev/Bonsai-Harness/](https://sebsilent.dev/Bonsai-Harness/)
 

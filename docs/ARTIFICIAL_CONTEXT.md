@@ -1,12 +1,10 @@
 # Artificial Context
 
-Bonsai's long-context mode is **not** “memory”. It is an artificial context
-path: SQL/`.mind` state, bounded chunking, retrieval, summarization, and an
-evidence-first prompt that lets a 16k model behave as if it had a much larger
-working context.
-
-The old `.md`/`.txt` agent-log pattern is not the mechanism. The mechanism is
-the `.mind` artificial-context lane.
+Bonsai's long-context mode is artificial context, not “memory” in the old
+`.md`/`.txt` agent-log sense. The mechanism is SQL/`.mind` state, bounded
+chunking, retrieval, summarization, and an evidence-first prompt. A 16k model
+window can work over a much larger corpus because the prompt is compiled from
+selected evidence.
 
 ## What it does
 
@@ -40,11 +38,11 @@ A real ~500k-token corpus can be queried through the 16k harness path.
 |---|---:|---:|---:|---|
 | Single big needle prompt | 592,086 estimated tokens | fails | retrieval hit, 3,613 estimated prompt tokens | C1 correct, base correct |
 | First-class 5-case stress | ~637k estimated tokens per case | 0/5 | 5/5 deterministic oracle | C1 5/5, base 5/5 |
-| Real docs/code 5-case stress | ~616k estimated tokens per case | 0/5 | 5/5 deterministic oracle | — |
-| Heldout long-context bench | mixed long cases | — | 10/10 deterministic oracle | C1 10/10, base 10/10 |
+| Real docs/code 5-case stress | ~616k estimated tokens per case | 0/5 | 5/5 deterministic oracle | not run live |
+| Heldout long-context bench | mixed long cases | not run | 10/10 deterministic oracle | C1 10/10, base 10/10 |
 
-The important number: the live model answered a needle from a ~592k-token raw
-corpus using only **6,154 actual prompt tokens**.
+The live model answered a needle from a ~592k-token raw corpus using only
+**6,154 actual prompt tokens**.
 
 ## Reproduce
 
@@ -87,17 +85,15 @@ Run the deterministic real docs/code stress without a live engine:
 - Machine-readable summary: [`artificial-context-results.json`](artificial-context-results.json)
 
 Raw machine outputs are written under `eval-artifacts/` and are intentionally
-not committed. The curated JSON records the important metrics and artifact
-hashes.
+not committed. The curated JSON records the metrics and artifact hashes.
 
 ## Design rules
 
-1. Do not call this “memory”. Call it artificial context, `.mind`, or brain.
+1. Call this artificial context, `.mind`, or brain. Do not call it “memory”.
 2. Do not put the whole corpus into the 16k prompt.
 3. Chunk the corpus into `.mind` events and bounded chunk digests.
 4. Retrieve evidence first, then ask the model for a prose answer.
 5. Keep the final long-context answer path lazy-grammar-free.
 6. Use grammar only as an optional structured follow-up after the answer is
    already safe.
-7. If retrieval cannot support the answer, abstain gracefully instead of
-   inventing context.
+7. If retrieval cannot support the answer, abstain instead of inventing context.
