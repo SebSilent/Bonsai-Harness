@@ -248,4 +248,10 @@ lucky timing run.
     Main lazy failures: `ops_count` (12), `did_not_request` (12),
     forbidden entity values/keys (N7/N8 adversarial leakage). This is an
     exploratory heldout baseline, not yet a promotion gate.
+  - **Base-lane heldout eval** (60 cases, no adapter, max mode):
+    lazy grammar **18/60**, wire grammar **12/60**. Reports:
+    `probes/out/p1_eval_base_lazy_scored.json`,
+    `probes/out/p1_eval_base_gbnf_scored.json`.
+    The C1 adapter improves heldout lazy acceptance from 18/60 to 36/60,
+    but both lanes still fail adversarial N7/N8 constraints.
   - No engine was left running after the rerun.
