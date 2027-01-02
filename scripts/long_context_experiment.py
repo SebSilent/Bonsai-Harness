@@ -27,6 +27,15 @@ from bonsai import bonsai_bench, config, long_context, mind_store  # noqa: E402
 from bonsai import c1 as c1_lane  # noqa: E402
 
 
+def _git_commit() -> str:
+    try:
+        proc = subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(ROOT),
+                              capture_output=True, text=True, timeout=5)
+        return proc.stdout.strip() or "unknown"
+    except Exception:  # noqa: BLE001
+        return "unknown"
+
+
 def _sub_mind(base: str, case_id: str) -> str:
     safe = "".join(ch if ch.isalnum() or ch in "._-" else "." for ch in case_id)
     return mind_store.create(f"{base}.lc.{safe}")["mind_id"]
@@ -63,7 +72,7 @@ def build_long_cases(seed: int) -> list[dict]:
 def run_long_lane(cases: list[dict], *, base_mind: str = "",
                   engine_url: str = "", lane: str = "deterministic") -> dict:
     base_mind = base_mind or f"long-exp-{int(time.time())}"
-    lane_fp = c1.served_fingerprint(
+    lane_fp = c1_lane.served_fingerprint(
         engine_url, expect_adapter=(lane == "c1"),
         grammar_mode="plain", lane=lane)
     rows = []
@@ -75,6 +84,7 @@ def run_long_lane(cases: list[dict], *, base_mind: str = "",
         scored = bonsai_bench.evaluate(mind, case, out["answer"],
                                        model_fingerprint=lane_fp)
         retrieval = long_context.evaluate_retrieval(case, out["retrieved"])
+        req = long_context.final_answer_request(mind, case)
         rows.append({
             "case": case["id"],
             "family": case["family"],
@@ -83,6 +93,9 @@ def run_long_lane(cases: list[dict], *, base_mind: str = "",
             "passed": bool(scored.get("passed")),
             "metrics": scored.get("metrics", {}),
             "retrieval": retrieval,
+            "request_messages": req["messages"],
+            "retrieved": out.get("retrieved") or [],
+            "oracle_answer": out["answer"],
             "answer": out["answer"][:500],
             "search_status": out["search"]["search"].get("status"),
             "wall_s": round(time.time() - started, 2),
@@ -141,6 +154,7 @@ def main() -> int:
     manifest = {
         "generated": int(time.time()),
         "seed": a.seed,
+        "git_commit": _git_commit(),
         "bench_manifest": bonsai_bench.manifest(cases),
         "model_fingerprint": long_lane["model_fingerprint"],
         "long_lane": long_lane,

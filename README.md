@@ -18,11 +18,11 @@ by compiling SQL/`.mind` chunking, retrieval, summarization, and an
 evidence-first prompt. The old `.md`/`.txt` “memory” framing is not the
 mechanism.
 
-Published stress result: a real repo docs/code corpus of **620,445 estimated
+Published stress result: a real repo docs/code corpus of **638,720 estimated
 tokens** was answered correctly by live C1/base raw-ingest models using
-**13,227–14,247 actual prompt tokens**. Naive 16k truncation failed because the
-needle sat outside the raw prefix. The post-overhaul raw N-suite live score is
-**3/10**; the old 10/10 result was pre-distilled and is no longer the headline.
+**3,599 actual prompt tokens**. Naive 16k truncation failed because the needle
+sat outside the raw prefix. The residual-integrity raw N-suite live score is
+**2/10**; the deterministic pre-distilled oracle remains **10/10**.
 
 Published site: [https://sebsilent.dev/Bonsai-Harness/](https://sebsilent.dev/Bonsai-Harness/)
 

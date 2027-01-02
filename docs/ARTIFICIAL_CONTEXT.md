@@ -36,51 +36,54 @@ A real ~500k-token corpus can be queried through the 16k harness path.
 
 | Stress | Raw corpus | Naive truncation | Artificial context | Live result |
 |---|---:|---:|---:|---|
-| Single big needle prompt | 620,445 estimated tokens | fails | retrieval hit, 8,975 estimated prompt tokens | C1 correct, base correct |
-| Real docs/code 5-case stress | ~678k estimated tokens per case | 0/5 | 5/5 deterministic oracle, pre-distilled | not run live |
-| Heldout long-context bench | mixed long cases | not run | 10/10 deterministic oracle, pre-distilled | raw live C1 3/10, raw live base 3/10 |
+| Single big needle prompt | 638,720 estimated tokens | fails | retrieval hit, 2,678 calibrated estimated prompt tokens | C1 correct, base correct |
+| Real docs/code 5-case stress | ~702k estimated tokens per case | 0/5 | 5/5 deterministic oracle, pre-distilled | not run live |
+| Heldout long-context bench | mixed long cases | not run | 10/10 deterministic oracle, pre-distilled | raw live C1 2/10, raw live base 2/10 |
 
-The live model answered a needle from a ~620k-token raw corpus using
-**13,227–14,247 actual prompt tokens**. The honest post-overhaul N-suite raw
-live score is **3/10** for both C1 and base; the old 10/10 result was
-pre-distilled and is no longer the headline.
+The live model answered a needle from a ~638k-token raw corpus using
+**3,599 actual prompt tokens**. The residual-integrity N-suite raw live score is
+**2/10** for both C1 and base; the deterministic pre-distilled oracle remains
+**10/10**.
 
 ## Reproduce
 
 Start the C1 lane:
 
 ```sh
-bash /home/silent/Projects/LLM/run_bonsai_c1.sh plain
+export BONSAI_MODEL_ROOT=/path/to/model-root
+bash /path/to/run_bonsai_c1.sh plain
 ```
 
 Run the single big-prompt stress:
 
 ```sh
-cd "/home/silent/Projects/Bonsai Harness"
+cd /path/to/bonsai-harness
 .venv/bin/python scripts/big_prompt_artificial_context.py \
-  --seed 20270101 \
+  --seed 20270102 \
   --target-tokens 500000 \
   --port 8080 \
-  --out eval-artifacts/big_prompt_artificial_context_500k_c1_post_overhaul.json
+  --lane c1 \
+  --out eval-artifacts/big_prompt_artificial_context_500k_c1_residual.json
 ```
 
 Run the raw-ingest N-suite live stress:
 
 ```sh
 .venv/bin/python scripts/long_context_model_experiment.py \
-  --seed 20270101 \
+  --seed 20270102 \
   --port 8080 \
+  --lane c1 \
   --followup-modes none lazy gbnf \
-  --out eval-artifacts/long_context_model_experiment_c1_post_overhaul.json
+  --out eval-artifacts/long_context_model_experiment_c1_residual.json
 ```
 
 Run the deterministic real docs/code stress without a live engine:
 
 ```sh
 .venv/bin/python scripts/long_corpus_real_docs.py \
-  --seed 20270101 \
+  --seed 20270102 \
   --target-tokens 500000 \
-  --out eval-artifacts/long_corpus_real_docs_500k_post_overhaul.json
+  --out eval-artifacts/long_corpus_real_docs_500k_residual.json
 ```
 
 ## Published result summary

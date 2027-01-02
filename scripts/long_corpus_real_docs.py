@@ -181,7 +181,8 @@ def _sub_mind(base: str, case_id: str) -> str:
     return mind_store.create(f"{base}.docs.{safe}")["mind_id"]
 
 
-def run(cases: list[dict], *, budget_tokens: int = 16384) -> dict:
+def run(cases: list[dict], *, budget_tokens: int = 16384,
+        lane_fp: dict | None = None) -> dict:
     stamp = int(time.time())
     rows = []
     for case in cases:
@@ -198,6 +199,7 @@ def run(cases: list[dict], *, budget_tokens: int = 16384) -> dict:
         rows.append({
             "case": case["id"], "family": case["family"],
             "ingest": ingest["mode"],
+            "model_fingerprint": lane_fp or {},
             "passed": bool(scored.get("passed")),
             "metrics": scored.get("metrics", {}),
             "retrieval": retrieval,
@@ -205,6 +207,9 @@ def run(cases: list[dict], *, budget_tokens: int = 16384) -> dict:
             "naive_truncated": naive["truncated"],
             "corpus_tokens_estimate": case.get("corpus_tokens_estimate"),
             "prompt_tokens_estimate": prompt_estimate,
+            "request_messages": req["messages"],
+            "retrieved": out.get("retrieved") or [],
+            "oracle_answer": out["answer"],
             "wall_s": round(time.time() - started, 2),
             "answer": out["answer"][:300],
         })
@@ -239,10 +244,10 @@ def main() -> int:
                     default="deterministic")
     a = ap.parse_args()
     cases = build_real_doc_cases(a.seed, target_tokens=a.target_tokens)
-    result = run(cases, budget_tokens=a.budget_tokens)
     lane_fp = c1.served_fingerprint(
         a.engine_url, expect_adapter=(a.lane == "c1"),
         grammar_mode="plain", lane=a.lane)
+    result = run(cases, budget_tokens=a.budget_tokens, lane_fp=lane_fp)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps({
         "generated": int(time.time()),

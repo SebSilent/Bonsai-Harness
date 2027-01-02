@@ -1,0 +1,703 @@
+{
+  "artificial_context_prompt_tokens_actual": 3599,
+  "artificial_context_prompt_tokens_estimate": 2678,
+  "artificial_context_retrieval_hit": true,
+  "artificial_context_retrieval_hits": 78,
+  "artificial_context_triggered": true,
+  "augmented_reply": "The evidence does not state the specific value of the artificial-context needle. While the entity `ARTIFICIAL-CONTEXT-NEEDLE-500K-42` is listed in the evidence, the actual needle value itself is not provided in the retrieved text.\n\nnot stated",
+  "budget_tokens": 16384,
+  "corpus_tokens_estimate": 638720,
+  "corpus_tokens_estimated": 638720,
+  "generated": 1798862251,
+  "git_commit": "11d1d2833fff4c1ec09b9a6a82a24eb4ee571eff",
+  "ingest": "raw",
+  "lane": "base",
+  "live_artificial_context_passed": true,
+  "live_reply": "The evidence does not state the specific value of the artificial-context needle. While the entity `ARTIFICIAL-CONTEXT-NEEDLE-500K-42` is listed in the evidence, the actual needle value itself is not provided in the retrieved text.\n\nnot stated",
+  "live_usage": {
+    "completion_tokens": 59,
+    "prompt_tokens": 3599,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3658
+  },
+  "model_fingerprint": {
+    "adapter_sha256": null,
+    "engine_model_id": "/home/silent/Projects/LLM/models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+    "grammar_mode": "plain",
+    "grammar_sha256": null,
+    "lane": "base",
+    "local_artifacts": {
+      "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+      "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+      "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+      "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+      "note": "local hashes are not served identity unless confirmed above"
+    },
+    "reason": "base lane: adapter not expected; plain lane: grammar not sent",
+    "served_checked": true,
+    "served_ok": true
+  },
+  "naive_included_turns": 0,
+  "naive_prompt_tokens_estimate": 0,
+  "naive_truncation_passed": false,
+  "needle": "ARTIFICIAL-CONTEXT-NEEDLE-500K-42",
+  "prompt_tokens_actual": 3599,
+  "raw_reply": "The evidence does not state the specific value of the artificial-context needle. While the entity `ARTIFICIAL-CONTEXT-NEEDLE-500K-42` is listed in the evidence, the actual needle value itself is not provided in the retrieved text.\n\nnot stated",
+  "request_messages": [
+    {
+      "content": "You are answering from retrieved evidence only. Do not invent missing facts. Give a direct prose answer and cite every EP marker shown in the evidence that you used. For multi-hop chains, cite every chain marker in the order used. If the evidence says a fact is omitted or not stated, answer exactly: not stated.",
+      "role": "system"
+    },
+    {
+      "content": "Question: What is the artificial-context needle value?\n\nEvidence:\n- longctx/big-prompt/49f6e38e15bb53ff/428: chunk markers longctx/big-prompt/49f6e38e15bb53ff/428..longctx/big-prompt/49f6e38e15bb53ff/428; entities ARTIFICIAL-CONTEXT-NEEDLE-500K-42 Added Answer HOME/token_calibration.json Hidden Phase Question What; terms 500k actual added answer api app applies artificial calibration context desk effective effective_estimate_messages_tokens endpoint engine estimate estimated estimates events exact exists exponential fact floor; signals longctx/big-prompt/49f6e38e15bb53ff/428 - `tokens.observe_usage()` persists an exponential-smoothed actual/estimated prompt-token ratio per engine identity under `HOME/token_calibration.json`. - `tokens.effective_estimat; digest - `tokens.observe_usage()` persists an exponential-smoothed actual/estimated prompt-token ratio per engine identity under `HOME/token_calibration.json`. - `tokens.effective_estimate_messages_tokens()` applies the calibration ratio, with a 2.0x floor when the tokenizer is not exact and no calibration exists. - `long_context.long_context_request()` trims using the effective estimate. - `loop.run_turn()` observes engine usage events and updates calibration. - Added tests for persisted calibration, exact-tokenizer no floor, and effectiv\n- longctx/big-prompt/49f6e38e15bb53ff/227: chunk markers longctx/big-prompt/49f6e38e15bb53ff/227..longctx/big-prompt/49f6e38e15bb53ff/227; entities Base Bench Citation Commits Deterministic Estimated Evidence-first First-class Fixes Grammar Hardened Heldout Interpretation Live Long-context Naive New Output Outputs Real; terms 10k 120k 1217 1453 151 168 16k 1741 178s 2e85fb9 311s 334d36c0c885a867259551161de1b7daa02d43e62f539ebf0e8ea1b4a7e71558 3f0a5f4 500k 50b201e165f8e06d23c2992c3763008f19781a55e01f44760a677ac235943cfe 616k 630k 731 907 931 _c1_gbnf _c1_lazy abstention acceptance; signals longctx/big-prompt/49f6e38e15bb53ff/227 - Evidence-first oracle: **5/5**. - Naive truncation oracle: **0/5**. - Citation recall: **1.0** for needle, multi-hop, superseded, and distractor; abstention reports 0.0 by design; digest - Evidence-first oracle: **5/5**. - Naive truncation oracle: **0/5**. - Citation recall: **1.0** for needle, multi-hop, superseded, and distractor; abstention reports 0.0 by design. - Estimated corpus sizes: ~616k tokens per case; prompt estimates 1.0k\u20133.0k. - Live long-context lanes (120k target, 5 cases, final answer lazy-grammar-free): - C1 adapter: no follow-up **5/5**, lazy follow-up **5/5**, wire follow-up **\n- longctx/big-prompt/49f6e38e15bb53ff/123: chunk markers longctx/big-prompt/49f6e38e15bb53ff/123..longctx/big-prompt/49f6e38e15bb53ff/123; entities ALWAYS_PRESENT All BONSAI_DESK_V1_CONTRACT.md Before Bonsai CONTRACT_HASH CONTRACT_VERSION DESK_VERSION Desk DeskOverflow EXPANDED_MEMORY FOCUS/PIN/SAVE Fixed Frozen Keep LEDGER/PINS MEM_PREFIX None OPERATING_CONTRACT OPERATING_CONTRACT_V1; terms 005 009 100 1024 160 200 256 27b 4bcd923ba5a6ff99dafad9c3ee6aa4fd799caf012333880813a54cdeb7d89458 5000 500s __future__ _candidate_scan_limit _clip_lines _conn _default_reserve _fold _memory_candidates _scratch _section_weights _summarise _tokens _variant_a _variant_b; signals longctx/big-prompt/49f6e38e15bb53ff/123 folds system rows anyway \u2014 see `ai.engine.normalize_messages` \u2014 so one row is what the wire actually sees). \"\"\" from __future__ import annotations import hashlib import json import; digest folds system rows anyway \u2014 see `ai.engine.normalize_messages` \u2014 so one row is what the wire actually sees). \"\"\" from __future__ import annotations import hashlib import json import sqlite3 from . import mind_store, tokens # Desk v1 section order (BONSAI_DESK_V1_CONTRACT.md \u00a71). HEADER, # OPERATING_CONTRACT and PERCEPT are always present; ot\n- longctx/big-prompt/49f6e38e15bb53ff/148: chunk markers longctx/big-prompt/49f6e38e15bb53ff/148..longctx/big-prompt/49f6e38e15bb53ff/148; entities Every Fingerprinted Idempotent Observable Path SCHEMA_VERSION; terms 003 013 __future__ _v1 acceptance accepted action active already annotations any anywhere applied approved_by archived armed arrive artifacts assertion_id assertions autoincrement backed base_revision blob_hash; signals longctx/big-prompt/49f6e38e15bb53ff/148 - **Idempotent**: unique constraints do the dedup work \u2014 an event whose stable `ext_id` already exists is a no-op, not a duplicate, and text-equality has no role in idempotency (pl; digest - **Idempotent**: unique constraints do the dedup work \u2014 an event whose stable `ext_id` already exists is a no-op, not a duplicate, and text-equality has no role in idempotency (plan operating rule 4). - **Observable**: every retrieval writes `memory_access`; every commit and rejection row carries what happened and why. - **Fingerprinted**: model-derived artifacts (`engrams`) carry the model fingerprint tuple and fail closed on mismatch (I-003). v1 is deliberately single-writer per mind: WAL serves readers and crash safety; multi-worker ownership rules arrive with the da\n- longctx/big-prompt/49f6e38e15bb53ff/427: chunk markers longctx/big-prompt/49f6e38e15bb53ff/427..longctx/big-prompt/49f6e38e15bb53ff/427; entities Adapter Added BONSAI_C1_WIRE_GRAMMAR BONSAI_MODEL_ROOT BONSAI_PROBE_DESK_M003 Base Bench Big-prompt Boundaries Call Chunk Commits Deterministic Documentation Eval GitHub Grammar Harness Impeccable/AntiSlop Incremental; terms 086 1024 10k 154 16k 30380b5 334d36c0c885a867259551161de1b7daa02d43e62f539ebf0e8ea1b4a7e71558 36e5110 592 613 _base_gbnf _base_lazy _c1_gbnf _c1_lazy accent actual adapter adapters added after agent all answer answers; signals longctx/big-prompt/49f6e38e15bb53ff/427 retrieval, durable multi-hop search, and a bounded long-context desk compiler lane. It is designed for 16k serving while the archive behaves like a much larger durable context stor; digest retrieval, durable multi-hop search, and a bounded long-context desk compiler lane. It is designed for 16k serving while the archive behaves like a much larger durable context store. - `scripts/long_context_experiment.py` runs a heldout long-context bench set (seed 99: 1M-ish N1 needle, N4 short/long horizon pair, N2 4-hop). Deterministic oracle result: **4/4 passed**, citation recall **1.0** on all four cases.\n- longctx/big-prompt/49f6e38e15bb53ff/187: chunk markers longctx/big-prompt/49f6e38e15bb53ff/187..longctx/big-prompt/49f6e38e15bb53ff/187; entities Boundaries CHUNK_CHARS Content-defined Counter Desk Compiler Long-context MAX_CHUNKS RETRIEVAL_POOL Rebuild The This; terms 000 1024 1600 1800 200 220 334 5000 500k 6000 __future__ _chunk_item_id _conn _content_chunks _digest _entities _entity _stable_chunk_id _stop _term _terms add addressable against; signals longctx/big-prompt/49f6e38e15bb53ff/187 it had a much larger working context: 1. raw events stay durable in `.mind`; 2. bounded chunk digests turn a long corpus into addressable artificial-context rows; 3. hybrid retriev; digest it had a much larger working context: 1. raw events stay durable in `.mind`; 2. bounded chunk digests turn a long corpus into addressable artificial-context rows; 3. hybrid retrieval + multi-hop search selects only the evidence that fits the desk; 4. the normal Desk Compiler remains the sole authority for what enters the model request. This module is deterministic and model-free. It is the harness-side artificial context path that can be compared against C1/base grammar baselines without pretending that grammar alone solves long-context recall. \"\"\n- longctx/big-prompt/49f6e38e15bb53ff/142: chunk markers longctx/big-prompt/49f6e38e15bb53ff/142..longctx/big-prompt/49f6e38e15bb53ff/142; entities Boundaries CHUNK_CHARS Content-defined Long-context MAX_CHUNKS Rebuild The True; terms 000 1600 1800 200 220 _chunk_item_id _chunk_state _chunk_state_key _conn _content_chunks _digest _entities _entity _set_chunk_state _stable_chunk_id _stop _term _terms add append archived asc body boundaries; signals longctx/big-prompt/49f6e38e15bb53ff/142 how i if in is it its me my no not of on or our so that the their them then there these this to us was we were what when where which who will with would you your\"\"\".split()) def _t; digest how i if in is it its me my no not of on or our so that the their them then there these this to us was we were what when where which who will with would you your\"\"\".split()) def _terms(text: str) -> set[str]: return {t for t in _TERM.findall((text or \"\").lower()) if t not in _STOP} def _entities(text: str) -> list[str]: return sorted({m.group(0) for m in _ENTITY.finditer(text or \"\")})[:20] def _digest(rows: list[dict]) -> str: \"\"\"A deterministic, bounded chunk digest with provenance markers. The digest is generic, but it preserves high-signal raw lines: li\n- longctx/big-prompt/49f6e38e15bb53ff/181: chunk markers longctx/big-prompt/49f6e38e15bb53ff/181..longctx/big-prompt/49f6e38e15bb53ff/181; entities Active Plan Add Any BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Base Bench Bonsai Bonsai Harness Bonsai-2.5-27B-PTQ1_0-mtp.gguf Cover DELTA-only DIRECTIVES-only Desk Desk-driven; terms 003 0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f 127 135 174 256 27b 400 488 6ab0055 8080 8555 8e7327f absent accept active adapter adapters add adversarial agent all alpha answers; signals longctx/big-prompt/49f6e38e15bb53ff/181 - `static/bonsai/` \u2014 the console (sessions, streaming, `.mind` inspector, bench manifest). - `tests/` \u2014 desk, mind, loop, artificial-context, bench tests. ## Run ```sh ./install.sh; digest - `static/bonsai/` \u2014 the console (sessions, streaming, `.mind` inspector, bench manifest). - `tests/` \u2014 desk, mind, loop, artificial-context, bench tests. ## Run ```sh ./install.sh BONSAI_ENGINE=http://127.0.0.1:8080/v1 \\ .venv/bin/uvicorn bonsai.harness_app:app --port 8555 ``` Serve the model with the Bonsai runner (`run_bonsai.sh`) on :8080, then open `http://127.0.0.1:8555`. Engine env:\n\nAvailable EP markers: longctx/big-prompt/49f6e38e15bb53ff/428, longctx/big-prompt/49f6e38e15bb53ff/227, longctx/big-prompt/49f6e38e15bb53ff/123, longctx/big-prompt/49f6e38e15bb53ff/148, longctx/big-prompt/49f6e38e15bb53ff/427, longctx/big-prompt/49f6e38e15bb53ff/187, longctx/big-prompt/49f6e38e15bb53ff/142, longctx/big-prompt/49f6e38e15bb53ff/181",
+      "role": "user"
+    }
+  ],
+  "retrieved": [
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-4a899e65c0574f8f",
+      "score": 15.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/428",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/428..longctx/big-prompt/49f6e38e15bb53ff/428; entities ARTIFICIAL-CONTEXT-NEEDLE-500K-42 Added Answer HOME/token_calibration.json Hidden Phase Question What; terms 500k actual added answer api app applies artificial calibration context desk effective effective_estimate_messages_tokens endpoint engine estimate estimated estimates events exact exists exponential fact floor; signals longctx/big-prompt/49f6e38e15bb53ff/428 - `tokens.observe_usage()` persists an exponential-smoothed actual/estimated prompt-token ratio per engine identity under `HOME/token_calibration.json`. - `tokens.effective_estimat; digest - `tokens.observe_usage()` persists an exponential-smoothed actual/estimated prompt-token ratio per engine identity under `HOME/token_calibration.json`. - `tokens.effective_estimate_messages_tokens()` applies the calibration ratio, with a 2.0x floor when the tokenizer is not exact and no calibration exists. - `long_context.long_context_request()` trims using the effective estimate. - `loop.run_turn()` observes engine usage events and updates calibration. - Added tests for persisted calibration, exact-tokenizer no floor, and effectiv",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-91af1043d7332d35",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/227",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/227..longctx/big-prompt/49f6e38e15bb53ff/227; entities Base Bench Citation Commits Deterministic Estimated Evidence-first First-class Fixes Grammar Hardened Heldout Interpretation Live Long-context Naive New Output Outputs Real; terms 10k 120k 1217 1453 151 168 16k 1741 178s 2e85fb9 311s 334d36c0c885a867259551161de1b7daa02d43e62f539ebf0e8ea1b4a7e71558 3f0a5f4 500k 50b201e165f8e06d23c2992c3763008f19781a55e01f44760a677ac235943cfe 616k 630k 731 907 931 _c1_gbnf _c1_lazy abstention acceptance; signals longctx/big-prompt/49f6e38e15bb53ff/227 - Evidence-first oracle: **5/5**. - Naive truncation oracle: **0/5**. - Citation recall: **1.0** for needle, multi-hop, superseded, and distractor; abstention reports 0.0 by design; digest - Evidence-first oracle: **5/5**. - Naive truncation oracle: **0/5**. - Citation recall: **1.0** for needle, multi-hop, superseded, and distractor; abstention reports 0.0 by design. - Estimated corpus sizes: ~616k tokens per case; prompt estimates 1.0k\u20133.0k. - Live long-context lanes (120k target, 5 cases, final answer lazy-grammar-free): - C1 adapter: no follow-up **5/5**, lazy follow-up **5/5**, wire follow-up **",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-a1796b57fa362cf1",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/105",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/105..longctx/big-prompt/49f6e38e15bb53ff/105; entities Base Bench Citation Commits Deterministic Estimated Evidence Evidence-first First-class Fixes Grammar Hardened Heldout Interpretation Live Long-context Naive New Output Outputs; terms 10k 120k 1217 1453 151 168 16k 1741 178s 2e85fb9 311s 334d36c0c885a867259551161de1b7daa02d43e62f539ebf0e8ea1b4a7e71558 3f0a5f4 500k 50b201e165f8e06d23c2992c3763008f19781a55e01f44760a677ac235943cfe 616k 630k 731 907 931 abstention acceptance across active; signals longctx/big-prompt/49f6e38e15bb53ff/105 harness-estimated tokens. - Evidence prompt estimates stayed under 1.7k tokens. - Real long-document/code stress (`scripts/long_corpus_real_docs.py`, repo files repeated to ~500k e; digest harness-estimated tokens. - Evidence prompt estimates stayed under 1.7k tokens. - Real long-document/code stress (`scripts/long_corpus_real_docs.py`, repo files repeated to ~500k estimated tokens): - Evidence-first oracle: **5/5**. - Naive truncation oracle: **0/5**. - Citation recall: **1.0** for needle, multi-hop, superseded, and distractor; abstention reports 0.0 by design. - Estimated corpus sizes: ~616k tokens",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-dd58c3374cc9170f",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/139",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/139..longctx/big-prompt/49f6e38e15bb53ff/139; entities Base Bench Citation Commits Deterministic Estimated First-class Fixes Grammar Hardened Heldout Interpretation Live Long-context Naive New Output Outputs Real Retrieval; terms 10k 1217 1453 151 168 16k 1741 178s 2e85fb9 311s 334d36c0c885a867259551161de1b7daa02d43e62f539ebf0e8ea1b4a7e71558 3f0a5f4 500k 50b201e165f8e06d23c2992c3763008f19781a55e01f44760a677ac235943cfe 630k 731 907 931 _base_gbnf _base_lazy _c1_gbnf _c1_lazy abstention acceptance; signals longctx/big-prompt/49f6e38e15bb53ff/139 - C1 adapter: no follow-up **5/5**, lazy follow-up **5/5**, wire follow-up **5/5**; prompt tokens 8.9k total, wall time 168\u2013311s. - Base model: no follow-up **5/5**, lazy follow-up; digest - C1 adapter: no follow-up **5/5**, lazy follow-up **5/5**, wire follow-up **5/5**; prompt tokens 8.9k total, wall time 168\u2013311s. - Base model: no follow-up **5/5**, lazy follow-up **5/5**, wire follow-up **5/5**; prompt tokens 8.9k total, wall time 151\u2013178s. - Outputs: `eval-artifacts/long_corpus_live_c1_120k.json`, `eval-artifacts/long_corpus_live_base_120k.json`, `eval-artifacts/long_corpus_500k.json`, `e",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-ea57a4d8576652e9",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/108",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/108..longctx/big-prompt/49f6e38e15bb53ff/108; entities Boundaries CHUNK_CHARS Content-defined Long-context MAX_CHUNKS RETRIEVAL_POOL Rebuild The; terms 000 1024 1600 1800 200 220 334 5000 500k _chunk_item_id _conn _content_chunks _digest _entities _entity _set_chunk_state _stable_chunk_id _stop _term _terms add append archived artificial; signals longctx/big-prompt/49f6e38e15bb53ff/108 # A 500k-token real corpus is roughly 2M characters. At 6k chars/chunk that is # ~334 chunks; keep headroom for larger artificial-context sessions. MAX_CHUNKS = 1024 RETRIEVAL_POOL; digest # A 500k-token real corpus is roughly 2M characters. At 6k chars/chunk that is # ~334 chunks; keep headroom for larger artificial-context sessions. MAX_CHUNKS = 1024 RETRIEVAL_POOL = 5000 _TERM = re.compile(r\"[A-Za-z0-9_]{3,}\") _ENTITY = re.compile( r\"(?<![\\w/])(\" r\"[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]+)+\" r\"|[A-Z][A-Za-z0-9_]{2,}(?:[./_-][A-Za-z0-9_]+)+\" r\"|[A-Z][a-z]{2,}(?: [A-Z][a-z]{2,}){0,3})(?![\\w])\") _STOP = frozenset(\"\"\"a an and are as at be been but by for from had has have how i if in is it its me my no not of on or our so that the their them then there these",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-047dd74fe909450c",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/427",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/427..longctx/big-prompt/49f6e38e15bb53ff/427; entities Adapter Added BONSAI_C1_WIRE_GRAMMAR BONSAI_MODEL_ROOT BONSAI_PROBE_DESK_M003 Base Bench Big-prompt Boundaries Call Chunk Commits Deterministic Documentation Eval GitHub Grammar Harness Impeccable/AntiSlop Incremental; terms 086 1024 10k 154 16k 30380b5 334d36c0c885a867259551161de1b7daa02d43e62f539ebf0e8ea1b4a7e71558 36e5110 592 613 _base_gbnf _base_lazy _c1_gbnf _c1_lazy accent actual adapter adapters added after agent all answer answers; signals longctx/big-prompt/49f6e38e15bb53ff/427 retrieval, durable multi-hop search, and a bounded long-context desk compiler lane. It is designed for 16k serving while the archive behaves like a much larger durable context stor; digest retrieval, durable multi-hop search, and a bounded long-context desk compiler lane. It is designed for 16k serving while the archive behaves like a much larger durable context store. - `scripts/long_context_experiment.py` runs a heldout long-context bench set (seed 99: 1M-ish N1 needle, N4 short/long horizon pair, N2 4-hop). Deterministic oracle result: **4/4 passed**, citation recall **1.0** on all four cases.",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-0957b9a390f95a0f",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/181",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/181..longctx/big-prompt/49f6e38e15bb53ff/181; entities Active Plan Add Any BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Base Bench Bonsai Bonsai Harness Bonsai-2.5-27B-PTQ1_0-mtp.gguf Cover DELTA-only DIRECTIVES-only Desk Desk-driven; terms 003 0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f 127 135 174 256 27b 400 488 6ab0055 8080 8555 8e7327f absent accept active adapter adapters add adversarial agent all alpha answers; signals longctx/big-prompt/49f6e38e15bb53ff/181 - `static/bonsai/` \u2014 the console (sessions, streaming, `.mind` inspector, bench manifest). - `tests/` \u2014 desk, mind, loop, artificial-context, bench tests. ## Run ```sh ./install.sh; digest - `static/bonsai/` \u2014 the console (sessions, streaming, `.mind` inspector, bench manifest). - `tests/` \u2014 desk, mind, loop, artificial-context, bench tests. ## Run ```sh ./install.sh BONSAI_ENGINE=http://127.0.0.1:8080/v1 \\ .venv/bin/uvicorn bonsai.harness_app:app --port 8555 ``` Serve the model with the Bonsai runner (`run_bonsai.sh`) on :8080, then open `http://127.0.0.1:8555`. Engine env:",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-10b6bd99488be8aa",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/185",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/185..longctx/big-prompt/49f6e38e15bb53ff/185; entities Adapter Added BONSAI_C1_WIRE_GRAMMAR BONSAI_MODEL_ROOT BONSAI_PROBE_DESK_M003 Base Bench Big-prompt Boundaries Call Chunk Commits Deterministic Documentation Eval GitHub Grammar Harness Impeccable/AntiSlop Incremental; terms 086 1024 10k 154 16k 30380b5 334d36c0c885a867259551161de1b7daa02d43e62f539ebf0e8ea1b4a7e71558 36e5110 592 613 _base_gbnf _base_lazy _c1_gbnf _c1_lazy accent actual adapter adapters added after agent all answer answers; signals longctx/big-prompt/49f6e38e15bb53ff/185 retrieval, durable multi-hop search, and a bounded long-context desk compiler lane. It is designed for 16k serving while the archive behaves like a much larger durable context stor; digest retrieval, durable multi-hop search, and a bounded long-context desk compiler lane. It is designed for 16k serving while the archive behaves like a much larger durable context store. - `scripts/long_context_experiment.py` runs a heldout long-context bench set (seed 99: 1M-ish N1 needle, N4 short/long horizon pair, N2 4-hop). Deterministic oracle result: **4/4 passed**, citation recall **1.0** on all four cases.",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-1167592bda416e96",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/142",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/142..longctx/big-prompt/49f6e38e15bb53ff/142; entities Boundaries CHUNK_CHARS Content-defined Long-context MAX_CHUNKS Rebuild The True; terms 000 1600 1800 200 220 _chunk_item_id _chunk_state _chunk_state_key _conn _content_chunks _digest _entities _entity _set_chunk_state _stable_chunk_id _stop _term _terms add append archived asc body boundaries; signals longctx/big-prompt/49f6e38e15bb53ff/142 how i if in is it its me my no not of on or our so that the their them then there these this to us was we were what when where which who will with would you your\"\"\".split()) def _t; digest how i if in is it its me my no not of on or our so that the their them then there these this to us was we were what when where which who will with would you your\"\"\".split()) def _terms(text: str) -> set[str]: return {t for t in _TERM.findall((text or \"\").lower()) if t not in _STOP} def _entities(text: str) -> list[str]: return sorted({m.group(0) for m in _ENTITY.finditer(text or \"\")})[:20] def _digest(rows: list[dict]) -> str: \"\"\"A deterministic, bounded chunk digest with provenance markers. The digest is generic, but it preserves high-signal raw lines: li",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-139f903203ba6150",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/106",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/106..longctx/big-prompt/49f6e38e15bb53ff/106; entities Adapter Added BONSAI_C1_WIRE_GRAMMAR BONSAI_MODEL_ROOT BONSAI_PROBE_DESK_M003 Base Big-prompt Boundaries Call Chunk Commits Documentation Eval GitHub Grammar HOME/token_calibration.json Harness Impeccable/AntiSlop Incremental Interpretation; terms 086 1024 154 16k 30380b5 36e5110 592 613 _base_gbnf _base_lazy _c1_gbnf _c1_lazy accent actual adapter adapters added after agent answer answers antislop api app; signals longctx/big-prompt/49f6e38e15bb53ff/106 - C1 adapter: no grammar **4/4**, wire grammar **3/4**, lazy grammar **0/4**. Outputs: `eval-artifacts/long_context_model_experiment_c1_none.json`, `..._c1_gbnf.json`, `..._c1_lazy; digest - C1 adapter: no grammar **4/4**, wire grammar **3/4**, lazy grammar **0/4**. Outputs: `eval-artifacts/long_context_model_experiment_c1_none.json`, `..._c1_gbnf.json`, `..._c1_lazy.json`. - Base model: no grammar **4/4**, wire grammar **1/4**, lazy grammar **0/4**. Outputs: `eval-artifacts/long_context_model_experiment_base_none.json`, `..._base_gbnf.json`, `..._base_lazy.json`. - Interpretation: the long-context artificial-context lane solves",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-149f8a9d6b4b6100",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/288",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/288..longctx/big-prompt/49f6e38e15bb53ff/288; entities Adapter Added BONSAI_C1_WIRE_GRAMMAR BONSAI_MODEL_ROOT BONSAI_PROBE_DESK_M003 Base Bench Big-prompt Boundaries Chunk Commits Deterministic Documentation Eval GitHub Grammar Harness Impeccable/AntiSlop Incremental Interpretation; terms 086 1024 10k 154 16k 30380b5 334d36c0c885a867259551161de1b7daa02d43e62f539ebf0e8ea1b4a7e71558 36e5110 592 613 _base_gbnf _base_lazy _c1_gbnf _c1_lazy accent acceptance actual adapter adapters added adds after agent all; signals longctx/big-prompt/49f6e38e15bb53ff/288 - Interpretation: the artificial-context lane plus evidence-first prompt is stable enough that grammar mode no longer changes final long-context acceptance; lazy/wire grammar remai; digest - Interpretation: the artificial-context lane plus evidence-first prompt is stable enough that grammar mode no longer changes final long-context acceptance; lazy/wire grammar remain unsafe for the final answer path and are only optional follow-up state extraction. - Long-context emulation lane implemented and validated: - `bonsai/long_context.py` adds deterministic chunk digests, fact-preserving retr",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-1e2e92c8711b1d1f",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/0",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/0..longctx/big-prompt/49f6e38e15bb53ff/0; entities Active Active Plan Any Artificial BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Base Bench Bonsai Bonsai Harness Bonsai-2.5-27B-PTQ1_0-mtp.gguf Desk Desk-driven Engine English; terms 0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f 127 135 16k 174 227 247 256 27b 400 445 488 500k 620 6ab0055 8080 8555 8e7327f absent accept active actual adapter adapters; signals longctx/big-prompt/49f6e38e15bb53ff/0 FILE README.md **English** | [\u7b80\u4f53\u4e2d\u6587](README.zh-CN.md) | [Espa\u00f1ol](README.es.md) # Bonsai Harness The standalone desk harness for the Bonsai models. Small-context model, big artificial; digest FILE README.md **English** | [\u7b80\u4f53\u4e2d\u6587](README.zh-CN.md) | [Espa\u00f1ol](README.es.md) # Bonsai Harness The standalone desk harness for the Bonsai models. Small-context model, big artificial context: every request ships a **compiled desk** (frozen shared contract v1.0) rebuilt from `.mind` state + the current percept, never a transcript replay. The model's FOCUS pages honour into the next desk; SAVE/PIN/DELTA go thro",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-201d90c5f3dceb26",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/228",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/228..longctx/big-prompt/49f6e38e15bb53ff/228; entities Adapter Added BONSAI_C1_WIRE_GRAMMAR BONSAI_MODEL_ROOT BONSAI_PROBE_DESK_M003 Base Big-prompt Boundaries Call Chunk Commits Documentation Each Eval GitHub Grammar HOME/token_calibration.json Harness Impeccable/AntiSlop Incremental; terms 086 1024 154 16k 30380b5 36e5110 592 613 _base_gbnf _base_lazy accent actual actually adapter adapters added additive after agent answer answers antislop api app; signals longctx/big-prompt/49f6e38e15bb53ff/228 - Base model: no grammar **4/4**, wire grammar **1/4**, lazy grammar **0/4**. Outputs: `eval-artifacts/long_context_model_experiment_base_none.json`, `..._base_gbnf.json`, `..._bas; digest - Base model: no grammar **4/4**, wire grammar **1/4**, lazy grammar **0/4**. Outputs: `eval-artifacts/long_context_model_experiment_base_none.json`, `..._base_gbnf.json`, `..._base_lazy.json`. - Interpretation: the long-context artificial-context lane solves retrieval itself; the current lazy grammar is not safe for long-context answers because it suppresses prose/citations and produces whitespace tails. The next experiment should make the long-context",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-2518071d0db42068",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/184",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/184..longctx/big-prompt/49f6e38e15bb53ff/184; entities Base Citation Commits Deterministic Estimated Evidence Evidence-first First-class Fixes Grammar Hardened Heldout Integration Interpretation Live Long-context Naive New Outputs Real; terms 101 120k 1217 1453 151 168 1741 178s 2e85fb9 311s 34m 3f0a5f4 500k 50b201e165f8e06d23c2992c3763008f19781a55e01f44760a677ac235943cfe 550k 56m 616k 61m 630k 731 825k 907 931 abstention; signals longctx/big-prompt/49f6e38e15bb53ff/184 percepts through this path instead of overflowing the desk compiler. - Integration tests cover automatic chunking/retrieval/summarization, real repo text/code budget fit, loop rout; digest percepts through this path instead of overflowing the desk compiler. - Integration tests cover automatic chunking/retrieval/summarization, real repo text/code budget fit, loop routing, naive truncation comparison, adversarial distractors/superseded facts, and graceful abstention. - 500k-equivalent synthetic stress (`scripts/long_corpus_experiment.py`, seed 101, target 500k): - Evidence-first oracle: **5/5**. - Naive truncation oracle: **1/5**. - Citation recall: 1.0 for needle/mult",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-30e9602754f4343f",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/401",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/401..longctx/big-prompt/49f6e38e15bb53ff/401; entities Base Bench Big-prompt Citation Commits Deterministic Estimated Fixes Hardened Heldout Interpretation Live Long-context Naive New Output Outputs Retrieval Session Terminology; terms 086 10k 1217 1453 154 16k 1741 2e85fb9 334d36c0c885a867259551161de1b7daa02d43e62f539ebf0e8ea1b4a7e71558 3f0a5f4 500k 50b201e165f8e06d23c2992c3763008f19781a55e01f44760a677ac235943cfe 592 613 731 907 931 _base_gbnf _base_lazy _c1_gbnf _c1_lazy abstention acceptance across; signals longctx/big-prompt/49f6e38e15bb53ff/401 - Deterministic oracle: **5/5**. - Naive truncation baseline: **0/5**. - Retrieval hit rate: **1.0** for needle/multi-hop/superseded/distractor; abstention has no value/citation hi; digest - Deterministic oracle: **5/5**. - Naive truncation baseline: **0/5**. - Retrieval hit rate: **1.0** for needle/multi-hop/superseded/distractor; abstention has no value/citation hit by design. - Citation recall: **1.0** for all exact-with-citation cases; abstention 0 by design. - Estimated prompt tokens per first-class request: **731\u20131217**. - Live C1 first-class model lane: **5/5**, actual prompt toke",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-31c020f8ba42a55d",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/46",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/46..longctx/big-prompt/49f6e38e15bb53ff/46; entities Base Base-lane Citation Commits Deterministic Estimated Evidence Evidence-first First-class Fixes Grammar Hardened Heldout Integration Interpretation Live Long-context Naive New Outputs; terms 101 120k 1217 1453 151 168 16k 1741 178s 2e85fb9 311s 34m 3f0a5f4 500k 550k 56m 616k 61m 630k 731 825k 907 931 abstention; signals longctx/big-prompt/49f6e38e15bb53ff/46 forbidden entity values/keys (N7/N8 adversarial leakage). This is an exploratory heldout baseline, not yet a promotion gate. - **Base-lane heldout eval** (60 cases, no adapter, max ; digest forbidden entity values/keys (N7/N8 adversarial leakage). This is an exploratory heldout baseline, not yet a promotion gate. - **Base-lane heldout eval** (60 cases, no adapter, max mode): lazy grammar **18/60**, wire grammar **12/60**. Reports: `probes/out/p1_eval_base_lazy_scored.json`, `probes/out/p1_eval_base_gbnf_scored.json`. The C1 adapter improves heldout lazy acceptance from 18/60 to 36/60, but both lanes still fail adversarial N7/N8 constraints. - No engine was left running after the rerun. - Long-context mode is now a first-clas",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-456ae433c4b917fb",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/42",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/42..longctx/big-prompt/49f6e38e15bb53ff/42; entities Artificial BONSAI_ENGINE Bonsai Bonsai Harness English Escape Memory Point Promise.all Published README.es.md README.md README.zh-CN.md SAVE/PIN/DELTA Small-context The; terms 1240 1240px 16k 445 500k 620 7000 action active add addeventlistener all along answers app applydensity applytheme artificial async autosize await bench big bindevents; signals longctx/big-prompt/49f6e38e15bb53ff/42 $$('[data-memtab]').forEach((button) => button.addEventListener('click', () => { state.memoryTab = button.dataset.memtab; $$('[data-memtab]').forEach((b) => b.classList.toggle('acti; digest $$('[data-memtab]').forEach((button) => button.addEventListener('click', () => { state.memoryTab = button.dataset.memtab; $$('[data-memtab]').forEach((b) => b.classList.toggle('active', b === button)); renderMemory(state.memory); })); $('#confirmClose').addEventListener('click', closeConfirm); $('#confirmCancel').addEventListener('click', closeConfirm); $('#confirmAccept').addEventListener('click', async () => { const action = state.confirmAction; closeConfirm(); if (action) await action(); }); for (const id o",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-532a6f2a30f61787",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/426",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/426..longctx/big-prompt/49f6e38e15bb53ff/426; entities Base Citation Commits Deterministic Estimated Evidence Evidence-first First-class Fixes Grammar Hardened Heldout Integration Interpretation Live Long-context Naive New Outputs Real; terms 101 120k 1217 1453 151 168 1741 178s 2e85fb9 311s 34m 3f0a5f4 500k 50b201e165f8e06d23c2992c3763008f19781a55e01f44760a677ac235943cfe 550k 56m 616k 61m 630k 731 825k 907 931 abstention; signals longctx/big-prompt/49f6e38e15bb53ff/426 percepts through this path instead of overflowing the desk compiler. - Integration tests cover automatic chunking/retrieval/summarization, real repo text/code budget fit, loop rout; digest percepts through this path instead of overflowing the desk compiler. - Integration tests cover automatic chunking/retrieval/summarization, real repo text/code budget fit, loop routing, naive truncation comparison, adversarial distractors/superseded facts, and graceful abstention. - 500k-equivalent synthetic stress (`scripts/long_corpus_experiment.py`, seed 101, target 500k): - Evidence-first oracle: **5/5**. - Naive truncation oracle: **1/5**. - Citation recall: 1.0 for needle/mult",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-617c9f547b277f70",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/230",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/230..longctx/big-prompt/49f6e38e15bb53ff/230; entities Boundaries CHUNK_CHARS Content-defined Long-context MAX_CHUNKS Rebuild The True; terms 000 1600 1800 200 220 _chunk_item_id _chunk_state_key _conn _content_chunks _digest _entities _entity _set_chunk_state _stable_chunk_id _stop _term _terms add append archived asc body boundaries boundary; signals longctx/big-prompt/49f6e38e15bb53ff/230 _TERM = re.compile(r\"[A-Za-z0-9_]{3,}\") _ENTITY = re.compile( r\"(?<![\\w/])(\" r\"[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]+)+\" r\"|[A-Z][A-Za-z0-9_]{2,}(?:[./_-][A-Za-z0-9_]+)+\" r\"|[A-Z][a-z]; digest _TERM = re.compile(r\"[A-Za-z0-9_]{3,}\") _ENTITY = re.compile( r\"(?<![\\w/])(\" r\"[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]+)+\" r\"|[A-Z][A-Za-z0-9_]{2,}(?:[./_-][A-Za-z0-9_]+)+\" r\"|[A-Z][a-z]{2,}(?: [A-Z][a-z]{2,}){0,3})(?![\\w])\") _STOP = frozenset(\"\"\"a an and are as at be been but by for from had has have how i if in is it its me my no not of on or our so that the their them then there these this to us was we were what when where which who will with would you your\"\"\".split()) def _terms(text: str) -> set[str]: return {t for t in _TERM.findall((text or \"\").lower()) if t ",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-6312cedcce79b429",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/47",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/47..longctx/big-prompt/49f6e38e15bb53ff/47; entities Adapter Added BONSAI_C1_WIRE_GRAMMAR BONSAI_MODEL_ROOT Base Bench Big-prompt Citation Commits Deterministic Documentation Eval GitHub Grammar Harness Impeccable/AntiSlop Interpretation Live Local Long-context; terms 086 1024 10k 154 16k 30380b5 334d36c0c885a867259551161de1b7daa02d43e62f539ebf0e8ea1b4a7e71558 36e5110 50b201e165f8e06d23c2992c3763008f19781a55e01f44760a677ac235943cfe 592 613 _base_gbnf _base_lazy _c1_gbnf _c1_lazy abstention accent acceptance actual adapter adapters added adds after; signals longctx/big-prompt/49f6e38e15bb53ff/47 - `scripts/long_context_experiment.py` now runs 10 heldout cases: N1, N4 short/long, N2, N9, N10, N11, N12, N13, N14. - Deterministic oracle: **10/10**, bench manifest sha256 `50b20; digest - `scripts/long_context_experiment.py` now runs 10 heldout cases: N1, N4 short/long, N2, N9, N10, N11, N12, N13, N14. - Deterministic oracle: **10/10**, bench manifest sha256 `50b201e165f8e06d23c2992c3763008f19781a55e01f44760a677ac235943cfe`. - Live evidence-first lanes (final answer always lazy-grammar-free; follow-up modes only): - C1 adapter: no follow-",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-66909fce31980eb6",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/284",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/284..longctx/big-prompt/49f6e38e15bb53ff/284; entities Active Plan Add Any BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Base Bench Bonsai Bonsai Harness Bonsai-2.5-27B-PTQ1_0-mtp.gguf Cover DELTA-only DIRECTIVES-only Desk Desk-driven; terms 003 0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f 127 135 174 256 27b 400 488 6ab0055 8080 8555 8e7327f absent accept active adapter adapters add adversarial agent all alpha answers; signals longctx/big-prompt/49f6e38e15bb53ff/284 contract remains a read-only protocol reference. The model workspace is local-only. ## Layout - `bonsai/` \u2014 desk compiler, runtime, directives, commit pipeline, phase machine, `.mi; digest contract remains a read-only protocol reference. The model workspace is local-only. ## Layout - `bonsai/` \u2014 desk compiler, runtime, directives, commit pipeline, phase machine, `.mind` store + daemons, artificial-context lane, multi-hop search, parliament, bench, turn loop, tool set, SSE app. - `static/bonsai/` \u2014 the console (sessions, streaming, `.mind` inspector, bench manifest). - `tests",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-812fb64644f1fc15",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/321",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/321..longctx/big-prompt/49f6e38e15bb53ff/321; entities Active Active Plan Any Artificial BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Bench Bonsai Bonsai Harness Desk Desk-driven Engine English Generic-engine Git; terms 127 1453 16k 227 247 256 445 500k 620 6ab0055 8080 8555 8e7327f 907 absent abstention accept across active actual adapter adapters adversarial agent; signals longctx/big-prompt/49f6e38e15bb53ff/321 - New integration tests cover multi-turn continuation, persistence across reopen, telemetry budgets, graceful fallback/abstention, and adversarial distractor/superseded regressions; digest - New integration tests cover multi-turn continuation, persistence across reopen, telemetry budgets, graceful fallback/abstention, and adversarial distractor/superseded regressions. - Hardened true ~500k first-class stress: - deterministic oracle: **5/5** - naive truncation: **0/5** - live C1: **5/5**, actual prompt tokens **907\u20131453**, latency **13.8\u201314.6s/case** - live base: **5/5**, actual prompt tokens **907\u20131453**, latency **13.1\u201313.9s/case** - outputs: `e",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-a1e89b553608924b",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/244",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/244..longctx/big-prompt/49f6e38e15bb53ff/244; entities Base Base-lane Citation Commits Deterministic Estimated Evidence Evidence-first First-class Fixes Grammar Hardened Heldout Integration Interpretation Live Long-context Main Naive New; terms 101 120k 1217 1453 151 168 16k 1741 178s 2e85fb9 311s 34m 3f0a5f4 500k 550k 56m 616k 61m 630k 731 825k 907 931 abstention; signals longctx/big-prompt/49f6e38e15bb53ff/244 Main lazy failures: `ops_count` (12), `did_not_request` (12), forbidden entity values/keys (N7/N8 adversarial leakage). This is an exploratory heldout baseline, not yet a promotion; digest Main lazy failures: `ops_count` (12), `did_not_request` (12), forbidden entity values/keys (N7/N8 adversarial leakage). This is an exploratory heldout baseline, not yet a promotion gate. - **Base-lane heldout eval** (60 cases, no adapter, max mode): lazy grammar **18/60**, wire grammar **12/60**. Reports: `probes/out/p1_eval_base_lazy_scored.json`, `probes/out/p1_eval_base_gbnf_scored.json`. The C1 adapter improves heldout lazy acceptance from 18/60 to 36/60, but both lanes still fail adversarial N7/N8 constraints. - No engine was left run",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-a89f41d3482ebb11",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/317",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/317..longctx/big-prompt/49f6e38e15bb53ff/317; entities Active Active Plan Any Artificial BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Base Bench Bonsai Bonsai Harness Bonsai-2.5-27B-PTQ1_0-mtp.gguf Desk Desk-driven Engine English; terms 127 135 16k 174 227 247 256 27b 445 488 500k 620 6ab0055 8080 8555 8e7327f _reject absent accept active actual adapter adapters adversarial; signals longctx/big-prompt/49f6e38e15bb53ff/317 if not isinstance(ops, list) or not ops: return _reject(mind_id, commit_id, \"invalid_op\", \"no ops in delta\", delta, base_revision, proposed_by) seen: set = set() for op in ops: kin; digest if not isinstance(ops, list) or not ops: return _reject(mind_id, commit_id, \"invalid_op\", \"no ops in delta\", delta, base_revision, proposed_by) seen: set = set() for op in ops: kind = op.get(\"op\") FILE README.md **English** | [\u7b80\u4f53\u4e2d\u6587](README.zh-CN.md) | [Espa\u00f1ol](README.es.md) # Bonsai Harness The standalone desk harness for the Bonsai models. Small-context model, big artificial context: every request ships a **compiled desk** (frozen shared contract v1.0",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-02fd4b2c45e3b0d5",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/123",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/123..longctx/big-prompt/49f6e38e15bb53ff/123; entities ALWAYS_PRESENT All BONSAI_DESK_V1_CONTRACT.md Before Bonsai CONTRACT_HASH CONTRACT_VERSION DESK_VERSION Desk DeskOverflow EXPANDED_MEMORY FOCUS/PIN/SAVE Fixed Frozen Keep LEDGER/PINS MEM_PREFIX None OPERATING_CONTRACT OPERATING_CONTRACT_V1; terms 005 009 100 1024 160 200 256 27b 4bcd923ba5a6ff99dafad9c3ee6aa4fd799caf012333880813a54cdeb7d89458 5000 500s __future__ _candidate_scan_limit _clip_lines _conn _default_reserve _fold _memory_candidates _scratch _section_weights _summarise _tokens _variant_a _variant_b; signals longctx/big-prompt/49f6e38e15bb53ff/123 folds system rows anyway \u2014 see `ai.engine.normalize_messages` \u2014 so one row is what the wire actually sees). \"\"\" from __future__ import annotations import hashlib import json import; digest folds system rows anyway \u2014 see `ai.engine.normalize_messages` \u2014 so one row is what the wire actually sees). \"\"\" from __future__ import annotations import hashlib import json import sqlite3 from . import mind_store, tokens # Desk v1 section order (BONSAI_DESK_V1_CONTRACT.md \u00a71). HEADER, # OPERATING_CONTRACT and PERCEPT are always present; ot",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-03986f6cb251ecb2",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/148",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/148..longctx/big-prompt/49f6e38e15bb53ff/148; entities Every Fingerprinted Idempotent Observable Path SCHEMA_VERSION; terms 003 013 __future__ _v1 acceptance accepted action active already annotations any anywhere applied approved_by archived armed arrive artifacts assertion_id assertions autoincrement backed base_revision blob_hash; signals longctx/big-prompt/49f6e38e15bb53ff/148 - **Idempotent**: unique constraints do the dedup work \u2014 an event whose stable `ext_id` already exists is a no-op, not a duplicate, and text-equality has no role in idempotency (pl; digest - **Idempotent**: unique constraints do the dedup work \u2014 an event whose stable `ext_id` already exists is a no-op, not a duplicate, and text-equality has no role in idempotency (plan operating rule 4). - **Observable**: every retrieval writes `memory_access`; every commit and rejection row carries what happened and why. - **Fingerprinted**: model-derived artifacts (`engrams`) carry the model fingerprint tuple and fail closed on mismatch (I-003). v1 is deliberately single-writer per mind: WAL serves readers and crash safety; multi-worker ownership rules arrive with the da",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-0b3996ed609da222",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/312",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/312..longctx/big-prompt/49f6e38e15bb53ff/312; entities Append Bring Connection Corrupt/missing Corruption Create Events Exception False FileNotFoundError None Nothing One Returns SCHEMA_VERSION Store True; terms 005 __exit__ _blobs_dir _conn _dir _lock _migrations _user_version acceptance after all already also any append applied atomic begin ble001 blob blob_hash blobs bring bytes; signals longctx/big-prompt/49f6e38e15bb53ff/312 return self.con def __exit__(self, et, e, tb): try: self.con.commit() if et is None else self.con.rollback() except Exception: # noqa: BLE001 pass finally: self.con.close() return ; digest return self.con def __exit__(self, et, e, tb): try: self.con.commit() if et is None else self.con.rollback() except Exception: # noqa: BLE001 pass finally: self.con.close() return False def _user_version(con: sqlite3.Connection) -> int: return int(con.execute(\"PRAGMA user_version\").fetchone()[0] or 0) def migrate(mind_id: str) -> int: \"\"\"Bring a mind to the current schema version; returns the version. One transaction per version: the version's DDL and the user_version stamp commit together or not at all, so an interrupted",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-0dfe6a19c3a516c4",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/345",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/345..longctx/big-prompt/49f6e38e15bb53ff/345; entities CONTRACT_HASH DeskOverflow EXPANDED_MEMORY False KeyError LOWEST-salience MEM_PREFIX Ordering PROFILE_VARIANTS.get SECTION_ORDER Stubs The Transport True TypeError; terms 003 1000 2000 27b _clip_lines _fold _scratch _section_weights _stub _summarise _tokens _variant_a _variant_b acceptance account actually addressable after all already append assemble bigger binding; signals longctx/big-prompt/49f6e38e15bb53ff/345 dropped_blocks.append(ref) dropped += [{\"section\": \"EXPANDED_MEMORY\", \"line\": ref} for ref in dropped_blocks] if kept_blocks: sections[\"EXPANDED_MEMORY\"] = \"\\n\\n\".join(kept_blocks); digest dropped_blocks.append(ref) dropped += [{\"section\": \"EXPANDED_MEMORY\", \"line\": ref} for ref in dropped_blocks] if kept_blocks: sections[\"EXPANDED_MEMORY\"] = \"\\n\\n\".join(kept_blocks) # \u2500\u2500 PERIPHERY: addressable stubs for what was not expanded \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 # The periphery seat is the remainder of the variable budget after the # weighted sections actually took theirs. Ordering rule: every item the # expansion seat withheld gets its stub FIRST \u2014 the periphery exists so # the model can see ",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-0eedf944f9f0cabd",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/10",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/10..longctx/big-prompt/49f6e38e15bb53ff/10; entities Best-effort Build CHUNK_CHARS Exact Gracefully Keep LONG_CONTEXT MAX_CHUNKS None Once Remember Store Summarize Surface The This True; terms 1024 16384 16k 2000 4000 800 _active_key _extract_question _split_chunks _terms abstain abstention active add adding after all also answer answer_key any append below best; signals longctx/big-prompt/49f6e38e15bb53ff/10 if len(chunks) >= max_chunks: break cur.append(line) size += add if cur and len(chunks) < max_chunks: chunks.append(\"\".join(cur)) return chunks def _extract_question(text: str) -> s; digest if len(chunks) >= max_chunks: break cur.append(line) size += add if cur and len(chunks) < max_chunks: chunks.append(\"\".join(cur)) return chunks def _extract_question(text: str) -> str: \"\"\"Best-effort question extraction from an oversized document/query.\"\"\" lines = [line.strip() for line in str(text or \"\").splitlines() if line.strip()] for line in reversed(lines): if line.endswith(\"?\") and len(line) <= 800: return line for line in reversed(lines): low = line.lower() if any(k in low for k in (\"summarize\", \"answer\", \"what\", \"which\", \"find\", \"ci",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-0fc7b04f151ddbda",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/187",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/187..longctx/big-prompt/49f6e38e15bb53ff/187; entities Boundaries CHUNK_CHARS Content-defined Counter Desk Compiler Long-context MAX_CHUNKS RETRIEVAL_POOL Rebuild The This; terms 000 1024 1600 1800 200 220 334 5000 500k 6000 __future__ _chunk_item_id _conn _content_chunks _digest _entities _entity _stable_chunk_id _stop _term _terms add addressable against; signals longctx/big-prompt/49f6e38e15bb53ff/187 it had a much larger working context: 1. raw events stay durable in `.mind`; 2. bounded chunk digests turn a long corpus into addressable artificial-context rows; 3. hybrid retriev; digest it had a much larger working context: 1. raw events stay durable in `.mind`; 2. bounded chunk digests turn a long corpus into addressable artificial-context rows; 3. hybrid retrieval + multi-hop search selects only the evidence that fits the desk; 4. the normal Desk Compiler remains the sole authority for what enters the model request. This module is deterministic and model-free. It is the harness-side artificial context path that can be compared against C1/base grammar baselines without pretending that grammar alone solves long-context recall. \"\"",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-10e7230eae3fe1ef",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/94",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/94..longctx/big-prompt/49f6e38e15bb53ff/94; entities Anything Bounded Desk Compiler Deterministic Durable False File Monotonic None REJECT_REASONS Record Rejections Remove The This True Validate; terms 007 012 120 400 500 _conn _delta_key_ok _dir _lock _re _stop acceptance accepted across already anything append applied apply apply_commit archived args atomically backups; signals longctx/big-prompt/49f6e38e15bb53ff/94 with _Conn(mind_id) as con: return int(con.execute(q, tuple(args)).fetchone()[0]) def memory_search(mind_id: str, query: str, *, limit: int = 8, pool: int = 400) -> list[dict]: \"\"\"D; digest with _Conn(mind_id) as con: return int(con.execute(q, tuple(args)).fetchone()[0]) def memory_search(mind_id: str, query: str, *, limit: int = 8, pool: int = 400) -> list[dict]: \"\"\"Deterministic hybrid retrieval over memory_items. Bounded by construction: the SQL pool is `pool` rows (salience desc), and scoring is a fixed function of the rows themselves \u2014 term overlap, tier weight, then salience, then item_id \u2014 never the wall clock, never the call order. This is what lets the Desk Compiler promise byte-identical output for the same r",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-1a74d99902b0d448",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/343",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/343..longctx/big-prompt/49f6e38e15bb53ff/343; entities All Compile DeskOverflow EXPANDED_MEMORY Fixed Keep MEM_PREFIX None One PIN_PREFIX Phase Raised RuntimeError STUBS-UNAVAILABLE Salience See The; terms 009 010 100 1024 160 256 5000 _candidate_scan_limit _clip_lines _conn _default_reserve _expand _fold _memory_candidates _scratch _section_weights _summarise _tokens acceptance active addressable all allocations always; signals longctx/big-prompt/49f6e38e15bb53ff/343 MEM_PREFIX, PIN_PREFIX, EV_PREFIX = \"mem:\", \"pin:\", \"ev:\" # Phase allocations (the plan P2 budget matrix, v1 defaults): fractions of the # per-seat request budget that each variabl; digest MEM_PREFIX, PIN_PREFIX, EV_PREFIX = \"mem:\", \"pin:\", \"ev:\" # Phase allocations (the plan P2 budget matrix, v1 defaults): fractions of the # per-seat request budget that each variable section may occupy. Fixed # sections (HEADER, contract, percept) are charged first and never trimmed; # what remains is split by these weights, and overflow refuses rather than # trimming the mandatory rail. _SECTION_WEIGHTS = { \"LEDGER\": 0.30, \"PINS\": 0.15, \"SCRATCH\": 0.12, # expansion takes a fraction o",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-1b8a36f6b9ead73d",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/233",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/233..longctx/big-prompt/49f6e38e15bb53ff/233; entities Best-effort Build CHUNK_CHARS DeskOverflow Deterministic FINAL_ANSWER_MODE False MAX_CHUNKS Naive None Once Remember Store Summarize This True; terms 1000 1024 16384 16k 250 800 _active_key _candidate_scan_limit _extract_question _split_chunks abstention active add all also answer answer_key any append baseline best bool bounded break; signals longctx/big-prompt/49f6e38e15bb53ff/233 last_error = None for scan_limit in (desk_compiler._CANDIDATE_SCAN_LIMIT, 1000, 250, 80): try: desk = desk_compiler.compile_desk( mind_id, task_id, percept, phase, model_profile, w; digest last_error = None for scan_limit in (desk_compiler._CANDIDATE_SCAN_LIMIT, 1000, 250, 80): try: desk = desk_compiler.compile_desk( mind_id, task_id, percept, phase, model_profile, window, tool_schemas=tools, variant=variant, paged=paged, scan_limit=scan_limit) desk[\"long_context\"] = {\"paged\": paged, \"retrieval_limit\": limit, \"candidate_scan_limit\": scan_limit} return desk except desk_compiler.DeskOverflow as exc: last_error = exc raise last_error FINAL_ANSWER_MODE = \"none\" def naive_truncation_answer(case: dict, *, ",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-1fc898614218dd19",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/331",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/331..longctx/big-prompt/49f6e38e15bb53ff/331; entities Best-effort Build CHUNK_CHARS Gracefully Keep LONG_CONTEXT MAX_CHUNKS Naive None Once Remember Store Summarize The This True; terms 1024 16384 16k 2000 4000 800 _active_key _extract_question _split_chunks abstain abstention active add adding after also answer answer_key any append below best bool bounded; signals longctx/big-prompt/49f6e38e15bb53ff/331 answer = \"Naive: not stated in truncated prefix.\" else: answer = f\"Naive: {value}\" if value and value in text else \"Naive: not stated in truncated prefix.\" return { \"answer\": answe; digest answer = \"Naive: not stated in truncated prefix.\" else: answer = f\"Naive: {value}\" if value and value in text else \"Naive: not stated in truncated prefix.\" return { \"answer\": answer, \"included_turns\": included, \"total_turns\": len(case.get(\"turns\") or []), \"truncated\": truncated, \"prompt_tokens_estimate\": used, \"included_chars\": len(text), } def _split_chunks(text: str, chunk_chars: int, max_chunks: int) -> list[str]: raw = str(text or \"\") chunks = [] cur = [] size = 0 for line in raw.splitlines(keepends=True): add = len(line) if cur and size + a",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-22fdc77a10fb37ad",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/262",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/262..longctx/big-prompt/49f6e38e15bb53ff/262; entities ALWAYS_PRESENT BONSAI_DESK_V1_CONTRACT.md Before Bonsai CONTRACT_HASH CONTRACT_VERSION DESK_VERSION Desk DeskOverflow Deterministic EXPANDED_MEMORY Every Expansions FOCUS/PIN/SAVE Fixed Frozen Historical LEDGER/PINS Ledger MEM_PREFIX; terms 005 1024 200 256 27b 4bcd923ba5a6ff99dafad9c3ee6aa4fd799caf012333880813a54cdeb7d89458 5000 500s __future__ _candidate_scan_limit _clip_lines _default_reserve _fold _section_weights _variant_a _variant_b above acceptance accounted accounting actually address addressable allocations; signals longctx/big-prompt/49f6e38e15bb53ff/262 1. **Deterministic.** The same `.mind` revision + same percept + same phase/profile renders byte-identical output. There is no wall clock and no ordering that depends on one anywhe; digest 1. **Deterministic.** The same `.mind` revision + same percept + same phase/profile renders byte-identical output. There is no wall clock and no ordering that depends on one anywhere in the render: sections order by insertion (contract \u00a71), rows order by their own keys, and recency rank uses the store's insertion order (rowid), neve",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-2ea11f15dccbf7bc",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/378",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/378..longctx/big-prompt/49f6e38e15bb53ff/378; entities Active Active Plan Any Artificial BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Bench Bonsai Bonsai Harness Bring Create Desk Engine English Exception; terms 127 16k 227 247 256 445 500k 620 6ab0055 8080 8555 8e7327f _blobs_dir _conn _dir _lock _migrations _user_version absent active actual adapter adapters adversarial; signals longctx/big-prompt/49f6e38e15bb53ff/378 return int(con.execute(\"PRAGMA user_version\").fetchone()[0] or 0) def migrate(mind_id: str) -> int: \"\"\"Bring a mind to the current schema version; returns the version. One transact; digest return int(con.execute(\"PRAGMA user_version\").fetchone()[0] or 0) def migrate(mind_id: str) -> int: \"\"\"Bring a mind to the current schema version; returns the version. One transaction per version: the version's DDL and the user_version stamp commit together or not at all, so an interrupted migration leaves the file at the old version (and the next open re-runs it). Re-running a version whose DDL already applied is a no-op, which is also what keeps re-open",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-334ac6e63bf72ab8",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/72",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/72..longctx/big-prompt/49f6e38e15bb53ff/72; entities Current False Immutable Ingest None One PIN_KINDS Pins The Tool-call True Write; terms 006 120 2000 _call_digest _conn _lock about added aid append args arguments assertions blob_hash both call called caller can claim claims clock commit_id compatible; signals longctx/big-prompt/49f6e38e15bb53ff/72 \"INSERT OR IGNORE INTO events (ext_id, ts, role, kind, text,\" \" blob_hash, tokens) VALUES (?,?,?,?,?,?,?)\", (str(ext_id), float(ts), str(role), str(kind), str(text), blob_hash, int(; digest \"INSERT OR IGNORE INTO events (ext_id, ts, role, kind, text,\" \" blob_hash, tokens) VALUES (?,?,?,?,?,?,?)\", (str(ext_id), float(ts), str(role), str(kind), str(text), blob_hash, int(tokens))) inserted = cur.rowcount > 0 row = con.execute( \"SELECT event_id, ext_id, ts, role, kind, text, blob_hash, tokens\" \" FROM events WHERE ext_id=?\", (str(ext_id),)).fetchone() return {\"ok\": True, \"inserted\": inserted, **dict(row)} def event_count(mind_id: str) -> int: with _Conn(mind_id) as con: return int(con.execute(\"SELECT count(*) FROM events\").fetchone()[0]) def get_event_by_ext(mind_id: str, ext_id: str) -> dic",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-3fd805ca9cfe791f",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/202",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/202..longctx/big-prompt/49f6e38e15bb53ff/202; entities ALWAYS_PRESENT All BONSAI_DESK_V1_CONTRACT.md Before Bonsai CONTRACT_HASH CONTRACT_VERSION DESK_VERSION Desk DeskOverflow EXPANDED_MEMORY FOCUS/PIN/SAVE Fixed Frozen Keep LEDGER/PINS MEM_PREFIX None OPERATING_CONTRACT OPERATING_CONTRACT_V1; terms 005 009 100 1024 160 200 256 27b 4bcd923ba5a6ff99dafad9c3ee6aa4fd799caf012333880813a54cdeb7d89458 5000 500s __future__ _candidate_scan_limit _clip_lines _conn _default_reserve _fold _memory_candidates _section_weights _summarise _tokens _variant_a _variant_b above; signals longctx/big-prompt/49f6e38e15bb53ff/202 6. **Periphery is addressable.** Unselected memory appears as `STUB mem:<id>` lines so the model can FOCUS it (the needle test). 7. **Tool schemas ride the native `tools` parameter; digest 6. **Periphery is addressable.** Unselected memory appears as `STUB mem:<id>` lines so the model can FOCUS it (the needle test). 7. **Tool schemas ride the native `tools` parameter** (contract review point R-3): the TOOLS section names what is callable; the schemas' token cost is charged to the budget so it cannot disappear from accounting. 8.",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-45d7e4fd2d36cff0",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/236",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/236..longctx/big-prompt/49f6e38e15bb53ff/236; entities Every Fingerprinted History Idempotent Observable Path SCHEMA_VERSION; terms 003 013 __future__ _v1 acceptance accepted action active already annotations any anywhere applied approved_by archived armed arrive artifacts assertion assertion_id assertions autoincrement backed blob_hash; signals longctx/big-prompt/49f6e38e15bb53ff/236 `memory_items`, `assertions` are versioned projections. History survives updates: a changed pin is a new row; an assertion supersession keeps both rows with links and valid-time. -; digest `memory_items`, `assertions` are versioned projections. History survives updates: a changed pin is a new row; an assertion supersession keeps both rows with links and valid-time. - **Idempotent**: unique constraints do the dedup work \u2014 an event whose stable `ext_id` already exists is a no-op, not a duplicate, and text-equality has no role in idempotency (plan operating rule 4). - **Observable**: every retrieval writes `memory_access`; every commit and rejection row carries what happened and why. - **Fingerprinted**: model-derived artifacts (`engrams`) carry the model",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-4b7c0128e5d33261",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/315",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/315..longctx/big-prompt/49f6e38e15bb53ff/315; entities Bounded Desk Compiler Deterministic Each False Idempotent Ingest MEMORY_TIERS None One Text The This Tiers True; terms 009 120 2000 400 6000 _conn _lock _stop absent after anything append archived args attached backed batch becomes behind bool bounded byte call caller; signals longctx/big-prompt/49f6e38e15bb53ff/315 with _Conn(mind_id) as con: rows = con.execute(q).fetchall() return [dict(r) for r in rows] def scratch_set(mind_id: str, key: str, value: str, *, expires: float | None = None) -> ; digest with _Conn(mind_id) as con: rows = con.execute(q).fetchall() return [dict(r) for r in rows] def scratch_set(mind_id: str, key: str, value: str, *, expires: float | None = None) -> dict: with _LOCK, _Conn(mind_id) as con: con.execute(\"INSERT INTO scratch (key, value, updated, expires)\" \" VALUES (?,?,?,?) ON CONFLICT(key) DO UPDATE SET\" \" value=excluded.value, updated=excluded.updated,\" \" expires=excluded.expires\", (str(key)[:120], str(value)[:2000], now(), expires)) return {\"ok\": True, \"key\": key} def scratch_all(mind_id: str, *, drop_expired: bool = True) -> dict: \"\"\"The bounded wo",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-4e32c1b8a06e9990",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/22",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/22..longctx/big-prompt/49f6e38e15bb53ff/22; entities All Compile DeskOverflow Keep MEM_PREFIX None One PIN_PREFIX Raised RuntimeError STUBS-UNAVAILABLE Salience See The; terms 009 010 100 160 256 5000 _candidate_scan_limit _clip_lines _conn _default_reserve _expand _fold _memory_candidates _scratch _summarise _tokens acceptance active actually all always append archive archived; signals longctx/big-prompt/49f6e38e15bb53ff/22 \"safety_margin\": 256} # The candidate scan is bounded so a 1M-token archive cannot make the compiler # itself the bottleneck (P2 acceptance: compile WITHOUT loading the archive). # ; digest \"safety_margin\": 256} # The candidate scan is bounded so a 1M-token archive cannot make the compiler # itself the bottleneck (P2 acceptance: compile WITHOUT loading the archive). # The scan is an index read with LIMIT \u2014 the archive text never enters the # desk beyond what the seats below select and the stub summariser clips to 48 # chars per line. _CANDIDATE_SCAN_LIMIT = 5000 class DeskOverflow(RuntimeError): \"\"\"The desk cannot be served inside the budget. Raised, never trimmed away silently: mandatory content (ledger/pins/pe",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-5034e462a5eb33ee",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/421",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/421..longctx/big-prompt/49f6e38e15bb53ff/421; entities DeskOverflow EXPANDED_MEMORY KeyError LOWEST-salience MEM_PREFIX Ordering PROFILE_VARIANTS.get SECTION_ORDER STUBS-UNAVAILABLE Stubs The Transport TypeError; terms 003 1000 2000 27b _clip_lines _expand _fold _scratch _section_weights _stub _summarise _tier _tokens _variant_a _variant_b acceptance account actually addressable after all already append assemble; signals longctx/big-prompt/49f6e38e15bb53ff/421 paged_pairs = [(str(r), str(d)) for r, d in (paged or [])][:8] paged_unavailable = [] for ref, depth in paged_pairs: block, _tier = _expand(mind_id, ref, depth or \"full\") cost = _t; digest paged_pairs = [(str(r), str(d)) for r, d in (paged or [])][:8] paged_unavailable = [] for ref, depth in paged_pairs: block, _tier = _expand(mind_id, ref, depth or \"full\") cost = _tokens(block) if not block.startswith(\"STUBS-UNAVAILABLE\") and used + cost <= expanded_cap: kept_blocks.append(block) used += cost elif block.startswith(\"STUBS-UNAVAILABLE\"): kept_blocks.append(f\"STUBS-UNAVAILABLE {ref} (paged; not found)\") used += _tokens(f\"STUBS-UNAVAILABLE {ref} (paged; not found)\") paged_unavail",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-5b3eb25c09e58c50",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/203",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/203..longctx/big-prompt/49f6e38e15bb53ff/203; entities ALWAYS_PRESENT Compile DESK_VERSION DeskOverflow MEM_PREFIX None OPERATING_CONTRACT OPERATING_CONTRACT_V1 One PIN_PREFIX STUBS-UNAVAILABLE See The Verdict; terms 010 _candidate_scan_limit _clip_lines _conn _default_reserve _expand _scratch _section_weights _summarise _tokens accepted actually always_present any anything append archived asc before blob blob_hash block body budget; signals longctx/big-prompt/49f6e38e15bb53ff/203 \" source_event, blob_hash FROM memory_items\" \" WHERE archived=0 AND tier != 'L0'\" \" ORDER BY salience DESC, ord ASC LIMIT ?\", (int(scan_limit or _CANDIDATE_SCAN_LIMIT),)).fetchall(; digest \" source_event, blob_hash FROM memory_items\" \" WHERE archived=0 AND tier != 'L0'\" \" ORDER BY salience DESC, ord ASC LIMIT ?\", (int(scan_limit or _CANDIDATE_SCAN_LIMIT),)).fetchall() return [dict(r) for r in rows] def _scratch(mind_id: str) -> list[tuple[str, str]]: # read WITHOUT the expiry sweep: an expiry passing is not a mind-state # change, and the desk must be a function of the database state only with mind_store._Conn(mind_id) as con: rows = con.execute(\"SELECT key",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-61f3ee3e7a68e30b",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/90",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/90..longctx/big-prompt/49f6e38e15bb53ff/90; entities Append Bring Connection Corrupt/missing Corruption Create Exception False FileNotFoundError None Nothing One Open Path Returns Row SCHEMA_VERSION Store True; terms 005 __enter__ __exit__ __init__ _blobs_dir _conn _db_path _dir _lock _migrations _user_version _v1 _v2 _v3 acceptance after all already also always append applied atomic beam; signals longctx/big-prompt/49f6e38e15bb53ff/90 beam INTEGER NOT NULL DEFAULT 8, max_steps INTEGER NOT NULL DEFAULT 12, steps INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL DEFAULT '{}')\"\"\"] _MIGRATIONS = {1: _V1, 2: _V2, 3: _V3; digest beam INTEGER NOT NULL DEFAULT 8, max_steps INTEGER NOT NULL DEFAULT 12, steps INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL DEFAULT '{}')\"\"\"] _MIGRATIONS = {1: _V1, 2: _V2, 3: _V3} _LOCK = threading.RLock() def _dir(mind_id: str) -> Path: return config.HOME / \"bonsai_minds\" / mind_id def _db_path(mind_id: str) -> Path: return _dir(mind_id) / \"mind.db\" def _blobs_dir(mind_id: str) -> Path: return _dir(mind_id) / \"blobs\" def new_id(prefix: str) -> str: return f\"{prefix}-{uuid.uuid4().hex[:12]}\" def now() -> float: ",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-6697cb4b9fee69a6",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/265",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/265..longctx/big-prompt/49f6e38e15bb53ff/265; entities Bonsai CONTRACT_HASH CONTRACT_VERSION Desk-only DeskOverflow False KeyError PROFILE_VARIANTS.get SECTION_ORDER The Transport True TypeError; terms 003 1000 2000 27b _clip_lines _fold _scratch _section_weights _stub _tokens _variant_a _variant_b account append assemble back bigger binding bonsai bounded budget build_request callable can; signals longctx/big-prompt/49f6e38e15bb53ff/265 [_stub(it) for it in candidates if f\"mem:{it['item_id']}\" in expanded_ids] periphery_kept, drop = _clip_lines(stub_lines, periphery_cap, \"PERIPHERY\") dropped += drop if periphery_k; digest [_stub(it) for it in candidates if f\"mem:{it['item_id']}\" in expanded_ids] periphery_kept, drop = _clip_lines(stub_lines, periphery_cap, \"PERIPHERY\") dropped += drop if periphery_kept: sections[\"PERIPHERY\"] = \"\\n\".join(periphery_kept) # a clipped periphery says so; withheld refs stay in `dropped` so the # next desk (or a harness prefetch) can retry with a bigger budget clipped = [d for d in drop if d[\"section\"] == \"PERIPHERY\"] if clipped: sections[\"PERIPHERY\"] = (sections.get(\"PERIPHERY\", \"\") + (\"\\n\" if periphery_",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-10a76bc80ab8949f",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/81",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/81..longctx/big-prompt/49f6e38e15bb53ff/81; entities Adapter Added BONSAI_C1_WIRE_GRAMMAR BONSAI_MODEL_ROOT BONSAI_PROBE_DESK_M003 Boundaries Call Chunk Each Eval Eval-integrity Frozen GitHub Grammar HOME/token_calibration.json Harness Impeccable/AntiSlop Incremental Local Pages; terms 06s 101 20270101 227 247 445 500k 540 620 622 98s _retrieval_queries accent actual actually adapter adapters added additive after against answers antislop api; signals longctx/big-prompt/49f6e38e15bb53ff/81 - `README.md` now leads with **artificial context** and links the docs/results. - GitHub Pages created for this repo: - workflow `.github/workflows/pages.yml` deploys `docs/` - Page; digest - `README.md` now leads with **artificial context** and links the docs/results. - GitHub Pages created for this repo: - workflow `.github/workflows/pages.yml` deploys `docs/` - Pages enabled with `build_type=workflow` - published URL: `https://sebsilent.dev/Bonsai-Harness/` - landing page: `docs/index.html` - Impeccable/AntiSlop pass: - rewrote `docs/index.html` into a Read-mode page with the site's dark instrument-panel tokens, responsive tables, focus states, ",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-2afd4754d6bff0e3",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/326",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/326..longctx/big-prompt/49f6e38e15bb53ff/326; entities Adapter Added BONSAI_C1_WIRE_GRAMMAR BONSAI_MODEL_ROOT BONSAI_PROBE_DESK_M003 Boundaries Call Chunk Each Eval Eval-integrity Frozen GitHub Grammar HOME/token_calibration.json Incremental Live Local Oracle Pages; terms 06s 101 20270101 227 247 445 500k 540 620 622 98s _retrieval_queries accent actual actually adapter adapters added additive after against answers api app; signals longctx/big-prompt/49f6e38e15bb53ff/326 - removed one-sided accent border, banned \u201cnot X, but Y\u201d framing, and generic \u201cmemory\u201d wording from published docs - updated README, docs, and main site copy to call the path artif; digest - removed one-sided accent border, banned \u201cnot X, but Y\u201d framing, and generic \u201cmemory\u201d wording from published docs - updated README, docs, and main site copy to call the path artificial context - verified live Pages URLs after publish ## Residual integrity phases - Phase 1 \u2014 per-lane served fingerprints: - `c1.served_fingerprint()` probes `/v1/models`, `/props`, and `/lora-adapters` for the supplied engine URL. - Adapter hashes are reported only when the served engine confirms the",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-31ef4751245ae605",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/402",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/402..longctx/big-prompt/49f6e38e15bb53ff/402; entities Adapter Added BONSAI_C1_WIRE_GRAMMAR BONSAI_MODEL_ROOT BONSAI_PROBE_DESK_M003 Boundaries Call Chunk Commits Documentation Each Eval Eval-integrity Frozen GitHub Grammar HOME/token_calibration.json Harness Impeccable/AntiSlop Incremental; terms 06s 101 1024 20270101 227 247 30380b5 36e5110 445 500k 540 620 622 98s accent actual actually adapter adapters added additive after against antislop; signals longctx/big-prompt/49f6e38e15bb53ff/402 `eval-artifacts/big_prompt_artificial_context_500k.json`, `eval-artifacts/big_prompt_artificial_context_500k_base.json` - fixes required: raised chunk ceiling to 1024 and let retri; digest `eval-artifacts/big_prompt_artificial_context_500k.json`, `eval-artifacts/big_prompt_artificial_context_500k_base.json` - fixes required: raised chunk ceiling to 1024 and let retrieval fill unused fact quota. Commits: `30380b5`, `36e5110`. - Documentation published: - `docs/ARTIFICIAL_CONTEXT.md` explains the artificial-context path, reproduction commands, and design rules. - `docs/artificial-context-results.json` records curated stress metrics and artifact ha",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-52e97067714a3f54",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/62",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/62..longctx/big-prompt/49f6e38e15bb53ff/62; entities Adapter Added BONSAI_C1_WIRE_GRAMMAR BONSAI_MODEL_ROOT BONSAI_PROBE_DESK_M003 Boundaries Call Chunk Each Eval Eval-integrity Frozen GitHub Grammar HOME/token_calibration.json Incremental Live Local Oracle Pages; terms 06s 101 20270101 227 247 445 500k 540 620 622 98s _retrieval_queries accent actual actually adapter adapters added additive after against answers api app; signals longctx/big-prompt/49f6e38e15bb53ff/62 - rewrote `docs/index.html` into a Read-mode page with the site's dark instrument-panel tokens, responsive tables, focus states, and no metric-card hero template - removed one-sided; digest - rewrote `docs/index.html` into a Read-mode page with the site's dark instrument-panel tokens, responsive tables, focus states, and no metric-card hero template - removed one-sided accent border, banned \u201cnot X, but Y\u201d framing, and generic \u201cmemory\u201d wording from published docs - updated README, docs, and main site copy to call the path artificial context - verified live Pages URLs after publish ## Residual integrity phases - Phase 1 \u2014 per-lane served fingerprints: - `c1.served_finger",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-5e5c5f4d22f9663f",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/349",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/349..longctx/big-prompt/49f6e38e15bb53ff/349; entities EngineError Exception None Rows The; terms 1024 200 __name__ _build_desk _commit_tail _reverify account_request accounting already any append artificial assistant before best ble001 bool bounded break budget budget_row build_request built calibration; signals longctx/big-prompt/49f6e38e15bb53ff/349 mind_store.record_rows(mind_id, prefix=f\"turn/{task_id}\", rows=tail) except Exception: # noqa: BLE001 - artificial context must never break a turn pass caps[\"tail_start\"] = len(mes; digest mind_store.record_rows(mind_id, prefix=f\"turn/{task_id}\", rows=tail) except Exception: # noqa: BLE001 - artificial context must never break a turn pass caps[\"tail_start\"] = len(messages) def _reverify(): evidence[\"verified\"] = bool(evidence[\"last_write\"]) and any( c[\"seq\"] > evidence[\"last_write_seq\"] and c[\"relevant\"] and not c[\"is_error\"] for c in evidence[\"checks\"]) def _build_desk(): if long_context.should_use_long_context(percept, window, mind_id=mind_id): try: built = long_context.long_context_request( mind_id, task_id, percept, window=window) if memory_pointer is not None: memory_pointer[\"lon",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-67c8593003434578",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/290",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/290..longctx/big-prompt/49f6e38e15bb53ff/290; entities Artificial-context Boundaries CHUNK_CHARS Content-defined Counter Desk Compiler Long-context MAX_CHUNKS RETRIEVAL_POOL Rebuild Regression The This; terms 000 1024 1600 16k 1800 220 334 5000 500k 6000 __future__ _chunk_item_id _conn _content_chunks _digest _entities _entity _stable_chunk_id _stop _term _terms add added addressable; signals longctx/big-prompt/49f6e38e15bb53ff/290 percepts in session records, thread-safe scan-limit parameter, incremental chunk priming, dead-code cleanup. - Regression tests added in `tests/test_loop_wiring.py`, `tests/test_mi; digest percepts in session records, thread-safe scan-limit parameter, incremental chunk priming, dead-code cleanup. - Regression tests added in `tests/test_loop_wiring.py`, `tests/test_mind_store.py`, `tests/test_desk_runtime.py`, `tests/test_lazy_protocol.py`, and `tests/test_portability.py`. FILE bonsai/long_context.py \"\"\"Artificial-context lane for the 16k desk harness. The goal is not to ship a 500k prompt. It is to make a 16k window behave as if it had a much larger working context: 1. raw events stay durable in `.mind`; ",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-756d80da29cafe8a",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/247",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/247..longctx/big-prompt/49f6e38e15bb53ff/247; entities Artificial-context Boundaries CHUNK_CHARS Content-defined Counter Desk Compiler Evidence Hygiene Long-context MAX_CHUNKS RETRIEVAL_POOL Regression SAVE/PIN The This; terms 000 1024 123 1600 16k 1800 220 334 5000 500k 6000 __future__ _chunk_item_id _content_chunks _digest _entities _entity _stable_chunk_id _stop _term _terms actual adapter add; signals longctx/big-prompt/49f6e38e15bb53ff/247 `desk_runtime.process_reply()` a second time. - Evidence resolution no longer suffix-overmatches: `ev:3` and `ev:23` do not resolve `sess/turn/123`; `ev:123` does. - SAVE/PIN direc; digest `desk_runtime.process_reply()` a second time. - Evidence resolution no longer suffix-overmatches: `ev:3` and `ev:23` do not resolve `sess/turn/123`; `ev:123` does. - SAVE/PIN directives now use the compile-time `state_revision` and reject as stale if a commit landed before execution, with a repair note. - `result_fingerprint()` reflects the actual served-pin/request-state verdict instead of merely adapter presence. - `tokens.exact()` is false for ternary/Bonsai engines even when `cl100k` tiktoken is install",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-99c76eabd44fa82d",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/76",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/76..longctx/big-prompt/49f6e38e15bb53ff/76; entities Active Active Plan Any Artificial BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Bench Bonsai Bonsai Harness Concurrency Desk Engine English Generic-engine Git; terms 127 16k 227 247 256 445 500k 620 6ab0055 8080 8555 8e7327f _lock _reject absent acceptance active actual adapter adapters adversarial against agent all; signals longctx/big-prompt/49f6e38e15bb53ff/76 Concurrency rule (P4 acceptance: \"simultaneous workers cannot silently overwrite each other's updates\"): `base_revision` must equal the CURRENT revision at commit time, not at propo; digest Concurrency rule (P4 acceptance: \"simultaneous workers cannot silently overwrite each other's updates\"): `base_revision` must equal the CURRENT revision at commit time, not at propose time \u2014 a stale base is rejected as `stale_revision`, never silently applied or rebased-over. \"\"\" if not commit_id or not isinstance(delta, dict): return _reject(mind_id, commit_id, \"invalid_op\", \"missing commit_id/delta\", delta, base_revision, proposed_by) with _LOCK: # validate ",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-ac18fad77ced8dc3",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/298",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/298..longctx/big-prompt/49f6e38e15bb53ff/298; entities Active Active Plan Any Artificial BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Base Bench Bonsai Bonsai Harness Bonsai-2.5-27B-PTQ1_0-mtp.gguf Desk Desk-driven Engine English; terms 0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f 127 135 16k 174 227 247 256 27b 445 488 500k 620 6ab0055 8080 8555 8e7327f _blobs_dir _conn _dir _lock absent accept active; signals longctx/big-prompt/49f6e38e15bb53ff/298 _dir(mind_id).mkdir(parents=True, exist_ok=True) _blobs_dir(mind_id).mkdir(parents=True, exist_ok=True) migrate(mind_id) with _LOCK, _Conn(mind_id) as con: con.executemany( \"INSERT; digest _dir(mind_id).mkdir(parents=True, exist_ok=True) _blobs_dir(mind_id).mkdir(parents=True, exist_ok=True) migrate(mind_id) with _LOCK, _Conn(mind_id) as con: con.executemany( \"INSERT OR IGNORE INTO meta (key, valu FILE README.md **English** | [\u7b80\u4f53\u4e2d\u6587](README.zh-CN.md) | [Espa\u00f1ol](README.es.md) # Bonsai Harness The standalone desk harness for the Bonsai models. Small-context model, big artificial context: ever",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-b110474fd5efc9fd",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/57",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/57..longctx/big-prompt/49f6e38e15bb53ff/57; entities Active Active Plan Any Artificial BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Bench Bonsai Bonsai Harness Create Desk Desk-driven Engine English Exception; terms 127 16k 227 247 256 445 500k 620 6ab0055 8080 8555 8e7327f _blobs_dir _conn _dir _lock _migrations _user_version absent active actual adapter adapters adversarial; signals longctx/big-prompt/49f6e38e15bb53ff/57 return current for v in range(current + 1, SCHEMA_VERSION + 1): ddl = _MIGRATIONS[v] con.execute(\"BEGIN\") try: for stmt in ddl: con.execute(stmt) con.execute(f\"PRAGMA user_version={; digest return current for v in range(current + 1, SCHEMA_VERSION + 1): ddl = _MIGRATIONS[v] con.execute(\"BEGIN\") try: for stmt in ddl: con.execute(stmt) con.execute(f\"PRAGMA user_version={v}\") except Exception: con.execute(\"ROLLBACK\") raise con.execute(\"COMMIT\") return _user_version(con) def create(mind_id: str = \"\") -> dict: \"\"\"Create a mind directory and migrate it to current. Returns its info.\"\"\" mind_id = mind_id or new_id(\"mind\") _dir(mind_id).mkdir(par",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-b9fb33f3d2095ef2",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/397",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/397..longctx/big-prompt/49f6e38e15bb53ff/397; entities Active Active Plan Any Artificial BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Bench Bonsai Bonsai Harness Concurrency Desk Engine English Generic-engine GitHub; terms 012 127 16k 227 247 256 445 500k 620 8080 8555 _lock _reject absent acceptance accepted across active actual adapter adapters adversarial against agent; signals longctx/big-prompt/49f6e38e15bb53ff/397 This is the store-level half of the commit pipeline (H-012): deterministic checks first (base_revision vs current revision, op shapes, key grammar, duplicate keys, bounds \u2014 the par; digest This is the store-level half of the commit pipeline (H-012): deterministic checks first (base_revision vs current revision, op shapes, key grammar, duplicate keys, bounds \u2014 the parser has already run; the store never trusts the parser), then the accepted ops apply atomically across `commits`, `memory_items`, `pins` and `scratch`, and the commit row carries the new `revision` (= its seq). Any failure means NOTHING lands: a rejection record with a closed-se",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-ce177d2de5b6f9ce",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/364",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/364..longctx/big-prompt/49f6e38e15bb53ff/364; entities Active Active Plan Any Artificial BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Base Bench Bonsai Bonsai Harness Bonsai-2.5-27B-PTQ1_0-mtp.gguf Desk Desk-driven Engine Generic-engine; terms 0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f 127 135 16k 174 227 247 256 27b 400 445 488 500k 620 6ab0055 8080 8555 8e7327f absent accept active actual adapter adapters; signals longctx/big-prompt/49f6e38e15bb53ff/364 The standalone desk harness for the Bonsai models. Small-context model, big artificial context: every request ships a **compiled desk** (frozen shared contract v1.0) rebuilt from `; digest The standalone desk harness for the Bonsai models. Small-context model, big artificial context: every request ships a **compiled desk** (frozen shared contract v1.0) rebuilt from `.mind` state + the current percept, never a transcript replay. The model's FOCUS pages honour into the next desk; SAVE/PIN/DELTA go through an evidence-resolved commit pipeline; multi-hop search, artificial-context daemon",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-d7dd5454cb54bb39",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/140",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/140..longctx/big-prompt/49f6e38e15bb53ff/140; entities Adapter Added BONSAI_C1_WIRE_GRAMMAR BONSAI_MODEL_ROOT BONSAI_PROBE_DESK_M003 Big-prompt Boundaries Call Chunk Commits Documentation Each Eval Frozen GitHub Grammar HOME/token_calibration.json Harness Impeccable/AntiSlop Incremental; terms 086 1024 154 16k 20270101 30380b5 36e5110 592 613 accent actual actually adapter adapters added additive after against agent answer answers antislop api app; signals longctx/big-prompt/49f6e38e15bb53ff/140 suppresses prose/citations and produces whitespace tails. The next experiment should make the long-context model lane use no grammar for final answers, or split protocol enforcemen; digest suppresses prose/citations and produces whitespace tails. The next experiment should make the long-context model lane use no grammar for final answers, or split protocol enforcement into a second short desk turn after the evidence answer. - Terminology correction: this lane is **artificial context** built from SQL/`.mind`. `.md`/`.txt` agent logs are not the context mechanism; `.mind` chunking/retrieval is the mechanism that extends a 16k window. - Big-pro",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-fb71251ed8c69c96",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/383",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/383..longctx/big-prompt/49f6e38e15bb53ff/383; entities Adapter Added BONSAI_C1_WIRE_GRAMMAR BONSAI_MODEL_ROOT BONSAI_PROBE_DESK_M003 Boundaries Call Chunk Each Eval Eval-integrity Frozen GitHub Grammar HOME/token_calibration.json Harness Impeccable/AntiSlop Incremental Local Pages; terms 06s 101 20270101 227 247 445 500k 540 620 622 98s _retrieval_queries accent actual actually adapter adapters added additive after against answers antislop api; signals longctx/big-prompt/49f6e38e15bb53ff/383 - `docs/ARTIFICIAL_CONTEXT.md` explains the artificial-context path, reproduction commands, and design rules. - `docs/artificial-context-results.json` records curated stress metric; digest - `docs/ARTIFICIAL_CONTEXT.md` explains the artificial-context path, reproduction commands, and design rules. - `docs/artificial-context-results.json` records curated stress metrics and artifact hashes. - `README.md` now leads with **artificial context** and links the docs/results. - GitHub Pages created for this repo: - workflow `.github/workflows/pages.yml` deploys `docs/` - Pages enabled with `build_type=workflow` - published URL: `https://sebsilent.dev/Bon",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-fd4d85d2b8e9a142",
+      "score": 13.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/49",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/49..longctx/big-prompt/49f6e38e15bb53ff/49; entities Artificial-context Boundaries CHUNK_CHARS Content-defined Counter Desk Compiler Evidence Hygiene Long-context MAX_CHUNKS RETRIEVAL_POOL Regression SAVE/PIN The This; terms 000 1024 123 1600 16k 1800 220 334 5000 500k 6000 __future__ _chunk_item_id _content_chunks _digest _entities _entity _stable_chunk_id _stop _term _terms actual adapter add; signals longctx/big-prompt/49f6e38e15bb53ff/49 `desk_runtime.process_reply()` a second time. - Evidence resolution no longer suffix-overmatches: `ev:3` and `ev:23` do not resolve `sess/turn/123`; `ev:123` does. - SAVE/PIN direct; digest `desk_runtime.process_reply()` a second time. - Evidence resolution no longer suffix-overmatches: `ev:3` and `ev:23` do not resolve `sess/turn/123`; `ev:123` does. - SAVE/PIN directives now use the compile-time `state_revision` and reject as stale if a commit landed before execution, with a repair note. - `result_fingerprint()` reflects the actual served-pin/request-state verdict instead of merely adapter presence. - `tokens.exact()` is false for ternary/Bonsai engines even when `cl100k` tiktoken is installed",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-960bb1f9138f584b",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/287",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/287..longctx/big-prompt/49f6e38e15bb53ff/287; entities Base Citation Commits Deterministic Estimated Evidence Evidence-first First-class Fixes Grammar Hardened Heldout Integration Interpretation Live Long-context Naive New Outputs Real; terms 101 120k 1217 1453 151 168 1741 178s 2e85fb9 311s 34m 3f0a5f4 500k 50b201e165f8e06d23c2992c3763008f19781a55e01f44760a677ac235943cfe 550k 56m 616k 61m 630k 731 825k 907 931 abstention; signals longctx/big-prompt/49f6e38e15bb53ff/287 durable `.mind` events and chunk digests. - `long_context.long_context_request()` builds a bounded evidence-first request and trims the retrieval window until the prompt fits. - `l; digest durable `.mind` events and chunk digests. - `long_context.long_context_request()` builds a bounded evidence-first request and trims the retrieval window until the prompt fits. - `loop.run_turn()` and the harness turn endpoint now route oversized percepts through this path instead of overflowing the desk compiler. - Integration tests cover automatic chunking/retrieval/summarization, real repo text/code budget fit, loop routing, naive truncation comparison, adversarial distractors/su",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-c65c6f09dcd2c1e1",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/204",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/204..longctx/big-prompt/49f6e38e15bb53ff/204; entities All Allocation EXPANDED_MEMORY FOCUS/PERIPHERY KeyError LOWEST-salience MEM_PREFIX Ordering STUBS-UNAVAILABLE Stubs The They TypeError; terms _clip_lines _expand _memory_candidates _section_weights _stub _summarise _tier _tokens acceptance actual actually addressable after all allocation already any append back becomes bigger block blocks budget; signals longctx/big-prompt/49f6e38e15bb53ff/204 sections[\"LEDGER\"] = (sections.get(\"LEDGER\", \"\") + (\"\\n\" if sections.get(\"LEDGER\") else \"\") + f\"[ledger truncated: {len(drop)} line(s) dropped\" f\" \u2014 call FOCUS led:<path> to page o; digest sections[\"LEDGER\"] = (sections.get(\"LEDGER\", \"\") + (\"\\n\" if sections.get(\"LEDGER\") else \"\") + f\"[ledger truncated: {len(drop)} line(s) dropped\" f\" \u2014 call FOCUS led:<path> to page one back]\") # \u2500\u2500 PINS: exact values, key order, never silently trimmed \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 pins = mind_store.get_pins(mind_id) pins.sort(key=lambda p: p[\"key\"]) pin_lines = [f\"pin {p['key']} KIND {p['kind']} VALUE {p['value']}\" + (f\" (EVIDENCE {', '.join(json.loads(p['evidence']))})\" if p[\"evidence\"] != \"[]\" else \"\") for p in pins] pin",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-01fa191b7a69d4f0",
+      "score": 10.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/73",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/73..longctx/big-prompt/49f6e38e15bb53ff/73; entities False None The This True; terms 007 012 120 200 2000 _conn _lock active active_assertions aid_local assertion assertion_id assertions at_rev at_revision back belong blocked call callable can claim commit commit_id; signals longctx/big-prompt/49f6e38e15bb53ff/73 \" proposed_by) VALUES (?,?,?,?,?,?,?,?,?,?,?)\", (now(), str(subject_path)[:200], str(predicate)[:120], str(object_value)[:2000], \"active\", str(origin), float(confidence), source_eve; digest \" proposed_by) VALUES (?,?,?,?,?,?,?,?,?,?,?)\", (now(), str(subject_path)[:200], str(predicate)[:120], str(object_value)[:2000], \"active\", str(origin), float(confidence), source_event, commit_id, revision, str(proposed_by)[:120])) aid_local = cur.lastrowid row = con.execute(\"SELECT assertion_id, ts, subject_path, predicate,\" \" object_value, status, origin, confidence FROM\" \" assertions WHERE assertion_id=?\", (aid_local,)).fetchone() return {\"ok\": True, \"assertion\": dict(row)} def supersede_assertion(mind_id: str, assertion_id: int, *, subject_path: str, predicate: str, object_value: str, origin: str = \"unknown\", evidence=None, commit_id:",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-08b268352d83a5c5",
+      "score": 10.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/354",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/354..longctx/big-prompt/49f6e38e15bb53ff/354; entities Absinthe Amethyst Array.from Bonsai Celadon Contrast Date Date.now ENGINE_NAME EngineError Foxglove Frost Graphite Iris Kinpaku Lagoon Math.max Math.min Math.round Mono; terms 1000 10000 1000000 2000 3600 604800 86400 aaa abort absinthe amethyst amp api appearance appendchild aria array assistant async autonomy await backend black blue; signals longctx/big-prompt/49f6e38e15bb53ff/354 raise EngineError(f\"engine unreachable: {exc}\", 0) from exc if pending_calls: yield {\"type\": \"tool_calls\", \"calls\": [s[\"call\"] for s in pending_calls]} if usage: yield {\"type\": \"us; digest raise EngineError(f\"engine unreachable: {exc}\", 0) from exc if pending_calls: yield {\"type\": \"tool_calls\", \"calls\": [s[\"call\"] for s in pending_calls]} if usage: yield {\"type\": \"usage\", \"usage\": usage} yield {\"type\": \"protocol\", \"state\": protocol_payload} yield {\"type\": \"done\", \"model\": model_used or config.ENGINE_NAME or \"\", \"finish\": finish} FILE static/bonsai/bonsai.js /* Bonsai memory console. A focused SPA over the /bonsai API: isolated sessions, streaming turns, and inspectable session-episodic memory. No as",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-08c0973c2c661f79",
+      "score": 10.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/324",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/324..longctx/big-prompt/49f6e38e15bb53ff/324; entities Base Base-lane Citation Commits Deterministic Estimated Evidence Evidence-first First-class Fixes Grammar Heldout Integration Interpretation Live Long-context Main Manifest Naive Outputs; terms 101 120k 1217 151 168 16k 1741 178s 2e85fb9 311s 34m 3f0a5f4 500k 550k 56m 616k 61m 630k 731 825k 931 aborts abstention acceptance; signals longctx/big-prompt/49f6e38e15bb53ff/324 - **C1 lane, plain mode** (`run_bonsai_c1.sh plain`, stable): no grammar **1/10**, lazy grammar **7/10**, wire grammar **8/10**. Manifest: `eval-artifacts/p1_matrix_c1_plain.json`.; digest - **C1 lane, plain mode** (`run_bonsai_c1.sh plain`, stable): no grammar **1/10**, lazy grammar **7/10**, wire grammar **8/10**. Manifest: `eval-artifacts/p1_matrix_c1_plain.json`. - **Base lane, max mode** (`run_bonsai.sh max`, stable): no grammar **0/10**, lazy grammar **6/10**, wire grammar **4/10**. Manifest: `eval-artifacts/p1_matrix_base.json`. - **C1 max-mode crash reproduced and mitigated:** the crash is tied to `--spec-draft-n-max 2` in `run_bonsai_c1.sh max`. It aborts on `c06-stale-redo` (`server_context_impl::updat",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-08f279ad750fa03b",
+      "score": 10.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/413",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/413..longctx/big-prompt/49f6e38e15bb53ff/413; entities False Immutable None One The This True; terms 006 007 012 120 200 2000 _conn _lock about active active_assertions aid aid_local assertion assertion_id assertions at_rev at_revision back belong both call callable can; signals longctx/big-prompt/49f6e38e15bb53ff/413 # \u2500\u2500 assertions: versioned claims with provenance (H-006) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 def record_assertion(mind_id: str, *, subject_path: str, predicate: str, object_value: str, origin: s; digest # \u2500\u2500 assertions: versioned claims with provenance (H-006) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 def record_assertion(mind_id: str, *, subject_path: str, predicate: str, object_value: str, origin: str = \"unknown\", confidence: float = 1.0, evidence=None, source_event: str | None = None, commit_id: str | None = None, revision: int | None = None, proposed_by: str = \"\") -> dict: \"\"\"One claim about the world. Immutable once written; corrections go through `supersede_assertion` so both rows survive with links.\"\"\" aid = new_id(\"as\") with _LOCK, _Conn(mind_id) as con: cur = con.execute( \"INSERT INTO assertions (ts, subject_path, predicate, object_value,\" \" st",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-093e978fe51c6720",
+      "score": 10.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/199",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/199..longctx/big-prompt/49f6e38e15bb53ff/199; entities Any Anything Concurrency False File None PIN_KINDS REJECT_REASONS Rejections The This True Validate; terms 012 120 200 2000 500 _conn _delta_key_ok _lock _re _reject acceptance accepted across add against already any anything applied apply apply_commit atomically base base_revision; signals longctx/big-prompt/49f6e38e15bb53ff/199 row = con.execute(\"SELECT seq, revision FROM commits WHERE commit_id=?\", (commit_id,)).fetchone() if row is None: return {\"ok\": False, \"error\": \"duplicate or insert failed\"} seq = ; digest row = con.execute(\"SELECT seq, revision FROM commits WHERE commit_id=?\", (commit_id,)).fetchone() if row is None: return {\"ok\": False, \"error\": \"duplicate or insert failed\"} seq = int(row[\"seq\"]) if row[\"revision\"] != seq: # stamp once; a re-record must not renumber con.execute(\"UPDATE commits SET revision=? WHERE commit_id=? AND \" \"revision=0\", (seq, commit_id)) return {\"ok\": True, \"inserted\": cur.rowcount > 0, \"revision\": seq} def record_rejection(mind_id: str, *, reject_id: str, reason: str, detail: str = \"\", delta: dict | None = None, base_revision: int | None = N",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-0b747435ff2919b4",
+      "score": 10.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/87",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/87..longctx/big-prompt/49f6e38e15bb53ff/87; entities Append Build Citations Exact FINAL_ANSWER_MODE For Give Gracefully Only Question Return Surface The This You; terms 12000 _marker_from_evidence _terms abstain abstention accidentally adds all already answer answer_key answered answering any append augment_citations avoids bookkeeping bool break build callers can cannot; signals longctx/big-prompt/49f6e38e15bb53ff/87 def fallback_abstention(case: dict, answer: str, retrieved: list[dict]) -> str: \"\"\"Gracefully abstain when neither retrieval nor the model supplied evidence. This is not a grammar f; digest def fallback_abstention(case: dict, answer: str, retrieved: list[dict]) -> str: \"\"\"Gracefully abstain when neither retrieval nor the model supplied evidence. This is not a grammar fallback. It prevents the harness from presenting an unsupported answer when the long-context lane has no citable evidence. \"\"\" ek = case.get(\"answer_key\") or {} if ek.get(\"type\") == \"abstention\": return str(ek.get(\"expect_exact\") or \"not stated\") value = str(ek.get(\"value\") or \"\") required = ek.get(\"citation\") or case.get(\"evidence_keys\") or [] if isinsta",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-0c4f0cd40d1e736e",
+      "score": 10.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/13",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/13..longctx/big-prompt/49f6e38e15bb53ff/13; entities Open Path Row; terms __enter__ __exit__ __init__ _blobs_dir _conn _db_path _dir _lock _migrations _v1 _v2 _v3 a_ref accepted access_id action active always approved_by archived armed autoincrement b_ref base_revision; signals longctx/big-prompt/49f6e38e15bb53ff/13 kind TEXT NOT NULL, value TEXT NOT NULL, source_event TEXT, evidence TEXT NOT NULL DEFAULT '[]', UNIQUE(key, value))\"\"\", \"\"\"CREATE TABLE IF NOT EXISTS ledger ( path TEXT PRIMARY KEY; digest kind TEXT NOT NULL, value TEXT NOT NULL, source_event TEXT, evidence TEXT NOT NULL DEFAULT '[]', UNIQUE(key, value))\"\"\", \"\"\"CREATE TABLE IF NOT EXISTS ledger ( path TEXT PRIMARY KEY, value TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', revision INTEGER NOT NULL, commit_id TEXT NOT NULL, updated REAL NOT NULL, evidence TEXT NOT NULL DEFAULT '[]')\"\"\", \"\"\"CREATE TABLE IF NOT EXISTS tasks ( task_id TEXT PRIMARY KEY, parent_id TEXT REFERENCES tasks(task_id), title TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'open', owner TEXT NOT NULL DEFAULT '', created REAL NOT NULL, updated REAL NOT NULL, deps TEX",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-0d43c06459a71479",
+      "score": 10.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/260",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/260..longctx/big-prompt/49f6e38e15bb53ff/260; entities False PIN_KINDS The True; terms 120 123 200 2000 _conn _evidence_unresolved _reject accepted active add against already any apply base_revision body bool chain chars cited commit commit_id commits committed; signals longctx/big-prompt/49f6e38e15bb53ff/260 delta, base_revision, proposed_by) seen.add(key) if kind == \"save\": tier = op.get(\"tier\") body = op.get(\"body\") if tier not in (\"L1\", \"L2\", \"L3\"): return _reject(mind_id, commit_id; digest delta, base_revision, proposed_by) seen.add(key) if kind == \"save\": tier = op.get(\"tier\") body = op.get(\"body\") if tier not in (\"L1\", \"L2\", \"L3\"): return _reject(mind_id, commit_id, \"invalid_op\", f\"tier {tier}\", delta, base_revision, proposed_by) if not isinstance(body, str) or not (1 <= len(body) <= 2000): return _reject(mind_id, commit_id, \"too_large\", \"save body must be 1..2000 chars\", delta, base_revision, proposed_by) elif kind == \"pin\": if op.get(\"kind\") not in PIN_KINDS: return _reject(mind_id, commit_id, \"invalid_op\", f\"pin kind {op.get('kind')}\", delta, base_revision, proposed_by) value = op.get(\"value\") if not isinstance(value, str)",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-0d93ac80dde12a0a",
+      "score": 10.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/311",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/311..longctx/big-prompt/49f6e38e15bb53ff/311; entities Open Path Row; terms __enter__ __init__ _blobs_dir _conn _db_path _dir _lock _migrations _v1 _v2 _v3 a_ref accepted access_id action active always approved_by archived armed autoincrement b_ref base_revision beam; signals longctx/big-prompt/49f6e38e15bb53ff/311 \"\"\"CREATE TABLE IF NOT EXISTS pins ( pin_id TEXT PRIMARY KEY, ts REAL NOT NULL, key TEXT NOT NULL, kind TEXT NOT NULL, value TEXT NOT NULL, source_event TEXT, evidence TEXT NOT NUL; digest \"\"\"CREATE TABLE IF NOT EXISTS pins ( pin_id TEXT PRIMARY KEY, ts REAL NOT NULL, key TEXT NOT NULL, kind TEXT NOT NULL, value TEXT NOT NULL, source_event TEXT, evidence TEXT NOT NULL DEFAULT '[]', UNIQUE(key, value))\"\"\", \"\"\"CREATE TABLE IF NOT EXISTS ledger ( path TEXT PRIMARY KEY, value TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'active', revision INTEGER NOT NULL, commit_id TEXT NOT NULL, updated REAL NOT NULL, evidence TEXT NOT NULL DEFAULT '[]')\"\"\", \"\"\"CREATE TABLE IF NOT EXISTS tasks ( task_id TEXT PRIMARY KEY, parent_id TEXT REFERENCES tasks(task_id), title TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAU",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-b1ad2429b62c7593",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/43",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/43..longctx/big-prompt/49f6e38e15bb53ff/43; entities Active Active Plan Any BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Base Bench Bonsai Bonsai Harness Bonsai-2.5-27B-PTQ1_0-mtp.gguf Desk Desk-driven Engine FINGERPRINT_bonsai27b.json Generic-engine; terms 003 0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f 127 135 16k 174 227 247 256 27b 400 488 6ab0055 8080 8555 8e7327f absent accept active actual adapter adapters adversarial agent; signals longctx/big-prompt/49f6e38e15bb53ff/43 tokens** was answered correctly by live C1/base raw-ingest models using **13,227\u201314,247 actual prompt tokens**. Naive 16k truncation failed because the needle sat outside the raw pr; digest tokens** was answered correctly by live C1/base raw-ingest models using **13,227\u201314,247 actual prompt tokens**. Naive 16k truncation failed because the needle sat outside the raw prefix. The post-overhaul raw N-suite live score is **3/10**; the old 10/10 result was pre-distilled and is no longer the headline. Published site: [https://sebsilent.dev/Bonsai-Harness/](https://seb",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-b3408fd273e609d8",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/423",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/423..longctx/big-prompt/49f6e38e15bb53ff/423; entities Active Plan Add Any BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Base Bench Bonsai Bonsai Harness Bonsai-2.5-27B-PTQ1_0-mtp.gguf Cover DELTA-only DIRECTIVES-only Desk Desk-driven; terms 003 0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f 127 135 174 256 27b 400 488 6ab0055 8080 8555 8e7327f absent accept active adapter adapters add adversarial agent all alpha answers; signals longctx/big-prompt/49f6e38e15bb53ff/423 - `static/bonsai/` \u2014 the console (sessions, streaming, `.mind` inspector, bench manifest). - `tests/` \u2014 desk, mind, loop, artificial-context, bench tests. ## Run ```sh ./install.sh; digest - `static/bonsai/` \u2014 the console (sessions, streaming, `.mind` inspector, bench manifest). - `tests/` \u2014 desk, mind, loop, artificial-context, bench tests. ## Run ```sh ./install.sh BONSAI_ENGINE=http://127.0.0.1:8080/v1 \\ .venv/bin/uvicorn bonsai.harness_app:app --port 8555 ``` Serve the model with the Bonsai runner (`run_bonsai.sh`) on :8080, then open `http://127.0.0.1:8555`. Engine env:",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-c1b1d4ab6a91fe9c",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/241",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/241..longctx/big-prompt/49f6e38e15bb53ff/241; entities Active Active Plan Any BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Base Bench Bonsai Bonsai Harness Bonsai-2.5-27B-PTQ1_0-mtp.gguf Desk Desk-driven Engine FINGERPRINT_bonsai27b.json Generic-engine; terms 003 0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f 127 135 16k 174 227 247 256 27b 400 445 488 620 6ab0055 8080 8555 8e7327f absent accept active actual adapter adapters; signals longctx/big-prompt/49f6e38e15bb53ff/241 Published stress result: a real repo docs/code corpus of **620,445 estimated tokens** was answered correctly by live C1/base raw-ingest models using **13,227\u201314,247 actual prompt t; digest Published stress result: a real repo docs/code corpus of **620,445 estimated tokens** was answered correctly by live C1/base raw-ingest models using **13,227\u201314,247 actual prompt tokens**. Naive 16k truncation failed because the needle sat outside the raw prefix. The post-overhaul raw N-suite live score is **3/10**; the old 10/10 result was pre-distilled and is no longer the headline",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-c70230f52036c41e",
+      "score": 12.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/238",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/238..longctx/big-prompt/49f6e38e15bb53ff/238; entities Active Active Plan Add Any BONSAI_C1_LAZY BONSAI_DESK_V1_CONTRACT.md BONSAI_ENGINE BONSAI_ENGINE_KEY BONSAI_ENGINE_MODEL BONSAI_MAX_STEPS BONSAI_TEMP Base Bench Bonsai Bonsai Harness Bonsai-2.5-27B-PTQ1_0-mtp.gguf Desk Desk-driven Engine FINGERPRINT_bonsai27b.json; terms 003 0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f 127 135 174 256 27b 400 488 6ab0055 8080 8555 8e7327f absent accept active adapter adapters add adversarial agent all alpha answers; signals longctx/big-prompt/49f6e38e15bb53ff/238 Published site: [https://sebsilent.dev/Bonsai-Harness/](https://sebsilent.dev/Bonsai-Harness/) See [`docs/ARTIFICIAL_CONTEXT.md`](docs/ARTIFICIAL_CONTEXT.md) and [`docs/artificial-; digest Published site: [https://sebsilent.dev/Bonsai-Harness/](https://sebsilent.dev/Bonsai-Harness/) See [`docs/ARTIFICIAL_CONTEXT.md`](docs/ARTIFICIAL_CONTEXT.md) and [`docs/artificial-context-results.json`](docs/artificial-context-results.json). ## Active coordination [`plan.md`](plan.md) is the single active plan and progress log for the harness and model. The Vault contract/channel a",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-0f5d6c26b8f7a0c4",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/182",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/182..longctx/big-prompt/49f6e38e15bb53ff/182; entities Add Additional Adversarial Base Baseline BonsaiBench Build Client Consider Corrupt/missing Coverage Defer Desk Directive Evaluate Full GPU_WINDOW_C1.sh Git Include Keep; terms 003 109 16k 920fc96 ablation abstention acceptance across active actual adapter adapters add added additional adversarial after against all amnesiac append archive archived artifact; signals longctx/big-prompt/49f6e38e15bb53ff/182 Prefer explicit contract/data correction or audited normalization; never hide a rejected write. - [ ] Repair `GPU_WINDOW_C1.sh` to reference the actual v2 dataset, exported adapter; digest Prefer explicit contract/data correction or audited normalization; never hide a rejected write. - [ ] Repair `GPU_WINDOW_C1.sh` to reference the actual v2 dataset, exported adapter, and launch-time `run_bonsai_c1.sh` flow. Save final training status, loss/metrics, package versions, dataset hash, and artifact hashes for every future training run. **P0 exit gate:** the real HTTP harness path passes the protocol tests with no silent fallback, no false commits, and an inspectable verdict for every ",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-1a557af883994314",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/216",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/216..longctx/big-prompt/49f6e38e15bb53ff/216; entities Array.from Array.isArray Ask Bonsai Choose Could Delete Enter Escape Explain Inspect Make Option Remember Session Start Stop Test This Untitled; terms 16k 8443 about activity addeventlistener addmessage affected appendchild aria array article ask assistant async autosize avatar await back before blur body bonsai busy button; signals longctx/big-prompt/49f6e38e15bb53ff/216 function fillModels(select, selected, placeholder = 'Choose a model') { select.innerHTML = ''; select.appendChild(new Option(placeholder, '')); for (const model of state.models) { ; digest function fillModels(select, selected, placeholder = 'Choose a model') { select.innerHTML = ''; select.appendChild(new Option(placeholder, '')); for (const model of state.models) { const context = model.contextWindow ? ' \u00b7 ' + fmtTok(model.contextWindow) : ''; select.appendChild(new Option((model.name || model.id) + context, model.id)); } if (selected && Array.from(select.options).some((o) => o.value === selected)) select.value = selected; } async function loadThinking(model, keep) { const data = await jget('/thinking' + (mode",
+      "tier": "L2"
+    },
+    {
+      "kind": "chunk_digest",
+      "ref": "mem:mem-lc-1b876962ae7019a1",
+      "score": 11.0,
+      "src": "longctx/big-prompt/49f6e38e15bb53ff/35",
+      "text": "chunk markers longctx/big-prompt/49f6e38e15bb53ff/35..longctx/big-prompt/49f6e38e15bb53ff/35; entities Array.from Array.isArray Bonsai Choose Could Delete Enter Escape New Option Session Stop This Untitled Your; terms addeventlistener addmessage affected appendchild aria array assistant async await before blur bonsai busy choice choose classlist classname closesidebar composerstate confirmdelete conndot const content context; signals longctx/big-prompt/49f6e38e15bb53ff/35 $('#input').focus(); return data.session; } async function openSession(id, preloaded) { if (state.busy && (!state.current || state.current.id !== id)) { toast('Stop the running turn; digest $('#input').focus(); return data.session; } async function openSession(id, preloaded) { if (state.busy && (!state.current || state.current.id !== id)) { toast('Stop the running turn before switching sessions.', 'info'); return; } const data = preloaded ? { ok: true, session: preloaded } : await jget('/sessions/' + encodeURIComponent(id)); if (!data.ok) { toast(data.error || 'Could not open that session.', 'error'); return; } state.current = data.session; state.current.thinking = state.current.thinking || state.settings.thinking",
+      "tier": "L2"
+    }
+  ],
+  "scoring": {
+    "augmented": {
+      "case": "big-prompt/needle",
+      "metrics": {
+        "value": true
+      },
+      "passed": true
+    },
+    "model_only": {
+      "case": "big-prompt/needle",
+      "metrics": {
+        "value": true
+      },
+      "passed": true
+    }
+  },
+  "seed": 20270102,
+  "target_tokens": 500000,
+  "wall_s": 31.29
+}

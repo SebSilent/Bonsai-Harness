@@ -8,3 +8,8 @@ Frozen heldout metadata for the post-overhaul rerun:
   seed: 20270101
   git_commit: e573220e31d13213081b3d57e6745f42f8a79213
   recorded: 2027-01-01T23:18:22Z
+
+Frozen heldout metadata for the residual-integrity rerun:
+  seed: 20270102
+  git_commit: 11d1d286d9d9391299b8d8791326646e04375810
+  recorded: 2027-01-02T02:25:00Z

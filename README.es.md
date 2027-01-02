@@ -10,7 +10,7 @@ Modelo de contexto corto, contexto artificial grande: cada petición envía un *
 
 Bonsai responde consultas de un corpus bruto de ~500k tokens a través de una ventana de modelo de 16k, compilando chunking de SQL/`.mind`, recuperación, resumen y un prompt de evidencia primero. El encuadre viejo de "memoria" en `.md`/`.txt` no describe el mecanismo.
 
-Resultado de estrés publicado: un corpus real de docs/código de repositorio de **620.445 tokens estimados** fue respondido correctamente por los modelos C1/base en vivo con ingesta cruda usando **13.227–14.247 tokens reales de prompt**. El truncado ingenuo de 16k falló porque la needle estaba fuera del prefijo bruto. La serie N cruda post-overhaul marca **3/10**; el viejo 10/10 estaba predestilado y ya no es el titular.
+Resultado de estrés publicado: un corpus real de docs/código de repositorio de **638.720 tokens estimados** fue respondido correctamente por los modelos C1/base en vivo con ingesta cruda usando **3.599 tokens reales de prompt**. El truncado ingenuo de 16k falló porque la needle estaba fuera del prefijo bruto. La serie N cruda de integridad residual marca **2/10**; el oráculo determinista predestilado sigue en **10/10**.
 
 Sitio publicado: [https://sebsilent.dev/Bonsai-Harness/](https://sebsilent.dev/Bonsai-Harness/)
 

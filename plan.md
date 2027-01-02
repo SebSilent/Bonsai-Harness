@@ -471,6 +471,33 @@ lucky timing run.
     - a two-step tool turn emits desk events for steps 0 and 1
   - Verified the endpoint tests fail against pre-overhaul `fafb19b0d0`.
 
+- Phase 6 — published rerun artifacts:
+  - Frozen seed: `20270102`, recorded in `bench/build.txt` with git SHA
+    `11d1d2833fff4c1ec09b9a6a82a24eb4ee571eff`.
+  - Published artifact set under `docs/artifacts/`:
+    - `big_prompt_c1.json`
+    - `big_prompt_base.json`
+    - `long_context_model_c1.json`
+    - `long_context_model_base.json`
+    - `long_corpus_real_docs.json`
+    - `long_context_experiment.json`
+  - Added `tests/test_published_artifacts.py` to verify every artifact path in
+    `docs/artificial-context-results.json` exists and matches its SHA-256.
+  - Big-prompt raw live rerun:
+    - corpus: **638,720 estimated tokens**
+    - C1 plain: model_only pass, actual prompt **3,599**, latency **33.89s**
+    - base plain: model_only pass, actual prompt **3,599**, latency **31.29s**
+    - base adapter hash is null; plain grammar hash is null
+  - N-suite raw live rerun:
+    - C1 plain: **2/10** for no/lazy/wire follow-up
+    - base plain: **2/10** for no/lazy/wire follow-up
+    - passing cases: N2, N10
+    - failing cases: N1, N4 short/long, N9, N11, N12, N13, N14
+  - Deterministic pre-distilled rerun:
+    - long-context experiment: **10/10**
+    - real docs/code 500k: **5/5**, naive **0/5**
+  - README, Pages, and results JSON now use the new numbers.
+
 ## Post-overhaul rerun
 
 - Frozen heldout seed: `20270101` at git commit

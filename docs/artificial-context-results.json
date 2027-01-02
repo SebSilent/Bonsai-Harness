@@ -1,8 +1,8 @@
 {
   "title": "Bonsai artificial-context stress results",
-  "date": "2027-01-01",
-  "harness_commit": "e573220e31d13213081b3d57e6745f42f8a79213",
-  "seed": 20270101,
+  "date": "2027-01-02T05:09:50Z",
+  "harness_commit": "11d1d2833fff4c1ec09b9a6a82a24eb4ee571eff",
+  "seed": 20270102,
   "terminology": {
     "preferred": "artificial context",
     "avoid": "memory",
@@ -10,64 +10,71 @@
   },
   "headline": {
     "raw_live_big_prompt": "pass",
-    "raw_live_n_suite": "3/10 for C1 and base",
+    "raw_live_n_suite": "2/10 for C1 and base",
     "pre_distilled_deterministic_n_suite": "10/10",
+    "pre_distilled_real_docs_500k": "5/5",
     "naive_truncation": "fails",
-    "note": "The post-overhaul headline uses raw ingest and model_only scoring. Raw live N-suite accuracy dropped from the old pre-distilled 10/10 to 3/10; that drop is published rather than hidden."
+    "note": "Headline numbers use raw ingest and model_only scoring. The raw live N-suite result moved from 3/10 to 2/10 after served fingerprints, canonical chunking, and calibrated prompt trimming."
   },
   "big_prompt_single_needle": [
     {
       "lane": "C1 plain",
       "ingest": "raw",
-      "seed": 20270101,
-      "git_commit": "e573220e31d13213081b3d57e6745f42f8a79213",
-      "corpus_tokens_estimated": 620445,
-      "prompt_tokens_estimated": 8975,
-      "prompt_tokens_actual": 14247,
+      "seed": 20270102,
+      "git_commit": "11d1d2833fff4c1ec09b9a6a82a24eb4ee571eff",
+      "corpus_tokens_estimated": 638720,
+      "prompt_tokens_estimated": 2678,
+      "prompt_tokens_actual": 3599,
       "scoring": {
         "model_only": {"passed": true, "metrics": {"value": true}},
         "augmented": {"passed": true, "metrics": {"value": true}}
       },
-      "wall_s": 101.98,
+      "wall_s": 33.89,
       "model_fingerprint": {
         "lane": "C1 plain",
+        "grammar_mode": "plain",
+        "served_checked": true,
+        "served_ok": true,
         "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
-        "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845"
+        "grammar_sha256": null
       },
       "artifact": {
-        "path": "eval-artifacts/big_prompt_artificial_context_500k_c1_post_overhaul.json",
-        "sha256": "af42475ce8213b43a6e28a34c02d207c899c3dd8254972a547291878cdc3e71c"
+        "path": "docs/artifacts/big_prompt_c1.json",
+        "sha256": "ce138399c233d82e74011d5391914d9965eade5c96edc710ab1d02e1e8729755"
       }
     },
     {
       "lane": "base plain",
       "ingest": "raw",
-      "seed": 20270101,
-      "git_commit": "e573220e31d13213081b3d57e6745f42f8a79213",
-      "corpus_tokens_estimated": 622540,
-      "prompt_tokens_estimated": 8935,
-      "prompt_tokens_actual": 13227,
+      "seed": 20270102,
+      "git_commit": "11d1d2833fff4c1ec09b9a6a82a24eb4ee571eff",
+      "corpus_tokens_estimated": 638720,
+      "prompt_tokens_estimated": 2678,
+      "prompt_tokens_actual": 3599,
       "scoring": {
         "model_only": {"passed": true, "metrics": {"value": true}},
         "augmented": {"passed": true, "metrics": {"value": true}}
       },
-      "wall_s": 98.06,
+      "wall_s": 31.29,
       "model_fingerprint": {
         "lane": "base plain",
-        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
-        "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845"
+        "grammar_mode": "plain",
+        "served_checked": true,
+        "served_ok": true,
+        "adapter_sha256": null,
+        "grammar_sha256": null
       },
       "artifact": {
-        "path": "eval-artifacts/big_prompt_artificial_context_500k_base_post_overhaul.json",
-        "sha256": "5a8c2f2d30cdf3435803379adf0ddf70fdc045e867ae55e678afe4f21ee3cb83"
+        "path": "docs/artifacts/big_prompt_base.json",
+        "sha256": "5474db3577cc8b3be22933b3e81c3eef92e5c00dfa5124419153ebf33e3a3611"
       }
     }
   ],
   "n_suite_live_raw_ingest": {
     "script": "scripts/long_context_model_experiment.py",
     "ingest": "raw",
-    "seed": 20270101,
-    "git_commit": "e573220e31d13213081b3d57e6745f42f8a79213",
+    "seed": 20270102,
+    "git_commit": "11d1d2833fff4c1ec09b9a6a82a24eb4ee571eff",
     "scoring": "model_only is headline; augmented recorded separately",
     "cases": [
       "N1 needle",
@@ -82,61 +89,111 @@
     ],
     "results": {
       "C1 plain": {
-        "no_followup": "3/10",
-        "lazy_followup": "3/10",
-        "wire_followup": "3/10",
+        "no_followup": "2/10",
+        "lazy_followup": "2/10",
+        "wire_followup": "2/10",
+        "fingerprints": {
+          "no_followup": {
+            "grammar_mode": "plain",
+            "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+            "grammar_sha256": null
+          },
+          "lazy_followup": {
+            "grammar_mode": "lazy",
+            "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+            "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845"
+          },
+          "wire_followup": {
+            "grammar_mode": "wire",
+            "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+            "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845"
+          }
+        },
         "artifact": {
-          "path": "eval-artifacts/long_context_model_experiment_c1_post_overhaul.json",
-          "sha256": "01145a0b7403de0589800b80e5dc7e1ff0cff6263c7e726ae1865277aa470210"
+          "path": "docs/artifacts/long_context_model_c1.json",
+          "sha256": "7636318f2866105accbfffd2169de656f95002d32e245ff4f0a139f8c14ceaa8"
         }
       },
       "base plain": {
-        "no_followup": "3/10",
-        "lazy_followup": "3/10",
-        "wire_followup": "3/10",
+        "no_followup": "2/10",
+        "lazy_followup": "2/10",
+        "wire_followup": "2/10",
+        "fingerprints": {
+          "no_followup": {
+            "grammar_mode": "plain",
+            "adapter_sha256": null,
+            "grammar_sha256": null
+          },
+          "lazy_followup": {
+            "grammar_mode": "lazy",
+            "adapter_sha256": null,
+            "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845"
+          },
+          "wire_followup": {
+            "grammar_mode": "wire",
+            "adapter_sha256": null,
+            "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845"
+          }
+        },
         "artifact": {
-          "path": "eval-artifacts/long_context_model_experiment_base_post_overhaul.json",
-          "sha256": "03cb9285d30d2b95b66dbafce9e632290c00fb1b72cb283cadfb9ffd0cf99ee0"
+          "path": "docs/artifacts/long_context_model_base.json",
+          "sha256": "b8270435db1059a11ed8b64f44bb5af7ea0513cf1daa4b118324bebff5006fed"
         }
       }
     },
-    "passing_cases": ["N1", "N2", "N10"],
-    "failing_cases": ["N4 short", "N4 long", "N9", "N11", "N12", "N13", "N14"]
+    "passing_cases": ["N2", "N10"],
+    "failing_cases": ["N1", "N4 short", "N4 long", "N9", "N11", "N12", "N13", "N14"]
   },
   "n_suite_deterministic_pre_distilled": {
     "script": "scripts/long_context_experiment.py",
     "ingest": "pre-distilled",
-    "seed": 20270101,
-    "git_commit": "e573220e31d13213081b3d57e6745f42f8a79213",
+    "seed": 20270102,
+    "git_commit": "11d1d2833fff4c1ec09b9a6a82a24eb4ee571eff",
     "passed": 10,
     "total": 10,
+    "model_fingerprint": {
+      "lane": "deterministic",
+      "grammar_mode": "plain",
+      "served_checked": true,
+      "served_ok": true,
+      "adapter_sha256": null,
+      "grammar_sha256": null
+    },
     "artifact": {
-      "path": "eval-artifacts/long_context_experiment_post_overhaul.json",
-      "sha256": "8258d4d76437d92963af5704216e5d6c25ca4f0fc69ff9595de7fc04c56778de"
+      "path": "docs/artifacts/long_context_experiment.json",
+      "sha256": "1a39a437af22398dc1f541638276726c425ccabb9039d010af9a14c6e93b3168"
     }
   },
   "real_docs_code_500k": {
     "script": "scripts/long_corpus_real_docs.py",
     "ingest": "pre-distilled",
-    "seed": 20270101,
-    "git_commit": "e573220e31d13213081b3d57e6745f42f8a79213",
-    "corpus_tokens_estimated_per_case": 677767,
+    "seed": 20270102,
+    "git_commit": "11d1d2833fff4c1ec09b9a6a82a24eb4ee571eff",
+    "corpus_tokens_estimated_per_case": 702096,
     "evidence_first_oracle": {
       "passed": 5,
       "naive_truncation_passed": 0,
       "total": 5,
-      "avg_prompt_tokens_estimate": 3270.6,
-      "avg_wall_s_per_case": 5.37
+      "avg_prompt_tokens_estimate": 3112.2,
+      "avg_wall_s_per_case": 6.98
+    },
+    "model_fingerprint": {
+      "lane": "deterministic",
+      "grammar_mode": "plain",
+      "served_checked": true,
+      "served_ok": true,
+      "adapter_sha256": null,
+      "grammar_sha256": null
     },
     "artifact": {
-      "path": "eval-artifacts/long_corpus_real_docs_500k_post_overhaul.json",
-      "sha256": "75b86f5cf28e4247301f6c6d0827e2b2a7b35a540b209d63ac249bec75a464a7"
+      "path": "docs/artifacts/long_corpus_real_docs.json",
+      "sha256": "13145267bc382afe6eef3a3ed6b0d2c792ebe9fc4f62335bad3ae09e975381c0"
     }
   },
   "interpretation": [
-    "The artificial-context path still answers a single ~620k-token big prompt through a 16k window with raw ingest.",
-    "The N-suite raw live result is now honest: generator metadata is no longer pre-seeded into the model path, and the score drops to 3/10.",
-    "The deterministic oracle remains 10/10 when labeled pre-distilled, proving the retrieval/summarization substrate can reach the evidence when state seeding is allowed.",
+    "The artificial-context path answers a single ~638k-token raw corpus through a 16k window with raw ingest.",
+    "The N-suite raw live result is 2/10 after removing generator-seeded facts from the live path and applying canonical chunking.",
+    "The deterministic pre-distilled oracle remains 10/10, and real docs/code deterministic stress remains 5/5.",
     "The next model-side work is to close the raw-ingest gap without bench-specific retrieval vocabulary."
   ]
 }

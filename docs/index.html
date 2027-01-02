@@ -146,15 +146,15 @@ footer {
 <main>
 <section>
   <h1>Artificial context</h1>
-  <p class="lead">A 16k model window answered a question from a ~620k-token corpus. The harness did not give the model a 500k window. It compiled a bounded artificial context from `.mind`.</p>
+  <p class="lead">A 16k model window answered a question from a ~638k-token corpus. The harness did not give the model a 500k window. It compiled a bounded artificial context from `.mind`.</p>
   <p>The path is SQL/`.mind` chunking, retrieval, summarization, and evidence-first prompting. The raw corpus stays outside the prompt. The model sees selected evidence, citations, and the current question.</p>
 
   <dl class="facts">
-    <div class="fact-row"><dt>Raw corpus</dt><dd><strong>620,445</strong> estimated tokens from real repository docs and code</dd></div>
-    <div class="fact-row"><dt>Live prompt</dt><dd><strong>13,227–14,247</strong> actual prompt tokens sent to the 16k model</dd></div>
+    <div class="fact-row"><dt>Raw corpus</dt><dd><strong>638,720</strong> estimated tokens from real repository docs and code</dd></div>
+    <div class="fact-row"><dt>Live prompt</dt><dd><strong>3,599</strong> actual prompt tokens sent to the 16k model</dd></div>
     <div class="fact-row"><dt>Naive truncation</dt><dd>failed: the needle sat outside the raw 16k prefix</dd></div>
     <div class="fact-row"><dt>Artificial context</dt><dd>passed: C1 and base raw-ingest lanes answered the big needle correctly</dd></div>
-    <div class="fact-row"><dt>Honest N-suite</dt><dd><strong>3/10</strong> raw live model_only; pre-distilled deterministic oracle remains <strong>10/10</strong></dd></div>
+    <div class="fact-row"><dt>Raw N-suite</dt><dd><strong>2/10</strong> model_only for C1 and base; pre-distilled deterministic oracle remains <strong>10/10</strong></dd></div>
   </dl>
 </section>
 
@@ -174,14 +174,14 @@ footer {
       <tbody>
         <tr>
           <td>Single big needle prompt</td>
-          <td>620,445 estimated tokens</td>
+          <td>638,720 estimated tokens</td>
           <td>fails</td>
-          <td>retrieval hit; 8,975 estimated prompt tokens</td>
+          <td>retrieval hit; 2,678 calibrated estimated prompt tokens</td>
           <td>C1 correct, base correct</td>
         </tr>
         <tr>
           <td>Real docs/code 5-case stress</td>
-          <td>~678k estimated tokens per case</td>
+          <td>~702k estimated tokens per case</td>
           <td>0/5</td>
           <td>5/5 deterministic oracle, pre-distilled</td>
           <td>not run live</td>
@@ -191,7 +191,7 @@ footer {
           <td>mixed long cases</td>
           <td>not run</td>
           <td>10/10 deterministic oracle, pre-distilled</td>
-          <td>raw live C1 3/10, raw live base 3/10</td>
+          <td>raw live C1 2/10, raw live base 2/10</td>
         </tr>
       </tbody>
     </table>
@@ -222,20 +222,23 @@ footer {
 
 <section>
   <h2>Reproduce</h2>
-  <pre><code>bash /home/silent/Projects/LLM/run_bonsai_c1.sh plain
+  <pre><code>export BONSAI_MODEL_ROOT=/path/to/model-root
+bash /path/to/run_bonsai_c1.sh plain
 
-cd "/home/silent/Projects/Bonsai Harness"
+cd /path/to/bonsai-harness
 .venv/bin/python scripts/big_prompt_artificial_context.py \
-  --seed 20270101 \
+  --seed 20270102 \
   --target-tokens 500000 \
   --port 8080 \
-  --out eval-artifacts/big_prompt_artificial_context_500k_c1_post_overhaul.json
+  --lane c1 \
+  --out eval-artifacts/big_prompt_artificial_context_500k_c1_residual.json
 
 .venv/bin/python scripts/long_context_model_experiment.py \
-  --seed 20270101 \
+  --seed 20270102 \
   --port 8080 \
+  --lane c1 \
   --followup-modes none lazy gbnf \
-  --out eval-artifacts/long_context_model_experiment_c1_post_overhaul.json</code></pre>
+  --out eval-artifacts/long_context_model_experiment_c1_residual.json</code></pre>
 </section>
 
 <section>
