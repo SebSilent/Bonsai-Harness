@@ -112,6 +112,75 @@ def estimate_messages_tokens(messages) -> int:
     return sum(estimate_message_tokens(m) for m in (messages or []))
 
 
+def _calibration_path():
+    from . import config
+    return config.HOME / "token_calibration.json"
+
+
+def _calibration_key() -> str:
+    from . import config
+    return str(config.ENGINE_NAME or "default").strip().lower() or "default"
+
+
+def load_calibration() -> dict:
+    from . import config
+    return config.read_json(_calibration_path(), {}) or {}
+
+
+def save_calibration(data: dict) -> None:
+    from . import config
+    config.write_json(_calibration_path(), data)
+
+
+def calibration_ratio() -> float:
+    data = load_calibration()
+    try:
+        return max(1.0, float(data.get(_calibration_key(), {}).get("ratio", 1.0)))
+    except (AttributeError, TypeError, ValueError):
+        return 1.0
+
+
+def observe_usage(messages, usage, *, estimated_tokens: int | None = None) -> dict:
+    """Persist an observed actual/estimated ratio for the current engine."""
+    actual = int((usage or {}).get("prompt_tokens") or 0)
+    if actual <= 0:
+        return {"ok": False, "reason": "no prompt_tokens"}
+    est = int(estimated_tokens if estimated_tokens is not None
+              else estimate_messages_tokens(messages))
+    if est <= 0:
+        return {"ok": False, "reason": "empty estimate"}
+    key = _calibration_key()
+    data = load_calibration()
+    row = data.get(key) or {}
+    old_ratio = float(row.get("ratio") or 1.0)
+    observed = max(1.0, actual / est)
+    # Exponential smoothing keeps one noisy long request from overcorrecting.
+    ratio = round((0.5 * old_ratio) + (0.5 * observed), 4)
+    data[key] = {
+        "ratio": ratio,
+        "samples": int(row.get("samples") or 0) + 1,
+        "last_actual": actual,
+        "last_estimate": est,
+        "updated": round(time.time(), 3),
+    }
+    save_calibration(data)
+    return {"ok": True, "key": key, "ratio": ratio, "samples": data[key]["samples"]}
+
+
+def estimate_multiplier() -> float:
+    """Conservative multiplier for budget trimming."""
+    if exact():
+        return 1.0
+    data = load_calibration()
+    if _calibration_key() in data:
+        return calibration_ratio()
+    return 2.0
+
+
+def effective_estimate_messages_tokens(messages) -> int:
+    return int(estimate_messages_tokens(messages) * estimate_multiplier())
+
+
 def format_token_count(n) -> str:
     """Compact human-readable count: 950, 1.2k, 18.7k, 1.4M."""
     try:

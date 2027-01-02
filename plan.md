@@ -426,6 +426,16 @@ lucky timing run.
   - Added `tests/test_served_fingerprint.py` covering missing served adapters,
     confirmed adapters, plain grammar nulling, and the old local-hash path.
 
+- Phase 3 — token estimate calibration:
+  - `tokens.observe_usage()` persists an exponential-smoothed actual/estimated
+    prompt-token ratio per engine identity under `HOME/token_calibration.json`.
+  - `tokens.effective_estimate_messages_tokens()` applies the calibration ratio,
+    with a 2.0x floor when the tokenizer is not exact and no calibration exists.
+  - `long_context.long_context_request()` trims using the effective estimate.
+  - `loop.run_turn()` observes engine usage events and updates calibration.
+  - Added tests for persisted calibration, exact-tokenizer no floor, and
+    effective estimates in long-context request telemetry.
+
 - Phase 2 — endpoint desk regression:
   - `POST /api/turn` now receives desk notifications from `loop.run_turn()`;
     the app no longer prebuilds a desk before the loop.

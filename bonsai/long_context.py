@@ -583,13 +583,13 @@ def long_context_request(mind_id: str, task_id: str, text: str, *,
     max_chars = max(2000, int(window * 2))
     messages = evidence_messages(mind_id, case, limit=limit,
                                 max_evidence_chars=max_chars)
-    estimate = tokens.estimate_messages_tokens(messages)
+    estimate = tokens.effective_estimate_messages_tokens(messages)
     target = int(window * 0.55)
     while estimate > target and limit > 2:
         limit -= 2
         messages = evidence_messages(mind_id, case, limit=limit,
                                      max_evidence_chars=max_chars)
-        estimate = tokens.estimate_messages_tokens(messages)
+        estimate = tokens.effective_estimate_messages_tokens(messages)
     rendered = "\n\n".join(m["content"] for m in messages)
     digest = hashlib.sha256(rendered.encode("utf-8")).hexdigest()
     retrieved = multi_query_retrieve(mind_id, q, limit=limit)

@@ -140,6 +140,11 @@ def run_turn(mind_id: str, task_id: str, percept: str, *, session: str,
                     u = ev.get("usage") or {}
                     turn_tokens += int(u.get("prompt_tokens") or 0) \
                         + int(u.get("completion_tokens") or 0)
+                    try:
+                        tokens.observe_usage(desk_msgs + tail, u,
+                                             estimated_tokens=budget_row.get("messages_tokens"))
+                    except Exception:  # noqa: BLE001 - calibration is best effort
+                        pass
                     yield {"type": "usage", "usage": u}
                 elif ev["type"] == "done" and ev.get("finish"):
                     # The finish reason is already reflected by the final
