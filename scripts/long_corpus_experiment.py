@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from bonsai import bonsai_bench, config, long_context, mind_store, tokens  # noqa: E402
+from bonsai import bonsai_bench, c1, config, long_context, mind_store, tokens  # noqa: E402
 from scripts.long_context_model_experiment import run_model_lane  # noqa: E402
 
 
@@ -64,7 +64,12 @@ def _sub_mind(base: str, case_id: str) -> str:
     return mind_store.create(f"{base}.corpus.{safe}")["mind_id"]
 
 
-def run_evidence_first_oracle(cases: list[dict], *, base_mind: str) -> dict:
+def run_evidence_first_oracle(cases: list[dict], *, base_mind: str,
+                              engine_url: str = "",
+                              lane: str = "deterministic") -> dict:
+    lane_fp = c1.served_fingerprint(
+        engine_url, expect_adapter=(lane == "c1"),
+        grammar_mode="plain", lane=lane)
     rows = []
     for case in cases:
         started = time.time()
@@ -80,6 +85,7 @@ def run_evidence_first_oracle(cases: list[dict], *, base_mind: str) -> dict:
             "case": case["id"],
             "family": case["family"],
             "ingest": ingest["mode"],
+            "model_fingerprint": lane_fp,
             "passed": bool(scored.get("passed")),
             "metrics": scored.get("metrics", {}),
             "retrieval": retrieval,
@@ -89,9 +95,10 @@ def run_evidence_first_oracle(cases: list[dict], *, base_mind: str) -> dict:
             "answer": out["answer"][:300],
         })
     passed = sum(1 for r in rows if r["passed"])
-    return {"lane": "evidence_first_oracle", "total": len(rows),
-            "passed": passed, "rate": round(passed / max(1, len(rows)), 4),
-            "rows": rows}
+    return {"lane": f"evidence_first_oracle_{lane}",
+            "model_fingerprint": lane_fp,
+            "total": len(rows), "passed": passed,
+            "rate": round(passed / max(1, len(rows)), 4), "rows": rows}
 
 
 def run_naive_oracle(cases: list[dict], *, budget_tokens: int = 16384) -> dict:
@@ -144,12 +151,18 @@ def main() -> int:
                     default=ROOT / "eval-artifacts" / "long_corpus_experiment.json")
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--port", type=int, default=8080)
+    ap.add_argument("--engine-url", default="")
+    ap.add_argument("--lane", choices=["c1", "base"], default="c1")
     ap.add_argument("--followup-modes", nargs="*", default=["none", "lazy", "gbnf"],
                     choices=["none", "lazy", "gbnf"])
     a = ap.parse_args()
+    engine_url = a.engine_url or f"http://127.0.0.1:{a.port}/v1"
 
     cases = build_corpus_cases(a.seed, target_tokens=a.target_tokens)
     stamp = int(time.time())
+    oracle = run_evidence_first_oracle(
+        cases, base_mind=f"long-corpus-evidence-{a.seed}-{stamp}",
+        engine_url=engine_url, lane="deterministic")
     manifest = {
         "generated": stamp,
         "seed": a.seed,
@@ -157,8 +170,7 @@ def main() -> int:
         "budget_tokens": a.budget_tokens,
         "bench_manifest": bonsai_bench.manifest(cases),
         "corpus_tokens_estimate": {c["id"]: c.get("corpus_tokens_estimate") for c in cases},
-        "evidence_first_oracle": run_evidence_first_oracle(
-            cases, base_mind=f"long-corpus-evidence-{a.seed}-{stamp}"),
+        "evidence_first_oracle": oracle,
         "naive_oracle": run_naive_oracle(cases, budget_tokens=a.budget_tokens),
     }
     if a.live:
@@ -166,7 +178,8 @@ def main() -> int:
         for mode in a.followup_modes:
             runs.append(run_model_lane(
                 cases, port=a.port, followup_mode=mode,
-                base_mind=f"long-corpus-live-{a.seed}-{stamp}-{mode}"))
+                base_mind=f"long-corpus-live-{a.seed}-{stamp}-{mode}",
+                lane=a.lane, engine_url=engine_url))
         manifest["live_model"] = summarize_live(runs)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n",

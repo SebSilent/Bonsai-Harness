@@ -53,7 +53,16 @@ def _engine_identity(port: int) -> dict:
     return out
 
 
-def _run_probe(probe: Path, port: int, mode: str, out: Path) -> dict:
+def _grammar_mode(mode: str) -> str:
+    if mode == "lazy":
+        return "lazy"
+    if mode == "gbnf":
+        return "wire"
+    return "plain"
+
+
+def _run_probe(probe: Path, port: int, mode: str, out: Path, *,
+               lane: str = "c1") -> dict:
     if mode not in MODES:
         raise ValueError(f"unknown grammar mode {mode!r}")
     if not probe.is_file():
@@ -70,6 +79,11 @@ def _run_probe(probe: Path, port: int, mode: str, out: Path) -> dict:
         report = json.loads(out.read_text(encoding="utf-8"))
     return {
         "mode": mode,
+        "lane": lane,
+        "model_fingerprint": c1.served_fingerprint(
+            f"http://127.0.0.1:{port}/v1",
+            expect_adapter=(lane == "c1"),
+            grammar_mode=_grammar_mode(mode), lane=lane),
         "returncode": proc.returncode,
         "stdout_tail": proc.stdout[-2000:],
         "stderr_tail": proc.stderr[-2000:],
@@ -88,24 +102,36 @@ def main() -> int:
     ap.add_argument("--out", type=Path,
                     default=ROOT / "eval-artifacts" / "p1_matrix.json")
     ap.add_argument("--modes", nargs="*", default=list(MODES), choices=MODES)
+    ap.add_argument("--lane", choices=["c1", "base"], default="c1")
     ap.add_argument("--report-prefix", default="p1_m003_matrix")
     a = ap.parse_args()
 
     manifest = {
         "probe": "m003",
         "generated": int(time.time()),
+        "lane": a.lane,
         "engine": _engine_identity(a.port),
         "harness": {
             "engine_url": config.ENGINE_URL,
-            "c1_profile": c1.fingerprint(),
-            "adapter_sha256": c1.adapter_sha256(),
-            "grammar_sha256": c1.grammar_sha256(),
+            "served_fingerprints": {
+                mode: c1.served_fingerprint(
+                    f"http://127.0.0.1:{a.port}/v1",
+                    expect_adapter=(a.lane == "c1"),
+                    grammar_mode=_grammar_mode(mode), lane=a.lane)
+                for mode in a.modes
+            },
+            "local_artifacts": {
+                "adapter_sha256": c1.adapter_sha256() if c1._adapter_path().is_file() else None,
+                "grammar_sha256": c1.grammar_sha256() if c1._grammar_path().is_file() else None,
+                "note": "local hashes are not served identity",
+            },
         },
         "runs": [],
     }
     for mode in a.modes:
         out = a.out.parent / f"{a.report_prefix}_{mode}.json"
-        manifest["runs"].append(_run_probe(a.probe, a.port, mode, out))
+        manifest["runs"].append(_run_probe(a.probe, a.port, mode, out,
+                                           lane=a.lane))
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n",
                      encoding="utf-8")

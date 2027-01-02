@@ -70,8 +70,21 @@ def _post_chat(port: int, messages: list[dict], *, mode: str,
     }
 
 
+def _grammar_mode(followup_mode: str) -> str:
+    if followup_mode == "lazy":
+        return "lazy"
+    if followup_mode == "gbnf":
+        return "wire"
+    return "plain"
+
+
 def run_model_lane(cases: list[dict], *, port: int, followup_mode: str,
-                   base_mind: str) -> dict:
+                   base_mind: str, lane: str = "c1",
+                   engine_url: str | None = None) -> dict:
+    engine_url = engine_url or f"http://127.0.0.1:{port}/v1"
+    lane_fp = c1.served_fingerprint(
+        engine_url, expect_adapter=(lane == "c1"),
+        grammar_mode=_grammar_mode(followup_mode), lane=lane)
     rows = []
     for case in cases:
         started = time.time()
@@ -107,6 +120,7 @@ def run_model_lane(cases: list[dict], *, port: int, followup_mode: str,
             "family": case["family"],
             "mode": f"evidence_first+{followup_mode}",
             "ingest": ingest["mode"],
+            "model_fingerprint": lane_fp,
             "passed": bool(scored.get("passed")),
             "metrics": scored.get("metrics", {}),
             "scoring": {"model_only": scored, "augmented": augmented_scored},
@@ -120,32 +134,38 @@ def run_model_lane(cases: list[dict], *, port: int, followup_mode: str,
         })
     passed = sum(1 for r in rows if r["passed"])
     followups = sum(1 for r in rows if r.get("followup"))
-    return {"lane": f"evidence_first_{followup_mode}", "total": len(rows),
-            "passed": passed, "followups": followups,
+    return {"lane": f"{lane}_evidence_first_{followup_mode}",
+            "model_fingerprint": lane_fp,
+            "total": len(rows), "passed": passed, "followups": followups,
             "rate": round(passed / max(1, len(rows)), 4), "rows": rows}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8080)
+    ap.add_argument("--engine-url", default="")
+    ap.add_argument("--lane", choices=["c1", "base"], default="c1")
     ap.add_argument("--seed", type=int, default=99)
     ap.add_argument("--followup-modes", nargs="*", default=["none", "lazy", "gbnf"],
                     choices=["none", "lazy", "gbnf"])
     ap.add_argument("--out", type=Path,
                     default=ROOT / "eval-artifacts" / "long_context_model_experiment.json")
     a = ap.parse_args()
+    engine_url = a.engine_url or f"http://127.0.0.1:{a.port}/v1"
 
     cases = build_long_cases(a.seed)
     base_mind = f"long-model-{a.seed}-{int(time.time())}"
     runs = []
     for mode in a.followup_modes:
         runs.append(run_model_lane(cases, port=a.port, followup_mode=mode,
-                                   base_mind=f"{base_mind}-{mode}"))
+                                   base_mind=f"{base_mind}-{mode}",
+                                   lane=a.lane, engine_url=engine_url))
     manifest = {
         "generated": int(time.time()),
         "seed": a.seed,
         "git_commit": _git_commit(),
-        "model_fingerprint": c1.result_fingerprint("long_context_model"),
+        "lane": a.lane,
+        "model_fingerprints": {r["lane"]: r["model_fingerprint"] for r in runs},
         "bench_manifest": bonsai_bench.manifest(cases),
         "runs": runs,
     }

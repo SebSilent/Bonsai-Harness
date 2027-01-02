@@ -88,9 +88,12 @@ def main() -> int:
     ap.add_argument("--target-tokens", type=int, default=500_000)
     ap.add_argument("--budget-tokens", type=int, default=16384)
     ap.add_argument("--port", type=int, default=8080)
+    ap.add_argument("--engine-url", default="")
+    ap.add_argument("--lane", choices=["c1", "base"], default="c1")
     ap.add_argument("--out", type=Path,
                     default=ROOT / "eval-artifacts" / "big_prompt_artificial_context.json")
     a = ap.parse_args()
+    engine_url = a.engine_url or f"http://127.0.0.1:{a.port}/v1"
 
     big, needle, question = build_big_prompt(a.target_tokens)
     case = {
@@ -116,7 +119,9 @@ def main() -> int:
     prompt_estimate = tokens.estimate_messages_tokens(req["messages"])
     retrieval = long_context.multi_query_retrieve(mind, question, limit=24)
     retrieval_hit = any(needle in (h.get("text") or "") for h in retrieval)
-    fingerprint = c1.result_fingerprint("big_prompt", mind)
+    fingerprint = c1.served_fingerprint(
+        engine_url, expect_adapter=(a.lane == "c1"),
+        grammar_mode="plain", lane=a.lane)
     try:
         live = _post_chat(a.port, req["messages"])
         raw_reply = live["reply"]
@@ -139,6 +144,7 @@ def main() -> int:
         "generated": int(time.time()),
         "seed": a.seed,
         "git_commit": _git_commit(),
+        "lane": a.lane,
         "model_fingerprint": fingerprint,
         "target_tokens": a.target_tokens,
         "corpus_tokens_estimated": tokens.estimate_tokens(big),

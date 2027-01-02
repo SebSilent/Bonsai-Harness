@@ -408,6 +408,24 @@ lucky timing run.
   - updated README, docs, and main site copy to call the path artificial context
   - verified live Pages URLs after publish
 
+## Residual integrity phases
+
+- Phase 1 — per-lane served fingerprints:
+  - `c1.served_fingerprint()` probes `/v1/models`, `/props`, and
+    `/lora-adapters` for the supplied engine URL.
+  - Adapter hashes are reported only when the served engine confirms the local
+    adapter path and scale. Local hashes are separated under
+    `local_artifacts`.
+  - Grammar hashes are reported only for lanes whose `grammar_mode` is `lazy`
+    or `wire`; plain lanes report `grammar_sha256: null`.
+  - Eval scripts now attach per-lane served fingerprints to result rows and
+    manifests: `big_prompt_artificial_context.py`,
+    `long_context_model_experiment.py`, `long_context_experiment.py`,
+    `long_corpus_experiment.py`, `long_corpus_first_class.py`,
+    `long_corpus_real_docs.py`, and `p1_matrix.py`.
+  - Added `tests/test_served_fingerprint.py` covering missing served adapters,
+    confirmed adapters, plain grammar nulling, and the old local-hash path.
+
 ## Post-overhaul rerun
 
 - Frozen heldout seed: `20270101` at git commit

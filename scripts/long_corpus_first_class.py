@@ -64,7 +64,11 @@ def _post_chat(port: int, messages: list[dict], *, max_tokens: int = 320) -> dic
 
 
 def run_first_class(cases: list[dict], *, port: int | None, base_mind: str,
-                    budget_tokens: int = 16384) -> dict:
+                    budget_tokens: int = 16384, lane: str = "c1",
+                    engine_url: str = "") -> dict:
+    lane_fp = c1.served_fingerprint(
+        engine_url or (f"http://127.0.0.1:{port}/v1" if port else ""),
+        expect_adapter=(lane == "c1"), grammar_mode="plain", lane=lane)
     rows = []
     for case in cases:
         started = time.time()
@@ -123,6 +127,7 @@ def run_first_class(cases: list[dict], *, port: int | None, base_mind: str,
             "first_class_triggered": bool(is_oversized),
             "ingest": {"live": live_ingest["mode"],
                        "oracle": oracle_ingest["mode"]},
+            "model_fingerprint": lane_fp,
             "corpus_tokens_estimate": case.get("corpus_tokens_estimate"),
             "prompt_tokens_estimate": prompt_estimate,
             "retrieval": retrieval,
@@ -147,7 +152,8 @@ def run_first_class(cases: list[dict], *, port: int | None, base_mind: str,
         return round(sum(vals) / len(vals), 2) if vals else None
 
     return {
-        "lane": "first_class_long_context",
+        "lane": f"first_class_long_context_{lane}",
+        "model_fingerprint": lane_fp,
         "total": len(rows),
         "first_class_triggered": sum(1 for r in rows if r["first_class_triggered"]),
         "oracle_passed": sum(1 for r in rows if r["oracle_passed"]),
@@ -169,6 +175,8 @@ def main() -> int:
     ap.add_argument("--target-tokens", type=int, default=500_000)
     ap.add_argument("--budget-tokens", type=int, default=16384)
     ap.add_argument("--port", type=int, default=None)
+    ap.add_argument("--engine-url", default="")
+    ap.add_argument("--lane", choices=["c1", "base"], default="c1")
     ap.add_argument("--out", type=Path,
                     default=ROOT / "eval-artifacts" / "long_corpus_first_class_500k.json")
     a = ap.parse_args()
@@ -176,12 +184,14 @@ def main() -> int:
     cases = build_real_doc_cases(a.seed, target_tokens=a.target_tokens)
     result = run_first_class(cases, port=a.port,
                              base_mind=f"first-class-500k-{a.seed}-{int(time.time())}",
-                             budget_tokens=a.budget_tokens)
+                             budget_tokens=a.budget_tokens, lane=a.lane,
+                             engine_url=a.engine_url)
     manifest = {
         "generated": int(time.time()),
         "seed": a.seed,
         "git_commit": _git_commit(),
-        "model_fingerprint": c1.result_fingerprint("long_corpus_first_class"),
+        "lane": a.lane,
+        "model_fingerprint": result["model_fingerprint"],
         "target_tokens": a.target_tokens,
         "budget_tokens": a.budget_tokens,
         "bench_manifest": bonsai_bench.manifest(cases),

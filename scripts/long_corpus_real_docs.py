@@ -234,15 +234,22 @@ def main() -> int:
     ap.add_argument("--budget-tokens", type=int, default=16384)
     ap.add_argument("--out", type=Path,
                     default=ROOT / "eval-artifacts" / "long_corpus_real_docs.json")
+    ap.add_argument("--engine-url", default="")
+    ap.add_argument("--lane", choices=["c1", "base", "deterministic"],
+                    default="deterministic")
     a = ap.parse_args()
     cases = build_real_doc_cases(a.seed, target_tokens=a.target_tokens)
     result = run(cases, budget_tokens=a.budget_tokens)
+    lane_fp = c1.served_fingerprint(
+        a.engine_url, expect_adapter=(a.lane == "c1"),
+        grammar_mode="plain", lane=a.lane)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps({
         "generated": int(time.time()),
         "seed": a.seed,
         "git_commit": _git_commit(),
-        "model_fingerprint": c1.result_fingerprint("long_corpus_real_docs"),
+        "lane": a.lane,
+        "model_fingerprint": lane_fp,
         "target_tokens": a.target_tokens,
         "bench_manifest": bonsai_bench.manifest(cases),
         "result": result,

@@ -60,8 +60,12 @@ def build_long_cases(seed: int) -> list[dict]:
     return [n1, short, long_case, n2, n9, n10, n11, n12, n13, n14]
 
 
-def run_long_lane(cases: list[dict], *, base_mind: str = "") -> dict:
+def run_long_lane(cases: list[dict], *, base_mind: str = "",
+                  engine_url: str = "", lane: str = "deterministic") -> dict:
     base_mind = base_mind or f"long-exp-{int(time.time())}"
+    lane_fp = c1.served_fingerprint(
+        engine_url, expect_adapter=(lane == "c1"),
+        grammar_mode="plain", lane=lane)
     rows = []
     for case in cases:
         started = time.time()
@@ -69,12 +73,13 @@ def run_long_lane(cases: list[dict], *, base_mind: str = "") -> dict:
         ingest = bonsai_bench.ingest_case(mind, case, mode="pre-distilled")
         out = long_context.answer_for_case(mind, case)
         scored = bonsai_bench.evaluate(mind, case, out["answer"],
-                                       model_fingerprint=c1_lane.fingerprint())
+                                       model_fingerprint=lane_fp)
         retrieval = long_context.evaluate_retrieval(case, out["retrieved"])
         rows.append({
             "case": case["id"],
             "family": case["family"],
             "ingest": ingest["mode"],
+            "model_fingerprint": lane_fp,
             "passed": bool(scored.get("passed")),
             "metrics": scored.get("metrics", {}),
             "retrieval": retrieval,
@@ -85,7 +90,8 @@ def run_long_lane(cases: list[dict], *, base_mind: str = "") -> dict:
         })
     passed = sum(1 for r in rows if r["passed"])
     return {
-        "lane": "long_context_oracle",
+        "lane": f"long_context_oracle_{lane}",
+        "model_fingerprint": lane_fp,
         "total": len(rows),
         "passed": passed,
         "rate": round(passed / max(1, len(rows)), 4),
@@ -118,6 +124,9 @@ def summarize_protocol_baselines(paths: list[Path]) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=99)
+    ap.add_argument("--engine-url", default="")
+    ap.add_argument("--lane", choices=["c1", "base", "deterministic"],
+                    default="deterministic")
     ap.add_argument("--out", type=Path,
                     default=ROOT / "eval-artifacts" / "long_context_experiment.json")
     ap.add_argument("--baseline", action="append", type=Path, default=[
@@ -127,12 +136,14 @@ def main() -> int:
     a = ap.parse_args()
 
     cases = build_long_cases(a.seed)
+    long_lane = run_long_lane(cases, base_mind=f"long-exp-{a.seed}-{int(time.time())}",
+                              engine_url=a.engine_url, lane=a.lane)
     manifest = {
         "generated": int(time.time()),
         "seed": a.seed,
         "bench_manifest": bonsai_bench.manifest(cases),
-        "model_fingerprint": c1_lane.fingerprint(),
-        "long_lane": run_long_lane(cases, base_mind=f"long-exp-{a.seed}-{int(time.time())}"),
+        "model_fingerprint": long_lane["model_fingerprint"],
+        "long_lane": long_lane,
         "protocol_baselines": summarize_protocol_baselines(a.baseline),
     }
     a.out.parent.mkdir(parents=True, exist_ok=True)

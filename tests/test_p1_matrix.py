@@ -72,9 +72,11 @@ class P1MatrixScriptTest(unittest.TestCase):
             data = json.loads(manifest.read_text(encoding="utf-8"))
             self.assertEqual(data["probe"], "m003")
             self.assertEqual(data["engine"]["port"], 9999)
-            self.assertIn("adapter_sha256", data["harness"])
-            self.assertIn("grammar_sha256", data["harness"])
+            self.assertIn("adapter_sha256", data["harness"]["local_artifacts"])
+            self.assertIn("grammar_sha256", data["harness"]["local_artifacts"])
+            self.assertIn("lazy", data["harness"]["served_fingerprints"])
             self.assertEqual(data["runs"][0]["mode"], "lazy")
+            self.assertIn("model_fingerprint", data["runs"][0])
             self.assertEqual(data["runs"][0]["passed"], 1)
 
 

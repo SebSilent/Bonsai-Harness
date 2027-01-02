@@ -290,6 +290,26 @@ def served_pin(on: bool):
             os.environ[key] = old
 
 
+def _engine_root_from_url(engine_url: str) -> str:
+    url = str(engine_url or config.ENGINE_URL or "").rstrip("/")
+    for suffix in ("/chat/completions", "/v1", "/"):
+        if url.endswith(suffix):
+            url = url[:-len(suffix)]
+    return url
+
+
+def _http_json_at(root: str, path: str):
+    import httpx
+    try:
+        with httpx.Client(timeout=3.0) as client:
+            r = client.get(f"{root}{path}")
+            if r.status_code >= 400:
+                return None
+            return r.json()
+    except (httpx.HTTPError, json.JSONDecodeError, OSError):
+        return None
+
+
 def served_identity() -> dict:
     """Read the engine's actual base model and adapter path."""
     props = _http_json("/props") or {}
@@ -302,6 +322,101 @@ def served_identity() -> dict:
     model = (props.get("model_path") or props.get("model") or
              props.get("model_name") or "")
     return {"props": props, "adapters": adapters, "model": model}
+
+
+def served_fingerprint(engine_url: str, *, expect_adapter: bool,
+                       grammar_mode: str = "plain",
+                       lane: str = "") -> dict:
+    """Fingerprint the lane from the served engine, not local files alone.
+
+    `grammar_mode` is `plain`, `lazy`, or `wire` and must match what the request
+    actually sent. A local adapter hash is reported only when the served engine
+    confirms that adapter. Local file hashes remain available under
+    `local_artifacts`, clearly separated from served identity.
+    """
+    root = _engine_root_from_url(engine_url)
+    models = _http_json_at(root, "/v1/models") or {}
+    if isinstance(models, dict):
+        data = models.get("data") or models.get("models") or []
+    else:
+        data = models if isinstance(models, list) else []
+    engine_model_id = ""
+    if isinstance(data, list) and data:
+        first = data[0]
+        if isinstance(first, dict):
+            engine_model_id = str(first.get("id") or first.get("model") or
+                                  first.get("name") or "")
+    props = _http_json_at(root, "/props") or {}
+    if isinstance(props, dict):
+        engine_model_id = engine_model_id or str(
+            props.get("model_path") or props.get("model") or
+            props.get("model_name") or "")
+    adapters = _http_json_at(root, "/lora-adapters") or []
+    if isinstance(adapters, dict):
+        adapters = adapters.get("adapters") or adapters.get("data") or []
+    if not isinstance(adapters, list):
+        adapters = []
+
+    served_checked = bool(root and (data or props or adapters))
+    adapter_sha = None
+    reason_parts = []
+    expected_adapter = _adapter_path()
+    local_adapter_hash = None
+    if expected_adapter.is_file():
+        try:
+            local_adapter_hash = _file_sha256(expected_adapter)
+        except Exception as exc:  # noqa: BLE001
+            reason_parts.append(f"local adapter unreadable: {exc}")
+    adapter_ok = False
+    if expect_adapter and local_adapter_hash:
+        adapter_ok = any(
+            isinstance(row, dict) and (
+                _same_path(str(row.get("path") or ""), expected_adapter) or
+                str(row.get("path") or "") == str(expected_adapter)
+            ) and abs(float(row.get("scale") or ADAPTER_SCALE) - ADAPTER_SCALE) <= 1e-12
+            for row in adapters)
+        if adapter_ok:
+            adapter_sha = local_adapter_hash
+        else:
+            reason_parts.append("adapter not confirmed by served engine")
+    elif not expect_adapter:
+        reason_parts.append("base lane: adapter not expected")
+    else:
+        reason_parts.append("local adapter unavailable")
+
+    grammar_sha = None
+    grammar_path = _grammar_path()
+    local_grammar_hash = None
+    if grammar_path.is_file():
+        try:
+            local_grammar_hash = _file_sha256(grammar_path)
+        except Exception as exc:  # noqa: BLE001
+            reason_parts.append(f"local grammar unreadable: {exc}")
+    if grammar_mode in ("lazy", "wire"):
+        grammar_sha = local_grammar_hash
+        if grammar_sha is None:
+            reason_parts.append("grammar requested but local grammar unavailable")
+    else:
+        reason_parts.append("plain lane: grammar not sent")
+
+    served_ok = bool(served_checked and (not expect_adapter or adapter_ok))
+    return {
+        "lane": str(lane or ("c1" if expect_adapter else "base")),
+        "engine_model_id": engine_model_id or None,
+        "served_checked": served_checked,
+        "served_ok": served_ok,
+        "adapter_sha256": adapter_sha,
+        "grammar_sha256": grammar_sha,
+        "grammar_mode": grammar_mode,
+        "reason": "; ".join(reason_parts) or "served identity confirmed",
+        "local_artifacts": {
+            "adapter_path": str(expected_adapter),
+            "adapter_sha256": local_adapter_hash,
+            "grammar_path": str(grammar_path),
+            "grammar_sha256": local_grammar_hash,
+            "note": "local hashes are not served identity unless confirmed above",
+        },
+    }
 
 
 def served_matches() -> dict:
