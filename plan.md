@@ -602,6 +602,72 @@ lucky timing run.
     length while other arms do not, the flat-cost claim is wounded and the
     result is published.
   - Smoke scope: all windows, episode lengths `10` and `100`, N1 needle task.
+- A2/A3 and full A1 run:
+  - A2 renderer: `scripts/render_curve_svg.py` writes
+    `docs/curve-success.svg` and `docs/curve-prompt-tokens.svg` from
+    `docs/curve-data.json` using stdlib only.
+  - A3 prefix-cache probe:
+    - 16384 window: average cache hit rate **0.6657**, first TTFT **6.488s**,
+      last TTFT **0.1676s**, TTFT delta **-6.3204s**, cached tokens
+      `[0, 2839, 2839]`
+    - 8192 window: average cache hit rate **0.6646**, first TTFT **3.2308s**,
+      last TTFT **0.1593s**, TTFT delta **-3.0715s**, cached tokens
+      `[0, 1273, 1273]`
+    - 4096 window: average cache hit rate **0.6613**, first TTFT **1.5276s**,
+      last TTFT **0.1646s**, TTFT delta **-1.3630s**, cached tokens
+      `[0, 494, 494]`
+  - Full A1 run:
+    - Seed: `20270103`; git SHA: `634466ec73628e1f9ebc91e03a56a97e52c0aa16`.
+    - Raw rows: `eval-artifacts/context_curve_full.json`.
+    - Desk per-cell actual prompt tokens and success:
+      - 16384: 10 turns **1,069 / pass**; 100 turns **2,844 / pass**;
+        1000 turns **5,022 / fail**
+      - 8192: 10 turns **1,068 / pass**; 100 turns **1,278 / fail**;
+        1000 turns **2,464 / fail**
+      - 4096: 10 turns **407 / fail**; 100 turns **499 / fail**;
+        1000 turns **1,695 / fail**
+      - 2048: 10 turns **407 / fail**; 100 turns **499 / fail**;
+        1000 turns build_failed
+      - 1024: build_failed
+      - 512: build_failed
+    - Transcript per-cell actual prompt tokens and success:
+      - 16384: 10 turns **339 / pass**; 100 turns **3,219 / pass**;
+        1000 turns **11,923 / fail**
+      - 8192: 10 turns **339 / pass**; 100 turns **3,219 / pass**;
+        1000 turns **5,566 / fail**
+      - 4096: 10 turns **339 / pass**; 100 turns **2,431 / fail**;
+        1000 turns **2,392 / fail**
+      - 2048: 10 turns **339 / pass**; 100 turns **856 / fail**;
+        1000 turns **856 / fail**
+      - 1024/512: 0/3 success, prompt tokens 159–178
+    - Digest per-cell actual prompt tokens and success:
+      - 16384/8192/4096/2048: 10 turns **408 / pass**; 100 turns **506 / pass**;
+        1000 turns **510 / pass**
+      - 1024/512: 79 tokens, 0/3 success
+    - RAG per-cell actual prompt tokens and success:
+      - 16384: 10 turns **246 / pass**; 100 turns **2,039 / pass**;
+        1000 turns **12,040 / pass**
+      - 8192: 10 turns **246 / pass**; 100 turns **2,039 / pass**;
+        1000 turns **5,671 / pass**
+      - 4096: 10 turns **246 / pass**; 100 turns **2,039 / pass**;
+        1000 turns **2,470 / pass**
+      - 2048: 10 turns **246 / pass**; 100 turns **887 / pass**;
+        1000 turns **881 / pass**
+      - 1024/512: 184–201 tokens, 3/3 success
+  - Kill criterion verdict: **wounded**.
+    - Desk growth at 16384: 10→100 **+166%**, 10→1000 **+370%**.
+    - Desk growth at 8192: 10→1000 **+131%**.
+    - Desk growth at 4096: 10→1000 **+316%**.
+  - Desk-cost growth diagnosis:
+    - The desk compiler allocates EXPANDED_MEMORY as a fraction of the window.
+      Larger windows admit more chunk digests, so prompt cost rises with both
+      window and episode content until the expansion cap is reached.
+    - The A3 probe shows deterministic desk prefixes do reuse KV cache: cached
+      tokens appear from step 2 onward and TTFT drops sharply.
+    - The flat-cost claim survives only under a fixed expansion budget smaller
+      than the window. The current implementation needs an explicit budget cap
+      independent of window size before the claim can be kept.
+
 - A1 smoke run:
   - Seed: `20270103`; git SHA: `13174395020e6de8b96979a0bfa59a9b72a16bcb`.
   - Engine: base plain, served fingerprint adapter null, plain grammar null.

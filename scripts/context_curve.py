@@ -118,6 +118,139 @@ def _messages_for_arm(arm: str, case: dict, mind: str, *, window: int,
             {"role": "user", "content": user}], estimate, truncated
 
 
+def _engine_root(engine_url: str) -> str:
+    url = str(engine_url or "").rstrip("/")
+    for suffix in ("/chat/completions", "/v1", "/"):
+        if url.endswith(suffix):
+            url = url[:-len(suffix)]
+    return url
+
+
+def _metrics_snapshot(engine_url: str) -> dict:
+    import httpx
+    try:
+        with httpx.Client(timeout=3.0) as client:
+            r = client.get(_engine_root(engine_url) + "/metrics")
+            r.raise_for_status()
+            text = r.text
+    except Exception:  # noqa: BLE001 - metrics are optional
+        return {}
+    wanted = {
+        "prompt_tokens_total": "llamacpp:prompt_tokens_total",
+        "prompt_tokens_cached_total": "llamacpp:prompt_tokens_cached_total",
+        "prompt_seconds_total": "llamacpp:prompt_seconds_total",
+        "tokens_predicted_total": "llamacpp:tokens_predicted_total",
+        "tokens_predicted_seconds_total": "llamacpp:tokens_predicted_seconds_total",
+    }
+    out = {}
+    for line in text.splitlines():
+        if not line or line.startswith("#"):
+            continue
+        key = line.split(" ", 1)[0]
+        for name, metric in wanted.items():
+            if key == metric:
+                try:
+                    out[name] = float(line.split(" ", 1)[1])
+                except (IndexError, ValueError):
+                    pass
+    return out
+
+
+def _stream_first_token(engine_url: str, messages: list[dict], *,
+                        max_tokens: int = 180) -> dict:
+    import httpx
+    started = time.time()
+    ttft = None
+    reply = []
+    usage = {}
+    body = {
+        "messages": messages,
+        "model": config.ENGINE_NAME or "bonsai",
+        "temperature": 0.0,
+        "max_tokens": max_tokens,
+        "stream": True,
+        "stream_options": {"include_usage": True},
+    }
+    with httpx.Client(timeout=600.0) as client:
+        with client.stream("POST", engine_url.rstrip("/") + "/chat/completions",
+                           headers={"Content-Type": "application/json"},
+                           json=body) as r:
+            r.raise_for_status()
+            for line in r.iter_lines():
+                if not line or not line.startswith("data: "):
+                    continue
+                payload = line[6:].strip()
+                if payload == "[DONE]":
+                    break
+                try:
+                    data = json.loads(payload)
+                except json.JSONDecodeError:
+                    continue
+                if data.get("usage"):
+                    usage = data.get("usage") or {}
+                for choice in data.get("choices") or []:
+                    delta = (choice.get("delta") or {}).get("content") or ""
+                    if delta:
+                        if ttft is None:
+                            ttft = time.time() - started
+                        reply.append(delta)
+    return {"reply": "".join(reply), "usage": usage,
+            "ttft_s": round(ttft, 4) if ttft is not None else None,
+            "wall_s": round(time.time() - started, 4)}
+
+
+def _prefix_cache_probe(engine_url: str, case: dict, mind: str, *,
+                        window: int, steps: int, fingerprint: dict) -> dict:
+    rows = []
+    for step in range(steps):
+        before = _metrics_snapshot(engine_url)
+        try:
+            messages, prompt_estimate, truncated = _messages_for_arm(
+                "desk", case, mind, window=window, tools=[])
+            out = _stream_first_token(engine_url, messages)
+            after = _metrics_snapshot(engine_url)
+            processed = max(0.0, after.get("prompt_tokens_total", 0) -
+                            before.get("prompt_tokens_total", 0))
+            cached = max(0.0, after.get("prompt_tokens_cached_total", 0) -
+                         before.get("prompt_tokens_cached_total", 0))
+            denom = processed + cached
+            rows.append({
+                "step": step,
+                "status": "ok",
+                "prompt_tokens_estimate": prompt_estimate,
+                "prompt_tokens_actual": out.get("usage", {}).get("prompt_tokens"),
+                "cached_tokens": out.get("usage", {}).get("prompt_tokens_details", {}).get("cached_tokens"),
+                "metrics_processed_delta": processed,
+                "metrics_cached_delta": cached,
+                "cache_hit_rate": round(cached / denom, 4) if denom else None,
+                "ttft_s": out.get("ttft_s"),
+                "wall_s": out.get("wall_s"),
+                "truncated": truncated,
+            })
+        except Exception as exc:  # noqa: BLE001
+            rows.append({
+                "step": step, "status": "failed",
+                "error": f"{type(exc).__name__}: {exc}",
+            })
+    ok = [r for r in rows if r.get("status") == "ok"]
+    ttfts = [r.get("ttft_s") for r in ok if isinstance(r.get("ttft_s"), (int, float))]
+    walls = [r.get("wall_s") for r in ok if isinstance(r.get("wall_s"), (int, float))]
+    hits = [r.get("cache_hit_rate") for r in ok if isinstance(r.get("cache_hit_rate"), (int, float))]
+    return {
+        "window": window,
+        "steps": steps,
+        "model_fingerprint": fingerprint,
+        "rows": rows,
+        "ttft_first": ttfts[0] if ttfts else None,
+        "ttft_last": ttfts[-1] if ttfts else None,
+        "ttft_delta": round(ttfts[-1] - ttfts[0], 4) if len(ttfts) >= 2 else None,
+        "wall_first": walls[0] if walls else None,
+        "wall_last": walls[-1] if walls else None,
+        "wall_delta": round(walls[-1] - walls[0], 4) if len(walls) >= 2 else None,
+        "cache_hit_rate_avg": round(sum(hits) / len(hits), 4) if hits else None,
+    }
+
+
 def _post_chat(engine_url: str, messages: list[dict], *, max_tokens: int = 180) -> dict:
     import httpx
     body = {
@@ -279,6 +412,10 @@ def main() -> int:
     ap.add_argument("--windows", nargs="*", type=int, default=list(WINDOWS))
     ap.add_argument("--episode-lengths", nargs="*", type=int, default=list(EPISODES))
     ap.add_argument("--arms", nargs="*", choices=ARMS, default=list(ARMS))
+    ap.add_argument("--prefix-cache-steps", type=int, default=3)
+    ap.add_argument("--prefix-cache-windows", nargs="*", type=int,
+                    default=[16384, 8192, 4096])
+    ap.add_argument("--prefix-cache-episode", type=int, default=100)
     ap.add_argument("--out", type=Path,
                     default=ROOT / "eval-artifacts" / "context_curve.json")
     ap.add_argument("--data-out", type=Path,
@@ -303,6 +440,17 @@ def main() -> int:
                     sort_keys=True), flush=True)
     summary = summarize(rows)
     summary["kill_criterion"] = kill_criterion(summary)
+
+    prefix_cache = []
+    if a.prefix_cache_steps > 0 and a.prefix_cache_windows:
+        case = build_case(a.seed, a.prefix_cache_episode)
+        safe = "".join(ch if ch.isalnum() or ch in "._-" else "." for ch in case["id"])
+        for window in a.prefix_cache_windows:
+            mind = mind_store.create(f"context-curve-cache-{a.seed}-{int(time.time())}.{window}.{safe}")["mind_id"]
+            bonsai_bench.ingest_case(mind, case, mode="raw")
+            prefix_cache.append(_prefix_cache_probe(
+                engine_url, case, mind, window=window,
+                steps=a.prefix_cache_steps, fingerprint=fingerprint))
     payload = {
         "generated": int(time.time()),
         "seed": a.seed,
@@ -314,6 +462,7 @@ def main() -> int:
         "episode_lengths": a.episode_lengths,
         "arms": a.arms,
         "summary": summary,
+        "prefix_cache": prefix_cache,
         "rows": rows,
     }
     a.out.parent.mkdir(parents=True, exist_ok=True)
@@ -332,6 +481,7 @@ def main() -> int:
         "arms": payload["arms"],
         "summary": payload["summary"],
         "kill_criterion": payload["summary"]["kill_criterion"],
+        "prefix_cache": payload["prefix_cache"],
     }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({
         "out": str(a.out),
