@@ -580,3 +580,50 @@ lucky timing run.
   - Regression tests added in `tests/test_loop_wiring.py`,
     `tests/test_mind_store.py`, `tests/test_desk_runtime.py`,
     `tests/test_lazy_protocol.py`, and `tests/test_portability.py`.
+
+## Phase A — context curve
+
+- A1 protocol:
+  - Hypothesis: compiled desk prompt cost is flat versus episode length;
+    transcript replay, compact digest, and lexical RAG grow or collapse as the
+    window shrinks.
+  - Frozen seed: `20270103`.
+  - Arms:
+    - `desk`: compiled Bonsai desk from `.mind` state and the current question.
+    - `transcript`: raw episode transcript prefix replayed under the window.
+    - `digest`: compact digest of episode markers/entities/terms.
+    - `rag`: lexical retrieval over episode turns, then a bounded prompt.
+  - Sweeps:
+    - model windows: `16384, 8192, 4096, 2048, 1024, 512`
+    - episode lengths: `10, 100, 1000`
+    - metrics per cell: task success, actual prompt tokens from engine usage,
+      completion tokens, wall time, request status, and prompt estimate.
+  - Kill criterion: if desk actual prompt cost grows materially with episode
+    length while other arms do not, the flat-cost claim is wounded and the
+    result is published.
+  - Smoke scope: all windows, episode lengths `10` and `100`, N1 needle task.
+- A1 smoke run:
+  - Seed: `20270103`; git SHA: `13174395020e6de8b96979a0bfa59a9b72a16bcb`.
+  - Engine: base plain, served fingerprint adapter null, plain grammar null.
+  - Raw rows: `eval-artifacts/context_curve_smoke.json`.
+  - Committed curve data: `docs/curve-data.json`.
+  - Desk success:
+    - 16384: 2/2
+    - 8192: 1/2
+    - 4096: 0/2
+    - 2048: 0/2
+    - 1024: build_failed
+    - 512: build_failed
+  - Desk actual prompt tokens:
+    - 16384: 1,069 at 10 turns; 2,844 at 100 turns
+    - 8192: 1,068 at 10 turns; 1,278 at 100 turns
+    - 4096/2048: 407 at 10 turns; 499 at 100 turns
+  - Kill criterion verdict: **wounded**. Desk prompt cost grew by 166% from
+    10 to 100 turns at the 16384 window, above the 25% threshold.
+  - Other arms:
+    - transcript: 4/12 success, prompt max 3,219
+    - digest: 8/12 success, prompt max 506
+    - rag: 12/12 success, prompt max 2,039
+  - Interpretation: compiled desk is not automatically flat-cost when the
+    window is large enough to admit more selected memory. The next curve work
+    should separate budget-limited desk cost from episode-length cost.
