@@ -30,7 +30,7 @@ Veredictos medidos:
 - estado telegráfico: **killed**
 - entrenamiento RL local: **flagged unavailable; rollout-only**
 
-Ver [`docs/REPORT.md`](docs/REPORT.md), [`docs/DEMO.md`](docs/DEMO.md),
+Ver [`docs/REPORT.md`](docs/REPORT.md),
 [`docs/research-results.json`](docs/research-results.json),
 [`docs/ARTIFICIAL_CONTEXT.md`](docs/ARTIFICIAL_CONTEXT.md) y
 [`docs/artificial-context-results.json`](docs/artificial-context-results.json).

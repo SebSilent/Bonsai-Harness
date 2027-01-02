@@ -43,7 +43,6 @@ Measured research verdicts:
 - local RL training: **flagged unavailable; rollout-only**
 
 See [`docs/REPORT.md`](docs/REPORT.md),
-[`docs/DEMO.md`](docs/DEMO.md),
 [`docs/research-results.json`](docs/research-results.json),
 [`docs/ARTIFICIAL_CONTEXT.md`](docs/ARTIFICIAL_CONTEXT.md), and
 [`docs/artificial-context-results.json`](docs/artificial-context-results.json).
