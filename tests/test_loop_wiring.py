@@ -66,6 +66,8 @@ class LoopWiringTest(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         second_prompt = json.dumps(calls[1])
         self.assertIn("ToolOutputMarker", second_prompt)
+        desk_events = [e for e in events if e.get("type") == "desk"]
+        self.assertEqual([e["step"] for e in desk_events], [0, 1])
         self.assertTrue(any(e.get("type") == "tool_end" for e in events))
         self.assertTrue(any(e.get("type") == "done" and
                             e.get("status") == "completed" for e in events))
@@ -75,6 +77,71 @@ class LoopWiringTest(unittest.TestCase):
             n = con.execute("SELECT count(*) FROM events WHERE ext_id LIKE 'turn/t/%'"
                             " OR ext_id LIKE 'turn/t/%'").fetchone()[0]
         self.assertGreaterEqual(n, 2)
+
+    def test_endpoint_pages_low_salience_expansion(self):
+        from fastapi.testclient import TestClient
+        from bonsai import bonsai_store as store, desk_runtime, harness_app
+
+        rec = store.create(title="endpoint")
+        sid = rec["id"]
+        mind_store.create(sid)
+        for i in range(40):
+            mind_store.memory_add(
+                sid, tier="L2", kind="note",
+                text=f"high-salience filler {i} " + ("padding " * 250),
+                salience=3.0 + i / 100.0)
+        item = mind_store.memory_add(
+            sid, tier="L2", kind="note",
+            text="LOW-SALIENCE-PAGED-MARKER " + ("padding " * 250),
+            salience=0.1)
+        desk_runtime.add_pending_expansion(sid, f"mem:{item['item_id']}")
+        captured = []
+
+        def fake_stream(messages, *, tools=None, temperature=None,
+                        max_tokens=None, protocol=None):
+            captured.append(json.loads(json.dumps(messages)))
+            yield {"type": "text", "delta": "done"}
+            yield {"type": "protocol", "state": {}}
+
+        with mock.patch("bonsai.loop.stream_chat", fake_stream):
+            client = TestClient(harness_app.build_app())
+            r = client.post("/api/turn", json={"session": sid, "text": "go"})
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("data:", r.text)
+        self.assertTrue(captured)
+        prompt = json.dumps(captured[0])
+        self.assertIn(f"@mem:{item['item_id']} DEPTH full", prompt)
+        self.assertIn("LOW-SALIENCE-PAGED-MARKER", prompt)
+        self.assertEqual(desk_runtime.pending_expansions(sid), [])
+
+    def test_endpoint_builds_desk_once_from_loop(self):
+        import traceback
+        from fastapi.testclient import TestClient
+        from bonsai import bonsai_store as store, desk_runtime, harness_app
+
+        rec = store.create(title="one-build")
+        sid = rec["id"]
+        mind_store.create(sid)
+        calls = []
+        orig_build = desk_runtime.build_request
+
+        def wrapper(*args, **kwargs):
+            stack = traceback.extract_stack()
+            calls.append(any(Path(f.filename).name == "loop.py" for f in stack))
+            return orig_build(*args, **kwargs)
+
+        def fake_stream(messages, *, tools=None, temperature=None,
+                        max_tokens=None, protocol=None):
+            yield {"type": "text", "delta": "done"}
+            yield {"type": "protocol", "state": {}}
+
+        with mock.patch.object(desk_runtime, "build_request", wrapper), \
+                mock.patch("bonsai.loop.stream_chat", fake_stream):
+            client = TestClient(harness_app.build_app())
+            r = client.post("/api/turn", json={"session": sid, "text": "go"})
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(len(calls), 1)
+        self.assertTrue(all(calls))
 
     def test_run_turn_processes_directives_without_app(self):
         reply = ("Answer.\n[DELTA]\n"

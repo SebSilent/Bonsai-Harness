@@ -426,6 +426,16 @@ lucky timing run.
   - Added `tests/test_served_fingerprint.py` covering missing served adapters,
     confirmed adapters, plain grammar nulling, and the old local-hash path.
 
+- Phase 2 — endpoint desk regression:
+  - `POST /api/turn` now receives desk notifications from `loop.run_turn()`;
+    the app no longer prebuilds a desk before the loop.
+  - Each recompile emits an additive `desk` event with `step`.
+  - Added endpoint-level regression tests:
+    - a low-salience pending expansion is present in the desk actually sent
+    - exactly one `desk_runtime.build_request()` call is made, from `loop.py`
+    - a two-step tool turn emits desk events for steps 0 and 1
+  - Verified the endpoint tests fail against pre-overhaul `fafb19b0d0`.
+
 ## Post-overhaul rerun
 
 - Frozen heldout seed: `20270101` at git commit

@@ -108,6 +108,13 @@ def run_turn(mind_id: str, task_id: str, percept: str, *, session: str,
             yield built["pending_notify"]
         if built.get("long_context") and memory_pointer is not None:
             memory_pointer["long_context_telemetry"] = built.get("telemetry")
+        if step == 0:
+            note = ("long " + built["desk"]["hash"][:12]
+                    if built.get("long_context") else built["desk"]["hash"][:14])
+            yield {"type": "notify", "level": "info",
+                   "message": f"desk {note}"}
+        yield {"type": "desk", "hash": built["desk"]["hash"], "step": step,
+               "long_context": bool(built.get("long_context"))}
         if on_desk is not None:
             on_desk(built)
         desk_msgs = list(built["messages"])

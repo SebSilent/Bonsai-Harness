@@ -229,36 +229,16 @@ def build_app() -> FastAPI:
         invocations: list = []
 
         def gen():
-            desk_events: list[dict] = []
-
-            def emit_desk(built):
-                if built.get("long_context"):
-                    note = "long " + built["desk"]["hash"][:12]
-                else:
-                    note = built["desk"]["hash"][:14]
-                desk_events.append({"type": "notify", "level": "info",
-                                    "message": f"desk {note}"})
-
             reply = []
-            turn = loop.run_turn(
-                sid, sid, text, session=sid,
-                window=_desk_window(), max_steps=config.MAX_STEPS,
-                stop=stop, memory_pointer=pointer, on_desk=emit_desk)
-            first = True
-            for ev in turn:
-                if first:
-                    for desk_ev in desk_events:
-                        yield "data: " + json.dumps(desk_ev, default=str) + "\n\n"
-                    desk_events.clear()
-                    first = False
+            for ev in loop.run_turn(
+                    sid, sid, text, session=sid,
+                    window=_desk_window(), max_steps=config.MAX_STEPS,
+                    stop=stop, memory_pointer=pointer):
                 if ev.get("type") == "text":
                     reply.append(ev.get("delta") or "")
                 yield "data: " + json.dumps(ev, default=str) + "\n\n"
                 if stop.is_set():
                     break
-            if first:
-                for desk_ev in desk_events:
-                    yield "data: " + json.dumps(desk_ev, default=str) + "\n\n"
             text_out = "".join(reply).strip()
             if text_out:
                 final = {"role": "assistant", "content": text_out,
