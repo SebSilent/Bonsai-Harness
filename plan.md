@@ -498,6 +498,63 @@ lucky timing run.
     - real docs/code 500k: **5/5**, naive **0/5**
   - README, Pages, and results JSON now use the new numbers.
 
+## Phase E — wild lanes
+
+- E1 disk-side multi-hop:
+  - Hypothesis: resolving hops on disk and sending only the resolved answer plus
+    citations can match or beat in-context chain-of-thought at equal prompt
+    budget.
+  - Metric: task success at a 1,024 estimated-token budget.
+  - Kill criterion: disk-side success < in-context CoT success.
+  - Frozen seed: `20270113`.
+  - Protocol: N2 and N9 multi-hop tasks, pre-distilled ingest, two arms:
+    `disk_resolved` uses durable search output; `in_context_cot` receives
+    retrieved chain evidence and is asked to reason step by step.
+  - Result: **killed**.
+    - disk_resolved success: **0/2**
+    - in_context_cot success: **2/2**
+    - actual prompt tokens: disk N2 **186**, N9 **222**; CoT N2 **131**, N9 **216**
+    - failure mode: durable search returned citations but a placeholder answer
+      instead of the terminal code.
+- E2 self-structuring state:
+  - Hypothesis: promoting high-signal raw lines and merging duplicate navigation
+    digests improves retrieval precision without materially increasing desk size.
+  - Metrics: retrieval precision and artificial-context desk prompt estimate over
+    a 1,010-turn episode.
+  - Kill criterion: dynamic precision < static precision, or dynamic desk size >
+    static desk size by more than 10%.
+  - Frozen seed: `20270114`.
+  - Protocol: raw-ingest N1 episode, static policy versus dynamic policy that
+    promotes high-signal event lines to L1 rows and archives duplicate chunk
+    digests.
+  - Result: **kept**.
+    - promoted facts: **1,010**
+    - merged duplicate digests: **0**
+    - static retrieval precision: **0.0**
+    - dynamic retrieval precision: **0.0115**
+    - static desk estimate: **2,898**
+    - dynamic desk estimate: **2,958** (+2.1%)
+- E4 telegraphic state:
+  - Hypothesis: key/value telegraphy preserves exact recall while saving at
+    least half the prompt tokens.
+  - Metrics: actual prompt tokens, task success, token savings.
+  - Kill criterion: success drop > 5% or token savings < 50%.
+  - Frozen seed: `20270115`.
+  - Protocol: N1 and N9 tasks at a 1,024 estimated-token budget; static evidence
+    lines versus telegraphic `keys=... vals=... cite=...` lines.
+  - Result: **killed**.
+    - static success: **2/2**
+    - telegraphic success: **1/2**
+    - static actual prompt tokens: **365**
+    - telegraphic actual prompt tokens: **323**
+    - token savings: **11.51%**
+    - success drop: **50%**
+    - failure mode: N9 telegraphic lost enough chain detail that the model
+      abstained.
+- Engine availability:
+  - C1 plain was available for E1 and E4.
+  - E2 is harness-only and did not require an engine.
+
 ## Phase D — harness as an RL environment
 
 - Hardware check:
