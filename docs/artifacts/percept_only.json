@@ -1,0 +1,80 @@
+{
+  "generated": 1798870693,
+  "git_commit": "d78a2b3d84313eaa6e18bce95634137469751b0c",
+  "lane": "c1",
+  "model_fingerprint": {
+    "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+    "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+    "grammar_mode": "plain",
+    "grammar_sha256": null,
+    "lane": "c1",
+    "local_artifacts": {
+      "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+      "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+      "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+      "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+      "note": "local hashes are not served identity unless confirmed above"
+    },
+    "reason": "plain lane: grammar not sent",
+    "served_checked": true,
+    "served_ok": true
+  },
+  "result": {
+    "final_reply": "The exact pin value for Dovetail is **456**, recorded by **EP:3**.\n\nCitation: `EP:3`",
+    "hops": [
+      {
+        "citation_present": false,
+        "error": null,
+        "focus_refs": [
+          "mem:mem-42e95411a811"
+        ],
+        "hop": 0,
+        "passed": false,
+        "prompt_tokens_actual": 260,
+        "prompt_tokens_estimate": 173,
+        "reply": "The exact pin value for Dovetail is **456**, recorded by EP **mem-42e95411a811**.\n\n[FOCUS] mem:mem-42e95411a811 DEPTH full [/FOCUS]",
+        "status": "ok",
+        "value_present": true
+      },
+      {
+        "citation_present": true,
+        "error": null,
+        "focus_refs": [],
+        "hop": 1,
+        "passed": true,
+        "prompt_tokens_actual": 287,
+        "prompt_tokens_estimate": 184,
+        "reply": "The exact pin value for Dovetail is **456**, recorded by **EP:3**.\n\nCitation: `EP:3`",
+        "status": "ok",
+        "value_present": true
+      }
+    ],
+    "hops_used": 2,
+    "marker": "EP:3",
+    "max_hops": 4,
+    "mind": "percept-only-20270109-1798870688",
+    "model_fingerprint": {
+      "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+      "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+      "grammar_mode": "plain",
+      "grammar_sha256": null,
+      "lane": "c1",
+      "local_artifacts": {
+        "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+        "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+        "note": "local hashes are not served identity unless confirmed above"
+      },
+      "reason": "plain lane: grammar not sent",
+      "served_checked": true,
+      "served_ok": true
+    },
+    "passed": true,
+    "seed": 20270109,
+    "target": "Dovetail",
+    "value": "456",
+    "verdict": "kept",
+    "wall_s": 4.94
+  }
+}

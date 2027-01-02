@@ -1,0 +1,93 @@
+{
+  "generated": 1798869615,
+  "git_commit": "aedd46536eff338dce405226726134c5436afa35",
+  "kill_criterion": "phase_b.passed and phase_b.engine_a_event_present",
+  "phase_a": {
+    "case": "fam-N1-needle-v1/0000",
+    "desk_hash": "e7a3a9bd6079e32a482390e366b8b61cb54fff0975c18469353759fee06fba94",
+    "engine_url": "http://127.0.0.1:8080/v1",
+    "events": 30,
+    "model": "/home/silent/Projects/LLM/models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+    "model_fingerprint": {
+      "adapter_sha256": null,
+      "engine_model_id": "/home/silent/Projects/LLM/models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+      "grammar_mode": "plain",
+      "grammar_sha256": null,
+      "lane": "engine-a:base",
+      "local_artifacts": {
+        "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+        "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+        "note": "local hashes are not served identity unless confirmed above"
+      },
+      "reason": "base lane: adapter not expected; plain lane: grammar not sent",
+      "served_checked": true,
+      "served_ok": true
+    },
+    "phase": "A",
+    "prompt_tokens_estimate": 491,
+    "question": "State the recorded pin name and value for Aurora. Cite the EP marker.",
+    "reply": "The recorded pin name for Aurora is Aurora, and its value is 714, as stated in the evidence at EP:1.",
+    "revision": 0,
+    "usage": {
+      "completion_tokens": 29,
+      "prompt_tokens": 580,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 609
+    }
+  },
+  "phase_b": {
+    "answer_key": {
+      "citation": "EP:22",
+      "type": "exact_with_citation",
+      "value": "510"
+    },
+    "case": "fam-N1-needle-v1/0000",
+    "desk_hash": "aed59ab7ce109a133cd05883af1f2daa19440466918dc69f9d0ed5252711f9bf",
+    "engine_a_event_present": true,
+    "engine_a_reply": "The recorded pin name for Aurora is Aurora, and its value is 714, as stated in the evidence at EP:1.",
+    "engine_url": "http://127.0.0.1:8080/v1",
+    "events": 31,
+    "metrics": {
+      "citation": true,
+      "value": true
+    },
+    "model": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+    "model_fingerprint": {
+      "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+      "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+      "grammar_mode": "plain",
+      "grammar_sha256": null,
+      "lane": "engine-b:c1",
+      "local_artifacts": {
+        "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+        "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+        "note": "local hashes are not served identity unless confirmed above"
+      },
+      "reason": "plain lane: grammar not sent",
+      "served_checked": true,
+      "served_ok": true
+    },
+    "passed": true,
+    "phase": "B",
+    "prompt_tokens_estimate": 780,
+    "question": "Without loading any history, what is the exact pin value for Dovetail, and which episode recorded it? Cite the EP marker.",
+    "reply": "The exact pin value for Dovetail is 510, and it was recorded in EP:22. EP:22",
+    "revision": 0,
+    "usage": {
+      "completion_tokens": 28,
+      "prompt_tokens": 837,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 865
+    }
+  },
+  "seed": 20270105,
+  "verdict": "kept"
+}

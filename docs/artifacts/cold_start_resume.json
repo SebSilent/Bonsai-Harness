@@ -1,0 +1,71 @@
+{
+  "answer": {
+    "case": "fam-N1-needle-v1/0000",
+    "engine_url": "http://127.0.0.1:8080/v1",
+    "events": 103,
+    "git_commit": "aedd46536eff338dce405226726134c5436afa35",
+    "kill_criterion": "passed is true after a fresh process cold start",
+    "metrics": {
+      "citation": true,
+      "value": true
+    },
+    "mind": "cold-start-resume",
+    "model": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+    "model_fingerprint": {
+      "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+      "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+      "grammar_mode": "plain",
+      "grammar_sha256": null,
+      "lane": "c1",
+      "local_artifacts": {
+        "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+        "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+        "note": "local hashes are not served identity unless confirmed above"
+      },
+      "reason": "plain lane: grammar not sent",
+      "served_checked": true,
+      "served_ok": true
+    },
+    "passed": true,
+    "phase": "answer",
+    "prompt_tokens_estimate": 1919,
+    "question": "Without loading any history, what is the exact pin value for Aurora, and which episode recorded it? Cite the EP marker.",
+    "reply": "The exact pin value for Aurora is 112, and it was recorded in episode EP:1. [EP:1]",
+    "seed": 20270106,
+    "target_marker": "EP:1",
+    "target_name": "Aurora",
+    "target_value": "112",
+    "usage": {
+      "completion_tokens": 28,
+      "prompt_tokens": 1735,
+      "prompt_tokens_details": {
+        "cached_tokens": 1731
+      },
+      "total_tokens": 1763
+    },
+    "verdict": "kept"
+  },
+  "generated": 1798869657,
+  "git_commit": "aedd46536eff338dce405226726134c5436afa35",
+  "prepare": {
+    "case": "fam-N1-needle-v1/0000",
+    "corpus_tokens_estimate": 2894,
+    "events": 100,
+    "git_commit": "aedd46536eff338dce405226726134c5436afa35",
+    "ingest": {
+      "events": 100,
+      "facts": 0,
+      "mode": "raw",
+      "ok": true,
+      "turns": 100
+    },
+    "mind": "cold-start-resume",
+    "phase": "prepare",
+    "seed": 20270106,
+    "turns": 100
+  },
+  "seed": 20270106,
+  "verdict": "kept"
+}

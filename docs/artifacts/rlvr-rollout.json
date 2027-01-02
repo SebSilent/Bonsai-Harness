@@ -1,0 +1,43 @@
+{
+  "generated": 1798871847,
+  "git_commit": "e0c290a3e214f8954ad7ecf54200ccb7150a48f7",
+  "groups": {
+    "N1": {
+      "group_size": 3,
+      "kept": 0,
+      "reward_mean": 0.5882,
+      "reward_std": 0.0038,
+      "success": 3
+    },
+    "N2": {
+      "group_size": 3,
+      "kept": 1,
+      "reward_mean": 0.5312,
+      "reward_std": 0.4231,
+      "success": 3
+    }
+  },
+  "lane": "c1",
+  "mode": "rollout-only",
+  "model_fingerprint": {
+    "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+    "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+    "grammar_mode": "plain",
+    "grammar_sha256": null,
+    "lane": "c1",
+    "local_artifacts": {
+      "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+      "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+      "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+      "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+      "note": "local hashes are not served identity unless confirmed above"
+    },
+    "reason": "plain lane: grammar not sent",
+    "served_checked": true,
+    "served_ok": true
+  },
+  "seed": 20270112,
+  "training_hardware": "insufficient for bf16 LoRA on 27B model",
+  "training_run": false,
+  "verdict": "kept"
+}

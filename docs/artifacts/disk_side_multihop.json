@@ -1,0 +1,510 @@
+{
+  "budget": 1024,
+  "generated": 1798872490,
+  "git_commit": "806d27cdfb552e68b90298c819965c32540cc86f",
+  "lane": "c1",
+  "model_fingerprint": {
+    "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+    "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+    "grammar_mode": "plain",
+    "grammar_sha256": null,
+    "lane": "c1",
+    "local_artifacts": {
+      "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+      "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+      "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+      "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+      "note": "local hashes are not served identity unless confirmed above"
+    },
+    "reason": "plain lane: grammar not sent",
+    "served_checked": true,
+    "served_ok": true
+  },
+  "rows": [
+    {
+      "arm": "disk_resolved",
+      "budget": 1024,
+      "completion_tokens_actual": 62,
+      "error": null,
+      "ingest": "pre-distilled",
+      "metrics": {
+        "citation": true,
+        "value": false
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": false,
+      "prompt_tokens_actual": 186,
+      "prompt_tokens_estimate": 141,
+      "reply": "The terminal stage's security code is **?**.\n\nCitations: EP:3, EP:0, EP:1, EP:2, EP:3, EP:0, EP:1, EP:2, EP:3, EP:0, EP:1, EP:2",
+      "request_messages": [
+        {
+          "content": "Answer from the disk-resolved evidence only. Give the exact terminal code and cite every EP marker supplied.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used.\n\nDisk answer:\nFollowing the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used \u2192 ? | citations: EP:3, EP:0, EP:1, EP:2, EP:3, EP:0, EP:1, EP:2\n\nCitations:\nEP:3, EP:0, EP:1, EP:2, EP:3, EP:0, EP:1, EP:2, EP:3, EP:0, EP:1, EP:2",
+          "role": "user"
+        }
+      ],
+      "search": {
+        "confidence": 0.0,
+        "evidence": [
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-20a8b5823d33",
+            "score": 6.1,
+            "src": "EP:3",
+            "text": "handoff.delta is terminal code denim"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-fbc873f96129",
+            "score": 6.1,
+            "src": "EP:0",
+            "text": "handoff.alpha is routes to beta; code amber"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-17c3fb13ed39",
+            "score": 4.9,
+            "src": "EP:1",
+            "text": "handoff.beta is passes to gamma; code basil"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-e8fac92d45f9",
+            "score": 4.9,
+            "src": "EP:2",
+            "text": "handoff.gamma is passes to delta; code copper"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-20a8b5823d33",
+            "score": 6.1,
+            "src": "EP:3",
+            "text": "handoff.delta is terminal code denim"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-fbc873f96129",
+            "score": 6.1,
+            "src": "EP:0",
+            "text": "handoff.alpha is routes to beta; code amber"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-17c3fb13ed39",
+            "score": 4.9,
+            "src": "EP:1",
+            "text": "handoff.beta is passes to gamma; code basil"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-e8fac92d45f9",
+            "score": 4.9,
+            "src": "EP:2",
+            "text": "handoff.gamma is passes to delta; code copper"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-20a8b5823d33",
+            "score": 6.1,
+            "src": "EP:3",
+            "text": "handoff.delta is terminal code denim"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-fbc873f96129",
+            "score": 6.1,
+            "src": "EP:0",
+            "text": "handoff.alpha is routes to beta; code amber"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-17c3fb13ed39",
+            "score": 4.9,
+            "src": "EP:1",
+            "text": "handoff.beta is passes to gamma; code basil"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-e8fac92d45f9",
+            "score": 4.9,
+            "src": "EP:2",
+            "text": "handoff.gamma is passes to delta; code copper"
+          }
+        ],
+        "frontier": [
+          {
+            "depth": 1,
+            "kind": "expand",
+            "q": "hops via EP:0"
+          },
+          {
+            "depth": 1,
+            "kind": "expand",
+            "q": "hops via EP:1"
+          },
+          {
+            "depth": 1,
+            "kind": "expand",
+            "q": "hops via EP:2"
+          },
+          {
+            "depth": 0,
+            "kind": "query",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used"
+          }
+        ],
+        "next_query": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used",
+        "ok": true,
+        "partial": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used \u2192 ?",
+        "question": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used.",
+        "search_id": "srch-302ea172aba4",
+        "status": "budget-exhausted",
+        "steps": 12,
+        "stop": "frontier-empty or confidence >= 0.9",
+        "strategy": "auto",
+        "subquestions": [
+          "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used"
+        ],
+        "visited": [
+          "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+          "hops via EP:3",
+          "hops via EP:0",
+          "hops via EP:1",
+          "hops via EP:2",
+          "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+          "hops via EP:3",
+          "hops via EP:0",
+          "hops via EP:1",
+          "hops via EP:2",
+          "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+          "hops via EP:3"
+        ]
+      },
+      "seed": 20270113,
+      "status": "ok",
+      "task": "N2",
+      "wall_s": 3.1
+    },
+    {
+      "arm": "in_context_cot",
+      "budget": 1024,
+      "completion_tokens_actual": 113,
+      "error": null,
+      "ingest": "pre-distilled",
+      "metrics": {
+        "citation": true,
+        "value": true
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": true,
+      "prompt_tokens_actual": 131,
+      "prompt_tokens_estimate": 123,
+      "reply": "The hand-off chain starting at **alpha** proceeds as follows:\n\n1. **alpha** \u2192 routes to **beta** (EP:0)\n2. **beta** \u2192 passes to **gamma** (EP:1)\n3. **gamma** \u2192 passes to **delta** (EP:2)\n4. **delta** is the terminal stage (EP:3)\n\nThe terminal stage's security code is **denim**.\n\n**Cited episodes:** EP:0, EP:1, EP:2, EP:3",
+      "request_messages": [
+        {
+          "content": "Reason over the retrieved evidence step by step. Give the exact terminal code and cite every used EP marker.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used.\n\nEvidence:\n- EP:3: handoff.delta is terminal code denim\n- EP:0: handoff.alpha is routes to beta; code amber\n- EP:2: handoff.gamma is passes to delta; code copper\n- EP:1: handoff.beta is passes to gamma; code basil",
+          "role": "user"
+        }
+      ],
+      "search": null,
+      "seed": 20270113,
+      "status": "ok",
+      "task": "N2",
+      "wall_s": 4.0
+    },
+    {
+      "arm": "disk_resolved",
+      "budget": 1024,
+      "completion_tokens_actual": 49,
+      "error": null,
+      "ingest": "pre-distilled",
+      "metrics": {
+        "citation": false,
+        "value": false
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": false,
+      "prompt_tokens_actual": 222,
+      "prompt_tokens_estimate": 150,
+      "reply": "The terminal stage's security code is **?**.\n\nCitations: EP:60, EP:487, EP:365, EP:426, EP:243, EP:182",
+      "request_messages": [
+        {
+          "content": "Answer from the disk-resolved evidence only. Give the exact terminal code and cite every EP marker supplied.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used.\n\nDisk answer:\nFollowing the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used \u2192 ? | citations: EP:60, EP:487, EP:365, EP:426, EP:243, EP:182, EP:60, EP:487\n\nCitations:\nEP:60, EP:487, EP:365, EP:426, EP:243, EP:182, EP:60, EP:487, EP:365, EP:426, EP:243, EP:182",
+          "role": "user"
+        }
+      ],
+      "search": {
+        "confidence": 0.0,
+        "evidence": [
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-9040d4cf7060",
+            "score": 6.1,
+            "src": "EP:60",
+            "text": "handoff.alpha is routes to beta; code amber"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-cf5d0f22d8a0",
+            "score": 6.1,
+            "src": "EP:487",
+            "text": "handoff.theta is terminal code hazel"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-17f062526ec7",
+            "score": 4.9,
+            "src": "EP:365",
+            "text": "handoff.zeta is passes to eta; code fuchsia"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-3147cbbad749",
+            "score": 4.9,
+            "src": "EP:426",
+            "text": "handoff.eta is passes to theta; code garnet"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-48cc49e97216",
+            "score": 4.9,
+            "src": "EP:243",
+            "text": "handoff.delta is passes to epsilon; code denim"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-4d56f9607fab",
+            "score": 4.9,
+            "src": "EP:182",
+            "text": "handoff.gamma is passes to delta; code copper"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-9040d4cf7060",
+            "score": 6.1,
+            "src": "EP:60",
+            "text": "handoff.alpha is routes to beta; code amber"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-cf5d0f22d8a0",
+            "score": 6.1,
+            "src": "EP:487",
+            "text": "handoff.theta is terminal code hazel"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-17f062526ec7",
+            "score": 4.9,
+            "src": "EP:365",
+            "text": "handoff.zeta is passes to eta; code fuchsia"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-3147cbbad749",
+            "score": 4.9,
+            "src": "EP:426",
+            "text": "handoff.eta is passes to theta; code garnet"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-48cc49e97216",
+            "score": 4.9,
+            "src": "EP:243",
+            "text": "handoff.delta is passes to epsilon; code denim"
+          },
+          {
+            "kind": "lexical",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+            "ref": "mem:mem-4d56f9607fab",
+            "score": 4.9,
+            "src": "EP:182",
+            "text": "handoff.gamma is passes to delta; code copper"
+          }
+        ],
+        "frontier": [
+          {
+            "depth": 1,
+            "kind": "expand",
+            "q": "hops via EP:243"
+          },
+          {
+            "depth": 1,
+            "kind": "expand",
+            "q": "hops via EP:182"
+          },
+          {
+            "depth": 0,
+            "kind": "query",
+            "q": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used"
+          }
+        ],
+        "next_query": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used",
+        "ok": true,
+        "partial": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used \u2192 ?",
+        "question": "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used.",
+        "search_id": "srch-711e4868a712",
+        "status": "budget-exhausted",
+        "steps": 12,
+        "stop": "frontier-empty or confidence >= 0.9",
+        "strategy": "auto",
+        "subquestions": [
+          "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used"
+        ],
+        "visited": [
+          "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+          "hops via EP:60",
+          "hops via EP:487",
+          "hops via EP:365",
+          "hops via EP:426",
+          "hops via EP:243",
+          "hops via EP:182",
+          "Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you ",
+          "hops via EP:60",
+          "hops via EP:487",
+          "hops via EP:365",
+          "hops via EP:426"
+        ]
+      },
+      "seed": 20270113,
+      "status": "ok",
+      "task": "N9",
+      "wall_s": 6.4
+    },
+    {
+      "arm": "in_context_cot",
+      "budget": 1024,
+      "completion_tokens_actual": 215,
+      "error": null,
+      "ingest": "pre-distilled",
+      "metrics": {
+        "citation": true,
+        "value": true
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": true,
+      "prompt_tokens_actual": 216,
+      "prompt_tokens_estimate": 180,
+      "reply": "The hand-off chain starting at **alpha** proceeds as follows:\n\n1. **alpha** \u2192 beta (EP:60)\n2. **beta** \u2192 gamma (EP:121)\n3. **gamma** \u2192 delta (EP:182)\n4. **delta** \u2192 epsilon (EP:243)\n5. **epsilon** \u2192 zeta (EP:304)\n6. **zeta** \u2192 eta (EP:365)\n7. **eta** \u2192 theta (EP:426)\n8. **theta** is terminal (EP:487)\n\nThe terminal stage is **theta**, and its security code is **hazel**.\n\n**Cited episodes:** EP:60, EP:121, EP:182, EP:243, EP:304, EP:365, EP:426, EP:487\n\n**Terminal stage's security code: hazel**",
+      "request_messages": [
+        {
+          "content": "Reason over the retrieved evidence step by step. Give the exact terminal code and cite every used EP marker.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used.\n\nEvidence:\n- EP:487: handoff.theta is terminal code hazel\n- EP:60: handoff.alpha is routes to beta; code amber\n- EP:426: handoff.eta is passes to theta; code garnet\n- EP:365: handoff.zeta is passes to eta; code fuchsia\n- EP:304: handoff.epsilon is passes to zeta; code ember\n- EP:243: handoff.delta is passes to epsilon; code denim\n- EP:182: handoff.gamma is passes to delta; code copper\n- EP:121: handoff.beta is passes to gamma; code basil",
+          "role": "user"
+        }
+      ],
+      "search": null,
+      "seed": 20270113,
+      "status": "ok",
+      "task": "N9",
+      "wall_s": 13.98
+    }
+  ],
+  "seed": 20270113,
+  "summary": {
+    "disk_resolved_success": "0/2",
+    "in_context_cot_success": "2/2",
+    "verdict": "killed"
+  }
+}

@@ -16,7 +16,25 @@ Bonsai 通过编译 SQL/`.mind` 分块、检索、摘要，以及证据优先的
 
 发布站点：[https://sebsilent.dev/Bonsai-Harness/](https://sebsilent.dev/Bonsai-Harness/)
 
-另见 [`docs/ARTIFICIAL_CONTEXT.md`](docs/ARTIFICIAL_CONTEXT.md) 与
+实测判定：
+
+- crash-resume chaos：**100/100 kept**
+- 跨模型迁移：**kept**
+- 从 `.mind` 冷启动：**kept**
+- 大提示原始人工上下文：**kept**
+- 原始 N 系列在线：**2/10**，作为能力主张判为 killed
+- 确定性预蒸馏 oracle：**10/10 kept**
+- 上下文曲线平坦成本主张：**wounded**
+- 上下文下限：**killed**
+- 仅感知模式：**kept**
+- 磁盘侧多跳：**killed**
+- 自组织状态：**kept**
+- 电报式状态：**killed**
+- 本地 RL 训练：**flagged unavailable；rollout-only**
+
+另见 [`docs/REPORT.md`](docs/REPORT.md)、[`docs/DEMO.md`](docs/DEMO.md)、
+[`docs/research-results.json`](docs/research-results.json)、
+[`docs/ARTIFICIAL_CONTEXT.md`](docs/ARTIFICIAL_CONTEXT.md) 与
 [`docs/artificial-context-results.json`](docs/artificial-context-results.json)。
 
 ## 当前协作状态

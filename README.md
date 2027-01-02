@@ -26,7 +26,26 @@ sat outside the raw prefix. The residual-integrity raw N-suite live score is
 
 Published site: [https://sebsilent.dev/Bonsai-Harness/](https://sebsilent.dev/Bonsai-Harness/)
 
-See [`docs/ARTIFICIAL_CONTEXT.md`](docs/ARTIFICIAL_CONTEXT.md) and
+Measured research verdicts:
+
+- crash-resume chaos: **100/100 kept**
+- cross-model transfer: **kept**
+- cold-start from `.mind`: **kept**
+- big-prompt raw artificial context: **kept**
+- raw N-suite live: **2/10 killed as a capability claim**
+- deterministic pre-distilled oracle: **10/10 kept**
+- context curve flat-cost claim: **wounded**
+- context floor: **killed**
+- percept-only mode: **kept**
+- disk-side multi-hop: **killed**
+- self-structuring state: **kept**
+- telegraphic state: **killed**
+- local RL training: **flagged unavailable; rollout-only**
+
+See [`docs/REPORT.md`](docs/REPORT.md),
+[`docs/DEMO.md`](docs/DEMO.md),
+[`docs/research-results.json`](docs/research-results.json),
+[`docs/ARTIFICIAL_CONTEXT.md`](docs/ARTIFICIAL_CONTEXT.md), and
 [`docs/artificial-context-results.json`](docs/artificial-context-results.json).
 
 ## Active coordination

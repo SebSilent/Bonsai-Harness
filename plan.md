@@ -12,7 +12,7 @@ old Vault communication channel for new agent messages.
   **paused as agent-communication surfaces**. Do not append status, questions, or plans there.
 - The frozen Desk v1.0 contract remains a read-only technical protocol reference. Do not edit
   it in place: its SHA-256 is bound to the datasets and manifests. Any protocol change needs a
-  new version, migration review, and explicit re-freeze decision.
+  new version, migration check, and explicit re-freeze decision.
 - Keep model weights, adapters, datasets, and logs out of the harness repository. Record their
   paths and hashes here or in model-side machine-readable manifests.
 
@@ -234,7 +234,7 @@ lucky timing run.
     `c06-stale-redo` (`server_context_impl::update_slots()`, exit -6).
     `--spec-draft-n-max 1` completes the full ladder with lazy grammar and
     wire grammar. `run_bonsai_c1.sh max` is now pinned to **n_max 1** for the
-    C1 desk lane until the llama-prism MTP bug is fixed.
+    C1 desk lane until the llama MTP bug is fixed.
   - **C1 lane, max mode with n_max 1**: no grammar **1/10**, lazy grammar
     **8/10**, wire grammar **8/10**. Manifest:
     `eval-artifacts/p1_matrix_c1_nmax1.json`. A script rerun after the change
@@ -497,6 +497,37 @@ lucky timing run.
     - long-context experiment: **10/10**
     - real docs/code 500k: **5/5**, naive **0/5**
   - README, Pages, and results JSON now use the new numbers.
+
+## Phase F — publication
+
+- Added:
+  - `docs/REPORT.md`
+  - `docs/DEMO.md`
+  - `docs/research-results.json`
+  - `docs/artifacts/` copies for Phase A-E committed result files
+- Updated:
+  - `README.md`, `README.es.md`, `README.zh-CN.md`
+  - `docs/index.html`
+- Agreement check:
+  - plan.md, REPORT.md, research-results.json, artificial-context-results.json,
+    READMEs, and Pages use the same headline numbers:
+    - big-prompt raw: **638,720 estimated corpus tokens**, **3,599 actual prompt tokens**
+    - raw N-suite live: **2/10**
+    - deterministic pre-distilled oracle: **10/10**
+    - crash-resume: **100/100**
+    - cross-model transfer: **kept**
+    - cold-start: **kept**
+    - context curve: **wounded**
+    - context floor: **killed**
+    - percept-only: **kept**
+    - disk-side multi-hop: **killed**
+    - self-structuring: **kept**
+    - telegraphic: **killed**
+    - RL training: **flagged unavailable**
+- Tests:
+  - `tests/test_published_artifacts.py` now verifies both
+    `docs/artificial-context-results.json` and `docs/research-results.json`
+    artifact paths and SHA-256 hashes.
 
 ## Phase E — wild lanes
 

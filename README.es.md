@@ -14,7 +14,25 @@ Resultado de estrés publicado: un corpus real de docs/código de repositorio de
 
 Sitio publicado: [https://sebsilent.dev/Bonsai-Harness/](https://sebsilent.dev/Bonsai-Harness/)
 
-Ver [`docs/ARTIFICIAL_CONTEXT.md`](docs/ARTIFICIAL_CONTEXT.md) y
+Veredictos medidos:
+
+- crash-resume chaos: **100/100 kept**
+- transferencia entre modelos: **kept**
+- arranque frío desde `.mind`: **kept**
+- contexto artificial crudo de prompt grande: **kept**
+- serie N cruda en vivo: **2/10**, matada como afirmación de capacidad
+- oráculo determinista predestilado: **10/10 kept**
+- afirmación de costo plano de la curva: **wounded**
+- piso de contexto: **killed**
+- modo solo-percepto: **kept**
+- multi-salto en disco: **killed**
+- estado autoestructurante: **kept**
+- estado telegráfico: **killed**
+- entrenamiento RL local: **flagged unavailable; rollout-only**
+
+Ver [`docs/REPORT.md`](docs/REPORT.md), [`docs/DEMO.md`](docs/DEMO.md),
+[`docs/research-results.json`](docs/research-results.json),
+[`docs/ARTIFICIAL_CONTEXT.md`](docs/ARTIFICIAL_CONTEXT.md) y
 [`docs/artificial-context-results.json`](docs/artificial-context-results.json).
 
 ## Coordinación activa

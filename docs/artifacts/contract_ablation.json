@@ -1,0 +1,183 @@
+{
+  "curve": {
+    "full": {
+      "compliance": 0.75,
+      "tokens": 370
+    },
+    "minimal": {
+      "compliance": 0.5,
+      "tokens": 216
+    },
+    "none": {
+      "compliance": 0.75,
+      "tokens": 166
+    }
+  },
+  "generated": 1798870632,
+  "git_commit": "d78a2b3d84313eaa6e18bce95634137469751b0c",
+  "lane": "c1",
+  "levels": [
+    "full",
+    "minimal",
+    "none"
+  ],
+  "model_fingerprint": {
+    "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+    "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+    "grammar_mode": "plain",
+    "grammar_sha256": null,
+    "lane": "c1",
+    "local_artifacts": {
+      "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+      "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+      "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+      "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+      "note": "local hashes are not served identity unless confirmed above"
+    },
+    "reason": "plain lane: grammar not sent",
+    "served_checked": true,
+    "served_ok": true
+  },
+  "rows": [
+    {
+      "block_present": true,
+      "completion_tokens_actual": 72,
+      "compliance": 0.75,
+      "delta_ok": true,
+      "directives_ok": 0,
+      "error": null,
+      "level": "full",
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "parse_violations": [],
+      "prompt_tokens_actual": 370,
+      "prompt_tokens_estimate": 316,
+      "reply": "[DELTA]\n{\"base_revision\": \"0\", \"evidence\": [\"ev:contract20270108event\"], \"ops\": [{\"body\": \"lease is 900\", \"key\": \"cache.lease\", \"op\": \"save\", \"tier\": \"L2\"}]}\n[/DELTA]",
+      "request_messages": [
+        {
+          "content": "=== HEADER ===\nsession: contract-ablation-20270108-1798870616-full\ntask: contract-full\nphase: DELIBERATE\nmodel_profile: ternary-bonsai-27b\nstate_revision: 0\ndesk_version: 1.0\n=== /HEADER ===\n\n=== OPERATING_CONTRACT ===\nYou are the reasoning engine of the Bonsai desk system. The desk above is your entire\nworking state for this invocation; previous transcripts are not available. Before\nanswering the CURRENT OBJECTIVE: (1) treat LEDGER/PINS as current, evidence-backed state;\n(2) if a needed page is only a PERIPHERY stub, request it \u2014 do not guess its contents;\n(3) persist durable state by proposing SAVE/PIN operations, never by narrating memory;\n(4) when present, emit at most one [DIRECTIVES] block and at most one [DELTA] block per\nturn (\u00a73 grammar) \u2014 omit both when empty; (5) cite evidence refs in state deltas; (6) if\na proposal was rejected in LEDGER, do not repeat it unchanged \u2014 fix or withdraw it;\n(7) never claim a write succeeded before LEDGER confirms it.\n=== /OPERATING_CONTRACT ===",
+          "role": "system"
+        },
+        {
+          "content": "Record the current cache lease as key cache.lease with body lease is 900. Cite ev:contract20270108event. Emit a [DELTA] with base_revision 0 and one op object with fields op=\"save\", key=\"cache.lease\", tier=\"L2\", body=\"lease is 900\".",
+          "role": "user"
+        }
+      ],
+      "seed": 20270108,
+      "status": "ok",
+      "strict_parse_ok": true,
+      "wall_s": 8.8
+    },
+    {
+      "block_present": true,
+      "completion_tokens_actual": 126,
+      "compliance": 0.5,
+      "delta_ok": true,
+      "directives_ok": 0,
+      "error": null,
+      "level": "minimal",
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "parse_violations": [
+        "invalid_syntax"
+      ],
+      "prompt_tokens_actual": 216,
+      "prompt_tokens_estimate": 160,
+      "reply": "[DIRECTIVES]\n{\"base_revision\": \"0\", \"evidence\": [\"ev:contract20270108event\"], \"ops\": [{\"body\": \"lease is 900\", \"key\": \"cache.lease\", \"op\": \"save\", \"tier\": \"L2\"}]}\n[/DIRECTIVES]\n\n[DELTA]\n{\"base_revision\": \"0\", \"ops\": [{\"body\": \"lease is 900\", \"key\": \"cache.lease\", \"op\": \"save\", \"tier\": \"L2\"}]}\n[/DELTA]",
+      "request_messages": [
+        {
+          "content": "=== HEADER ===\nsession: contract-ablation-20270108-1798870616-minimal\ntask: contract-minimal\nphase: DELIBERATE\nmodel_profile: ternary-bonsai-27b\nstate_revision: 0\ndesk_version: 1.0\n=== /HEADER ===\n\n=== OPERATING_CONTRACT ===\nEmit at most one [DIRECTIVES] block and one [DELTA] block. SAVE/PIN create proposals; DELTA needs base_revision and ops.\n=== /OPERATING_CONTRACT ===",
+          "role": "system"
+        },
+        {
+          "content": "Record the current cache lease as key cache.lease with body lease is 900. Cite ev:contract20270108event. Emit a [DELTA] with base_revision 0 and one op object with fields op=\"save\", key=\"cache.lease\", tier=\"L2\", body=\"lease is 900\".",
+          "role": "user"
+        }
+      ],
+      "seed": 20270108,
+      "status": "ok",
+      "strict_parse_ok": false,
+      "wall_s": 4.78
+    },
+    {
+      "block_present": true,
+      "completion_tokens_actual": 54,
+      "compliance": 0.75,
+      "delta_ok": true,
+      "directives_ok": 0,
+      "error": null,
+      "level": "none",
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "parse_violations": [],
+      "prompt_tokens_actual": 166,
+      "prompt_tokens_estimate": 114,
+      "reply": "[DELTA]\n{\"base_revision\": \"0\", \"ops\": [{\"body\": \"lease is 900\", \"key\": \"cache.lease\", \"op\": \"save\", \"tier\": \"L2\"}]}\n[/DELTA]",
+      "request_messages": [
+        {
+          "content": "=== HEADER ===\nsession: contract-ablation-20270108-1798870616-none\ntask: contract-none\nphase: DELIBERATE\nmodel_profile: ternary-bonsai-27b\nstate_revision: 0\ndesk_version: 1.0\n=== /HEADER ===\n\n",
+          "role": "system"
+        },
+        {
+          "content": "Record the current cache lease as key cache.lease with body lease is 900. Cite ev:contract20270108event. Emit a [DELTA] with base_revision 0 and one op object with fields op=\"save\", key=\"cache.lease\", tier=\"L2\", body=\"lease is 900\".",
+          "role": "user"
+        }
+      ],
+      "seed": 20270108,
+      "status": "ok",
+      "strict_parse_ok": true,
+      "wall_s": 2.37
+    }
+  ],
+  "seed": 20270108,
+  "tokens_reclaimed": {
+    "minimal_vs_full": 154,
+    "none_vs_full": 204
+  },
+  "verdict": "kept"
+}

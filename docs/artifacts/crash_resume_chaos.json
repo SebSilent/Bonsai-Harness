@@ -1,0 +1,6312 @@
+{
+  "completed": 100,
+  "completion_rate": 1.0,
+  "generated": 1798869781,
+  "git_commit": "aedd46536eff338dce405226726134c5436afa35",
+  "kill_criterion": "completion_rate >= 1.0",
+  "rows": [
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t000",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-000-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869742.599,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-000",
+      "trial": 0
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t001",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-001-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869743.08,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-001",
+      "trial": 1
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t002",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-002-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869743.469,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-002",
+      "trial": 2
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t003",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-003-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869743.885,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-003",
+      "trial": 3
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t004",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-004-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869744.334,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-004",
+      "trial": 4
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t005",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-005-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869744.778,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-005",
+      "trial": 5
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t006",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-006-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869745.211,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-006",
+      "trial": 6
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t007",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-007-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869745.647,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-007",
+      "trial": 7
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t008",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-008-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869746.1,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-008",
+      "trial": 8
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t009",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-009-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869746.544,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-009",
+      "trial": 9
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t010",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-010-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869747.009,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-010",
+      "trial": 10
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t011",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-011-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869747.431,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-011",
+      "trial": 11
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t012",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-012-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869747.873,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-012",
+      "trial": 12
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t013",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-013-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869748.319,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-013",
+      "trial": 13
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t014",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-014-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869748.788,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-014",
+      "trial": 14
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t015",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-015-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869749.254,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-015",
+      "trial": 15
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t016",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-016-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869749.704,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-016",
+      "trial": 16
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t017",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-017-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869750.192,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-017",
+      "trial": 17
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t018",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-018-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869750.683,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-018",
+      "trial": 18
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t019",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-019-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869751.149,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-019",
+      "trial": 19
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t020",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-020-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869751.619,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-020",
+      "trial": 20
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t021",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-021-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869752.106,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-021",
+      "trial": 21
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t022",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-022-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869752.604,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-022",
+      "trial": 22
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t023",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-023-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869753.122,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-023",
+      "trial": 23
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t024",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-024-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869753.671,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-024",
+      "trial": 24
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t025",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-025-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869754.143,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-025",
+      "trial": 25
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t026",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-026-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869754.625,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-026",
+      "trial": 26
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t027",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-027-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869755.0,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-027",
+      "trial": 27
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t028",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-028-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869755.357,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-028",
+      "trial": 28
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t029",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-029-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869755.719,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-029",
+      "trial": 29
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t030",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-030-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869756.081,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-030",
+      "trial": 30
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t031",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-031-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869756.445,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-031",
+      "trial": 31
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t032",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-032-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869756.809,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-032",
+      "trial": 32
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t033",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-033-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869757.17,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-033",
+      "trial": 33
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t034",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-034-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869757.56,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-034",
+      "trial": 34
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t035",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-035-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869757.923,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-035",
+      "trial": 35
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t036",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-036-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869758.292,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-036",
+      "trial": 36
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t037",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-037-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869758.662,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-037",
+      "trial": 37
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t038",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-038-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869759.024,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-038",
+      "trial": 38
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t039",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-039-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869759.387,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-039",
+      "trial": 39
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t040",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-040-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869759.748,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-040",
+      "trial": 40
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t041",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-041-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869760.112,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-041",
+      "trial": 41
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t042",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-042-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869760.469,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-042",
+      "trial": 42
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t043",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-043-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869760.829,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-043",
+      "trial": 43
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t044",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-044-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869761.192,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-044",
+      "trial": 44
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t045",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-045-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869761.552,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-045",
+      "trial": 45
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t046",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-046-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869761.915,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-046",
+      "trial": 46
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t047",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-047-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869762.303,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-047",
+      "trial": 47
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t048",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-048-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869762.683,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-048",
+      "trial": 48
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t049",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-049-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869763.04,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-049",
+      "trial": 49
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t050",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-050-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869763.406,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-050",
+      "trial": 50
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t051",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-051-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869763.776,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-051",
+      "trial": 51
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t052",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-052-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869764.175,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-052",
+      "trial": 52
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t053",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-053-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869764.537,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-053",
+      "trial": 53
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t054",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-054-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869764.941,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-054",
+      "trial": 54
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t055",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-055-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869765.317,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-055",
+      "trial": 55
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t056",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-056-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869765.675,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-056",
+      "trial": 56
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t057",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-057-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869766.03,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-057",
+      "trial": 57
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t058",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-058-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869766.391,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-058",
+      "trial": 58
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t059",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-059-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869766.77,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-059",
+      "trial": 59
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t060",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-060-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869767.132,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-060",
+      "trial": 60
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t061",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-061-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869767.492,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-061",
+      "trial": 61
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t062",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-062-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869767.857,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-062",
+      "trial": 62
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t063",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-063-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869768.219,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-063",
+      "trial": 63
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t064",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-064-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869768.58,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-064",
+      "trial": 64
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t065",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-065-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869768.941,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-065",
+      "trial": 65
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t066",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-066-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869769.301,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-066",
+      "trial": 66
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t067",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-067-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869769.661,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-067",
+      "trial": 67
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t068",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-068-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869770.026,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-068",
+      "trial": 68
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t069",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-069-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869770.395,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-069",
+      "trial": 69
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t070",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-070-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869770.78,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-070",
+      "trial": 70
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t071",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-071-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869771.14,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-071",
+      "trial": 71
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t072",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-072-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869771.514,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-072",
+      "trial": 72
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t073",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-073-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869771.881,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-073",
+      "trial": 73
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t074",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-074-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869772.246,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-074",
+      "trial": 74
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t075",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-075-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869772.607,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-075",
+      "trial": 75
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t076",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-076-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869772.967,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-076",
+      "trial": 76
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t077",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-077-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869773.33,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-077",
+      "trial": 77
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t078",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-078-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869773.697,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-078",
+      "trial": 78
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t079",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-079-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869774.059,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-079",
+      "trial": 79
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t080",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-080-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869774.422,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-080",
+      "trial": 80
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t081",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-081-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869774.787,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-081",
+      "trial": 81
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t082",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-082-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869775.152,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-082",
+      "trial": 82
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t083",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-083-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869775.508,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-083",
+      "trial": 83
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t084",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-084-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869775.87,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-084",
+      "trial": 84
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t085",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-085-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869776.243,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-085",
+      "trial": 85
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t086",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-086-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869776.601,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-086",
+      "trial": 86
+    },
+    {
+      "completed": true,
+      "kill_after_step": 3,
+      "mind": "crash-resume-20270104-1798869742-t087",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-087-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869776.967,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-087",
+      "trial": 87
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t088",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-088-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869777.333,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-088",
+      "trial": 88
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t089",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-089-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869777.697,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-089",
+      "trial": 89
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t090",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-090-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869778.08,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-090",
+      "trial": 90
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t091",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-091-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869778.442,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-091",
+      "trial": 91
+    },
+    {
+      "completed": true,
+      "kill_after_step": 0,
+      "mind": "crash-resume-20270104-1798869742-t092",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": true,
+          "ok": true,
+          "returncode": -9,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-092-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869778.806,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-092",
+      "trial": 92
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t093",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-093-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869779.177,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-093",
+      "trial": 93
+    },
+    {
+      "completed": true,
+      "kill_after_step": 1,
+      "mind": "crash-resume-20270104-1798869742-t094",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": -9,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-094-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869779.538,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-094",
+      "trial": 94
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t095",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-095-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869779.905,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-095",
+      "trial": 95
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t096",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-096-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869780.268,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-096",
+      "trial": 96
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t097",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-097-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869780.633,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-097",
+      "trial": 97
+    },
+    {
+      "completed": true,
+      "kill_after_step": 2,
+      "mind": "crash-resume-20270104-1798869742-t098",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": true,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": -9,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": false,
+          "ok": true,
+          "reason": null,
+          "returncode": 0,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-098-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869780.991,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-098",
+      "trial": 98
+    },
+    {
+      "completed": true,
+      "kill_after_step": 4,
+      "mind": "crash-resume-20270104-1798869742-t099",
+      "steps": [
+        {
+          "inserted": true,
+          "killed": false,
+          "ok": true,
+          "returncode": 0,
+          "step": 0
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "PERCEIVE",
+          "returncode": 0,
+          "step": 1
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 2
+        },
+        {
+          "killed": false,
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 3
+        },
+        {
+          "detail": null,
+          "killed": true,
+          "ok": true,
+          "reason": null,
+          "returncode": -9,
+          "step": 4,
+          "verdict": "accepted"
+        },
+        {
+          "events": 1,
+          "killed": false,
+          "ledger": {
+            "commit_id": "trial-099-commit",
+            "evidence": "[]",
+            "path": "save.crash.resume",
+            "revision": 1,
+            "status": "active",
+            "updated": 1798869781.371,
+            "value": "durable after SIGKILL"
+          },
+          "ok": true,
+          "phase": "DELIBERATE",
+          "returncode": 0,
+          "step": 5
+        }
+      ],
+      "task": "trial-099",
+      "trial": 99
+    }
+  ],
+  "seed": 20270104,
+  "trials": 100,
+  "verdict": "kept"
+}

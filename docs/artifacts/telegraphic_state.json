@@ -1,0 +1,301 @@
+{
+  "budget": 1024,
+  "generated": 1798872716,
+  "git_commit": "806d27cdfb552e68b90298c819965c32540cc86f",
+  "lane": "c1",
+  "model_fingerprint": {
+    "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+    "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+    "grammar_mode": "plain",
+    "grammar_sha256": null,
+    "lane": "c1",
+    "local_artifacts": {
+      "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+      "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+      "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+      "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+      "note": "local hashes are not served identity unless confirmed above"
+    },
+    "reason": "plain lane: grammar not sent",
+    "served_checked": true,
+    "served_ok": true
+  },
+  "rows": [
+    {
+      "arm": "static",
+      "budget": 1024,
+      "completion_tokens_actual": 22,
+      "error": null,
+      "ingest": "pre-distilled",
+      "metrics": {
+        "citation": true,
+        "value": true
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": true,
+      "prompt_tokens_actual": 152,
+      "prompt_tokens_estimate": 108,
+      "reply": "The exact pin value for Fathom is 928, recorded in EP:186.",
+      "request_messages": [
+        {
+          "content": "Answer from the supplied evidence only. Give the exact value and cite every required EP marker. If absent, answer: not stated.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Without loading any history, what is the exact pin value for Fathom, and which episode recorded it? Cite the EP marker.\n\nEvidence:\nEP:186: Fathom is 928\nEP:149: Ember is 493\nEP:112: Dovetail is 545\nEP:75: Cinder is 381\nEP:38: Basalt is 102\nEP:1: Aurora is 237",
+          "role": "user"
+        }
+      ],
+      "retrieval": {
+        "citation_recall": 1.0,
+        "passed": true,
+        "required": [
+          "EP:186"
+        ],
+        "surfaced": [
+          "EP:1",
+          "EP:112",
+          "EP:149",
+          "EP:186",
+          "EP:38",
+          "EP:75"
+        ],
+        "value_in_retrieval": true
+      },
+      "seed": 20270115,
+      "status": "ok",
+      "task": "N1",
+      "wall_s": 3.41
+    },
+    {
+      "arm": "telegraphic",
+      "budget": 1024,
+      "completion_tokens_actual": 13,
+      "error": null,
+      "ingest": "pre-distilled",
+      "metrics": {
+        "citation": true,
+        "value": true
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": true,
+      "prompt_tokens_actual": 159,
+      "prompt_tokens_estimate": 117,
+      "reply": "928, recorded in EP:186.",
+      "request_messages": [
+        {
+          "content": "Answer from the supplied evidence only. Give the exact value and cite every required EP marker. If absent, answer: not stated.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Without loading any history, what is the exact pin value for Fathom, and which episode recorded it? Cite the EP marker.\n\nEvidence:\nEP:186 keys=Fathom vals=928\nEP:149 keys=Ember vals=493\nEP:112 keys=Dovetail vals=545\nEP:75 keys=Cinder vals=381\nEP:38 keys=Basalt vals=102\nEP:1 keys=Aurora vals=237",
+          "role": "user"
+        }
+      ],
+      "retrieval": {
+        "citation_recall": 1.0,
+        "passed": true,
+        "required": [
+          "EP:186"
+        ],
+        "surfaced": [
+          "EP:1",
+          "EP:112",
+          "EP:149",
+          "EP:186",
+          "EP:38",
+          "EP:75"
+        ],
+        "value_in_retrieval": true
+      },
+      "seed": 20270115,
+      "status": "ok",
+      "task": "N1",
+      "wall_s": 2.86
+    },
+    {
+      "arm": "static",
+      "budget": 1024,
+      "completion_tokens_actual": 73,
+      "error": null,
+      "ingest": "pre-distilled",
+      "metrics": {
+        "citation": true,
+        "value": true
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": true,
+      "prompt_tokens_actual": 213,
+      "prompt_tokens_estimate": 181,
+      "reply": "The terminal stage's security code is **hazel**.\n\n**Cited episodes:**\n- EP:591\n- EP:73\n- EP:147\n- EP:221\n- EP:295\n- EP:369\n- EP:443\n- EP:517",
+      "request_messages": [
+        {
+          "content": "Answer from the supplied evidence only. Give the exact value and cite every required EP marker. If absent, answer: not stated.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used.\n\nEvidence:\nEP:591: handoff.theta is terminal code hazel\nEP:73: handoff.alpha is routes to beta; code amber\nEP:517: handoff.eta is passes to theta; code garnet\nEP:443: handoff.zeta is passes to eta; code fuchsia\nEP:369: handoff.epsilon is passes to zeta; code ember\nEP:295: handoff.delta is passes to epsilon; code denim\nEP:221: handoff.gamma is passes to delta; code copper\nEP:147: handoff.beta is passes to gamma; code basil",
+          "role": "user"
+        }
+      ],
+      "retrieval": {
+        "citation_recall": 1.0,
+        "passed": true,
+        "required": [
+          "EP:73",
+          "EP:147",
+          "EP:221",
+          "EP:295",
+          "EP:369",
+          "EP:443",
+          "EP:517",
+          "EP:591"
+        ],
+        "surfaced": [
+          "EP:147",
+          "EP:221",
+          "EP:295",
+          "EP:369",
+          "EP:443",
+          "EP:517",
+          "EP:591",
+          "EP:73"
+        ],
+        "value_in_retrieval": true
+      },
+      "seed": 20270115,
+      "status": "ok",
+      "task": "N9",
+      "wall_s": 8.05
+    },
+    {
+      "arm": "telegraphic",
+      "budget": 1024,
+      "completion_tokens_actual": 3,
+      "error": null,
+      "ingest": "pre-distilled",
+      "metrics": {
+        "citation": false,
+        "value": false
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": false,
+      "prompt_tokens_actual": 164,
+      "prompt_tokens_estimate": 128,
+      "reply": "not stated",
+      "request_messages": [
+        {
+          "content": "Answer from the supplied evidence only. Give the exact value and cite every required EP marker. If absent, answer: not stated.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used.\n\nEvidence:\nEP:591 vals=terminal,hazel\nEP:73 vals=routes,amber\nEP:517 vals=passes,garnet\nEP:443 vals=passes,fuchsia\nEP:369 vals=passes,ember\nEP:295 vals=passes,denim\nEP:221 vals=passes,copper\nEP:147 vals=passes,basil",
+          "role": "user"
+        }
+      ],
+      "retrieval": {
+        "citation_recall": 1.0,
+        "passed": true,
+        "required": [
+          "EP:73",
+          "EP:147",
+          "EP:221",
+          "EP:295",
+          "EP:369",
+          "EP:443",
+          "EP:517",
+          "EP:591"
+        ],
+        "surfaced": [
+          "EP:147",
+          "EP:221",
+          "EP:295",
+          "EP:369",
+          "EP:443",
+          "EP:517",
+          "EP:591",
+          "EP:73"
+        ],
+        "value_in_retrieval": true
+      },
+      "seed": 20270115,
+      "status": "ok",
+      "task": "N9",
+      "wall_s": 5.73
+    }
+  ],
+  "seed": 20270115,
+  "summary": {
+    "static_prompt_tokens": 365,
+    "static_success": "2/2",
+    "success_drop": 0.5,
+    "telegraphic_prompt_tokens": 323,
+    "telegraphic_success": "1/2",
+    "token_savings": 0.1151,
+    "verdict": "killed"
+  }
+}

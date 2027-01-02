@@ -29,15 +29,16 @@ def _artifact_entries(node):
 
 class PublishedArtifactsTest(unittest.TestCase):
     def test_results_artifacts_exist_and_match_hashes(self):
-        results_path = ROOT / "docs" / "artificial-context-results.json"
-        self.assertTrue(results_path.is_file())
-        data = json.loads(results_path.read_text(encoding="utf-8"))
-        entries = list(_artifact_entries(data))
-        self.assertGreaterEqual(len(entries), 6)
-        for entry in entries:
-            path = ROOT / entry["path"]
-            self.assertTrue(path.is_file(), str(path))
-            self.assertEqual(_sha256(path), entry["sha256"], str(path))
+        for name in ("artificial-context-results.json", "research-results.json"):
+            results_path = ROOT / "docs" / name
+            self.assertTrue(results_path.is_file(), name)
+            data = json.loads(results_path.read_text(encoding="utf-8"))
+            entries = list(_artifact_entries(data))
+            self.assertGreaterEqual(len(entries), 6, name)
+            for entry in entries:
+                path = ROOT / entry["path"]
+                self.assertTrue(path.is_file(), str(path))
+                self.assertEqual(_sha256(path), entry["sha256"], str(path))
 
 
 if __name__ == "__main__":  # pragma: no cover

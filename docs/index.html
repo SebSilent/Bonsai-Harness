@@ -138,8 +138,10 @@ footer {
   <span class="brand">Bonsai Harness</span>
   <nav aria-label="Page links">
     <a href="https://github.com/SebSilent/Bonsai-Harness">source</a>
-    <a href="https://sebsilent.dev/work/bonsai-harness/">case study</a>
-    <a href="artificial-context-results.json">results JSON</a>
+    <a href="REPORT.md">report</a>
+    <a href="DEMO.md">reproduction</a>
+    <a href="research-results.json">research JSON</a>
+    <a href="artificial-context-results.json">context JSON</a>
   </nav>
 </header>
 
@@ -156,6 +158,33 @@ footer {
     <div class="fact-row"><dt>Artificial context</dt><dd>passed: C1 and base raw-ingest lanes answered the big needle correctly</dd></div>
     <div class="fact-row"><dt>Raw N-suite</dt><dd><strong>2/10</strong> model_only for C1 and base; pre-distilled deterministic oracle remains <strong>10/10</strong></dd></div>
   </dl>
+</section>
+
+<section>
+  <h2>Measured verdicts</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Claim</th>
+          <th scope="col">Verdict</th>
+          <th scope="col">Number</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Disk survives SIGKILL</td><td>kept</td><td>100/100 crash-resume trials</td></tr>
+        <tr><td>State transfers across models</td><td>kept</td><td>base to C1 passed, 837 prompt tokens</td></tr>
+        <tr><td>Cold start from `.mind`</td><td>kept</td><td>1,735 prompt tokens, 1,731 cached</td></tr>
+        <tr><td>Desk prompt cost is flat vs episode length</td><td>wounded</td><td>16384 desk grew 370% from 10 to 1000 turns</td></tr>
+        <tr><td>Context floor exists below 512 tokens</td><td>killed</td><td>no budget passed both N1 and N2</td></tr>
+        <tr><td>Percept-only retrieval converges</td><td>kept</td><td>2 hops</td></tr>
+        <tr><td>Disk-side multi-hop beats equal-budget CoT</td><td>killed</td><td>0/2 vs 2/2</td></tr>
+        <tr><td>Self-structuring improves state</td><td>kept</td><td>precision 0.0 to 0.0115, desk +2.1%</td></tr>
+        <tr><td>Telegraphic state saves 50% tokens</td><td>killed</td><td>11.51% savings, 50% success drop</td></tr>
+        <tr><td>Local RL training</td><td>flagged</td><td>rollout-only; 8 GiB VRAM insufficient for bf16 LoRA</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section>

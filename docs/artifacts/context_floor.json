@@ -1,0 +1,449 @@
+{
+  "budgets": [
+    512,
+    256,
+    128,
+    64
+  ],
+  "generated": 1798870512,
+  "git_commit": "d78a2b3d84313eaa6e18bce95634137469751b0c",
+  "lane": "c1",
+  "model_fingerprint": {
+    "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+    "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+    "grammar_mode": "plain",
+    "grammar_sha256": null,
+    "lane": "c1",
+    "local_artifacts": {
+      "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+      "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+      "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+      "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+      "note": "local hashes are not served identity unless confirmed above"
+    },
+    "reason": "plain lane: grammar not sent",
+    "served_checked": true,
+    "served_ok": true
+  },
+  "rows": [
+    {
+      "budget": 512,
+      "completion_tokens_actual": 3,
+      "error": null,
+      "ingest": "raw",
+      "metrics": {
+        "citation": false,
+        "value": false
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": false,
+      "prompt_tokens_actual": 359,
+      "prompt_tokens_estimate": 378,
+      "reply": "not stated",
+      "request_messages": [
+        {
+          "content": "Answer from the supplied evidence only. Give the exact value and cite every required EP marker. If absent, answer: not stated.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Without loading any history, what is the exact pin value for Ember, and which episode recorded it? Cite the EP marker.\n\nEvidence:\n- EP:54: chunk markers EP:54..EP:84; entities Ember; terms 557 balance budget buffer cache checked cursor digest ember index lease ledger log marker packet page pin pool probe queue record replica retry route; signals EP:54 [EP:54] marker marker timeout buffer cursor buffer timeout packet log cursor lease log pool pool lease index. | EP:55 [EP:55] the segment window status window ledger segment ledger window digest log timeout timeout index probe queue. | EP:56 [EP:56] status status tokens ledger budget signal ledger the timeout probe cursor thread storage log window replica. | EP:57 [EP:57] thread the marker index page buffer buffer log digest window index the service balance index budget. | EP:58 [EP:58] shard storage marker the window pool balance thread probe storage checked queue the the cache page. | EP:59 [EP:59] buffer the queue window route lease cache service budget index shard service pool buffer marker route. | EP:60 [EP:60] digest log queue cursor timeout status signal signal storage digest service buffer service marker log cache. | EP:61 [EP:61] timeout checked packet status segment timeout checked buffer buffer budget marker thread service budget ledger window. | EP:62 [EP:62",
+          "role": "user"
+        }
+      ],
+      "seed": 20270107,
+      "status": "ok",
+      "task": "N1",
+      "wall_s": 2.26
+    },
+    {
+      "budget": 512,
+      "completion_tokens_actual": 37,
+      "error": null,
+      "ingest": "raw",
+      "metrics": {
+        "citation": true,
+        "value": true
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": true,
+      "prompt_tokens_actual": 413,
+      "prompt_tokens_estimate": 379,
+      "reply": "The terminal stage's security code is **denim**.\n\nCited episodes: [EP:0], [EP:1], [EP:2], [EP:3]",
+      "request_messages": [
+        {
+          "content": "Answer from the supplied evidence only. Give the exact value and cite every required EP marker. If absent, answer: not stated.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used.\n\nEvidence:\n- EP:0: chunk markers EP:0..EP:11; entities Deployment Hand-off Unrelated; terms access alpha amber artifact basil beta build code copper delta denim deployment ember epsilon fuchsia gamma hand hands holds job note off output passes; signals EP:0 [EP:0] Deployment note: the build job 'alpha' routes its output to stage 'beta'; its access code is 'amber'. | EP:1 [EP:1] Hand-off record: stage 'beta' passes its artifact to stage 'gamma', access code 'basil'. | EP:2 [EP:2] Hand-off record: stage 'gamma' passes its artifact to stage 'delta', access code 'copper'. | EP:3 [EP:3] Hand-off record: stage 'delta' holds the terminal security code 'denim'. | EP:10 [EP:10] Unrelated pipeline: stage 'epsilon' hands to 'zeta', code 'ember'. | EP:11 [EP:11] Unrelated pipeline: stage 'epsilon' hands to 'zeta', code 'fuchsia'.; digest [EP:0] Deployment note: the build job 'alpha' routes its output to stage 'beta'; its access code is 'amber'. [EP:1] Hand-off record: stage 'beta' passes its artifact to stage 'gamma', access code 'basil'. [EP:2] Hand-off record: stage 'gamma' passes its artifact to stage 'delta', access code 'copper'. [EP:3] Hand-off record: stage 'delta' holds the terminal security code 'denim'",
+          "role": "user"
+        }
+      ],
+      "seed": 20270107,
+      "status": "ok",
+      "task": "N2",
+      "wall_s": 2.35
+    },
+    {
+      "budget": 256,
+      "completion_tokens_actual": 3,
+      "error": null,
+      "ingest": "raw",
+      "metrics": {
+        "citation": false,
+        "value": false
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": false,
+      "prompt_tokens_actual": 74,
+      "prompt_tokens_estimate": 75,
+      "reply": "not stated",
+      "request_messages": [
+        {
+          "content": "Answer from the supplied evidence only. Give the exact value and cite every required EP marker. If absent, answer: not stated.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Without loading any history, what is the exact pin value for Ember, and which episode recorded it? Cite the EP marker.\n\nEvidence:\n",
+          "role": "user"
+        }
+      ],
+      "seed": 20270107,
+      "status": "ok",
+      "task": "N1",
+      "wall_s": 1.36
+    },
+    {
+      "budget": 256,
+      "completion_tokens_actual": 3,
+      "error": null,
+      "ingest": "raw",
+      "metrics": {
+        "citation": false,
+        "value": false
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": false,
+      "prompt_tokens_actual": 75,
+      "prompt_tokens_estimate": 77,
+      "reply": "not stated",
+      "request_messages": [
+        {
+          "content": "Answer from the supplied evidence only. Give the exact value and cite every required EP marker. If absent, answer: not stated.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used.\n\nEvidence:\n",
+          "role": "user"
+        }
+      ],
+      "seed": 20270107,
+      "status": "ok",
+      "task": "N2",
+      "wall_s": 0.62
+    },
+    {
+      "budget": 128,
+      "completion_tokens_actual": 3,
+      "error": null,
+      "ingest": "raw",
+      "metrics": {
+        "citation": false,
+        "value": false
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": false,
+      "prompt_tokens_actual": 74,
+      "prompt_tokens_estimate": 75,
+      "reply": "not stated",
+      "request_messages": [
+        {
+          "content": "Answer from the supplied evidence only. Give the exact value and cite every required EP marker. If absent, answer: not stated.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Without loading any history, what is the exact pin value for Ember, and which episode recorded it? Cite the EP marker.\n\nEvidence:\n",
+          "role": "user"
+        }
+      ],
+      "seed": 20270107,
+      "status": "ok",
+      "task": "N1",
+      "wall_s": 1.14
+    },
+    {
+      "budget": 128,
+      "completion_tokens_actual": 3,
+      "error": null,
+      "ingest": "raw",
+      "metrics": {
+        "citation": false,
+        "value": false
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": false,
+      "prompt_tokens_actual": 75,
+      "prompt_tokens_estimate": 77,
+      "reply": "not stated",
+      "request_messages": [
+        {
+          "content": "Answer from the supplied evidence only. Give the exact value and cite every required EP marker. If absent, answer: not stated.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used.\n\nEvidence:\n",
+          "role": "user"
+        }
+      ],
+      "seed": 20270107,
+      "status": "ok",
+      "task": "N2",
+      "wall_s": 0.46
+    },
+    {
+      "budget": 64,
+      "completion_tokens_actual": 3,
+      "error": null,
+      "ingest": "raw",
+      "metrics": {
+        "citation": false,
+        "value": false
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": false,
+      "prompt_tokens_actual": 74,
+      "prompt_tokens_estimate": 75,
+      "reply": "not stated",
+      "request_messages": [
+        {
+          "content": "Answer from the supplied evidence only. Give the exact value and cite every required EP marker. If absent, answer: not stated.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Without loading any history, what is the exact pin value for Ember, and which episode recorded it? Cite the EP marker.\n\nEvidence:\n",
+          "role": "user"
+        }
+      ],
+      "seed": 20270107,
+      "status": "ok",
+      "task": "N1",
+      "wall_s": 1.13
+    },
+    {
+      "budget": 64,
+      "completion_tokens_actual": 3,
+      "error": null,
+      "ingest": "raw",
+      "metrics": {
+        "citation": false,
+        "value": false
+      },
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "passed": false,
+      "prompt_tokens_actual": 75,
+      "prompt_tokens_estimate": 77,
+      "reply": "not stated",
+      "request_messages": [
+        {
+          "content": "Answer from the supplied evidence only. Give the exact value and cite every required EP marker. If absent, answer: not stated.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used.\n\nEvidence:\n",
+          "role": "user"
+        }
+      ],
+      "seed": 20270107,
+      "status": "ok",
+      "task": "N2",
+      "wall_s": 0.44
+    }
+  ],
+  "seed": 20270107,
+  "summary": {
+    "by_budget": {
+      "128": {
+        "passed": 0,
+        "prompt_tokens_actual": {
+          "N1": 74,
+          "N2": 75
+        },
+        "tasks": {
+          "N1": false,
+          "N2": false
+        },
+        "total": 2
+      },
+      "256": {
+        "passed": 0,
+        "prompt_tokens_actual": {
+          "N1": 74,
+          "N2": 75
+        },
+        "tasks": {
+          "N1": false,
+          "N2": false
+        },
+        "total": 2
+      },
+      "512": {
+        "passed": 1,
+        "prompt_tokens_actual": {
+          "N1": 359,
+          "N2": 413
+        },
+        "tasks": {
+          "N1": false,
+          "N2": true
+        },
+        "total": 2
+      },
+      "64": {
+        "passed": 0,
+        "prompt_tokens_actual": {
+          "N1": 74,
+          "N2": 75
+        },
+        "tasks": {
+          "N1": false,
+          "N2": false
+        },
+        "total": 2
+      }
+    },
+    "floor": null,
+    "verdict": "killed"
+  },
+  "tasks": [
+    "N1",
+    "N2"
+  ]
+}
