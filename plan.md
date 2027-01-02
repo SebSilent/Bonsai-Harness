@@ -498,6 +498,51 @@ lucky timing run.
     - real docs/code 500k: **5/5**, naive **0/5**
   - README, Pages, and results JSON now use the new numbers.
 
+## Phase B — disk-is-state proofs
+
+- B1 crash-resume chaos:
+  - Script: `scripts/crash_resume_chaos.py`
+  - Protocol: a worker advances a six-step scripted task; the parent sends
+    SIGKILL after one randomly chosen step boundary; a fresh worker resumes from
+    `.mind` only.
+  - Frozen seed: `20270104`.
+  - Trials: 100.
+  - Kill criterion: completion rate must be 1.0.
+  - Result: **100/100 completed**, completion rate **1.0**, verdict **kept**.
+  - Artifact: `eval-artifacts/crash_resume_chaos.json`.
+- B2 cross-model transfer:
+  - Script: `scripts/cross_model_transfer.py`
+  - Protocol: phase A runs on base plain, records its reply into `.mind`; phase
+    B stops that engine, starts C1 plain, compiles a new request from the same
+    `.mind`, answers the heldout N1 question, and grades model_only.
+  - Frozen seed: `20270105`.
+  - Kill criterion: phase B passes and the engine-A event is present in the
+    shared `.mind`.
+  - Result: **kept**.
+    - engine A base reply: `Aurora` / `714` / `EP:1`
+    - engine B C1 reply: `Dovetail` / `510` / `EP:22`
+    - phase B actual prompt tokens: **837**
+    - phase A actual prompt tokens: **580**
+    - engine A adapter hash: null; engine B adapter hash:
+      `0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f`
+    - plain grammar hash: null
+  - Artifact: `eval-artifacts/cross_model_transfer.json`.
+- B3 cold-start from `.mind` only:
+  - Script: `scripts/cold_start_resume.py`
+  - Protocol: prepare writes a 100-turn raw session and exits; answer starts a
+    fresh process, loads only `.mind`, builds an artificial-context request, asks
+    C1 plain, and grades the first recorded fact.
+  - Frozen seed: `20270106`.
+  - Kill criterion: answer phase passes after a fresh process cold start.
+  - Result: **kept**.
+    - target: `Aurora` / `112` / `EP:1`
+    - model reply: `Aurora` / `112` / `EP:1`
+    - actual prompt tokens: **1,735**
+    - cached prompt tokens: **1,731**
+    - events after answer: **103**
+  - Artifact: `eval-artifacts/cold_start_resume.json`.
+- Tests added: `tests/test_phase_b_scripts.py`.
+
 ## Post-overhaul rerun
 
 - Frozen heldout seed: `20270101` at git commit
