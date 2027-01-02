@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render context-curve SVG charts from committed JSON data.
 
-Stdlib only. Reads docs/curve-data.json and writes:
+Stdlib only. Reads docs/artifacts/curve-data.json and writes:
   - docs/curve-success.svg
   - docs/curve-prompt-tokens.svg
 """
@@ -135,7 +135,7 @@ def render(data: dict) -> tuple[str, str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", type=Path, default=ROOT / "docs" / "curve-data.json")
+    ap.add_argument("--data", type=Path, default=ROOT / "docs" / "artifacts" / "curve-data.json")
     ap.add_argument("--success-out", type=Path, default=ROOT / "docs" / "curve-success.svg")
     ap.add_argument("--prompt-out", type=Path, default=ROOT / "docs" / "curve-prompt-tokens.svg")
     a = ap.parse_args()

@@ -32,7 +32,7 @@ Bonsai 通过编译 SQL/`.mind` 分块、检索、摘要，以及证据优先的
 - 电报式状态：**killed**
 - 本地 RL 训练：**flagged unavailable；rollout-only**
 
-另见 [`docs/REPORT.md`](docs/REPORT.md)、
+另见 [`docs/REPORT.md`](docs/REPORT.md)、[`docs/DEMO.md`](docs/DEMO.md)、
 [`docs/research-results.json`](docs/research-results.json)、
 [`docs/ARTIFICIAL_CONTEXT.md`](docs/ARTIFICIAL_CONTEXT.md) 与
 [`docs/artificial-context-results.json`](docs/artificial-context-results.json)。

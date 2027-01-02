@@ -7,7 +7,7 @@ grow or collapse under shrinking model windows.
 
 Outputs:
   - eval-artifacts/context_curve.json (full raw rows)
-  - docs/curve-data.json (committed curve summary)
+  - docs/artifacts/curve-data.json (committed curve summary)
 """
 
 from __future__ import annotations
@@ -419,7 +419,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path,
                     default=ROOT / "eval-artifacts" / "context_curve.json")
     ap.add_argument("--data-out", type=Path,
-                    default=ROOT / "docs" / "curve-data.json")
+                    default=ROOT / "docs" / "artifacts" / "curve-data.json")
     a = ap.parse_args()
     engine_url = a.engine_url or f"http://127.0.0.1:{a.port}/v1"
     fingerprint = c1.served_fingerprint(

@@ -68,7 +68,7 @@ View committed data:
 ```sh
 .venv/bin/python - <<'PY'
 import json
-d = json.load(open("docs/curve-data.json"))
+d = json.load(open("docs/artifacts/curve-data.json"))
 print(d["seed"], d["git_commit"])
 print(d["summary"]["arms"]["desk"]["16384"])
 print(d["kill_criterion"]["flat_cost_claim"])

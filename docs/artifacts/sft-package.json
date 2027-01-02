@@ -1,5 +1,5 @@
 {
-  "card": "docs/rl-data-card.json",
+  "card": "docs/artifacts/rl-data-card.json",
   "command_template": [
     "python scripts/sft_train.py",
     "--train eval-artifacts/sft_package/train.jsonl",

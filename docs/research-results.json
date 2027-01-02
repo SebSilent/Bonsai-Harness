@@ -1,279 +1,22 @@
 {
-  "title": "Bonsai stateless inference over stateful disk — research results",
   "date": "2027-01-02T06:59:48Z",
-  "thesis": "The model is a stateless executor; context is a register file, not storage; durable state lives on disk behind the commit protocol. Capability should be independent of context length.",
-  "repository_head": "58cf37bdbb3610942fec7c609dbe74720da7441e",
-  "methodology": [
-    "Every experiment has a frozen seed and a kill criterion recorded in plan.md.",
-    "Live model results use served fingerprints, not local-file fingerprints.",
-    "Base lanes report adapter_sha256 null unless the served engine confirms the adapter.",
-    "Plain lanes report grammar_sha256 null because no grammar was sent.",
-    "No training run is claimed because the local GPU is insufficient for bf16 LoRA on the 27B model."
-  ],
   "headline": {
-    "big_prompt_raw": "pass",
-    "big_prompt_corpus_tokens_estimated": 638720,
     "big_prompt_actual_prompt_tokens": 3599,
-    "raw_live_n_suite": "2/10",
-    "deterministic_pre_distilled_n_suite": "10/10",
-    "crash_resume": "100/100",
-    "cross_model_transfer": "kept",
+    "big_prompt_corpus_tokens_estimated": 638720,
+    "big_prompt_raw": "pass",
     "cold_start": "kept",
     "context_curve": "wounded",
     "context_floor": "killed",
     "contract_ablation": "kept",
-    "percept_only": "kept",
+    "crash_resume": "100/100",
+    "cross_model_transfer": "kept",
+    "deterministic_pre_distilled_n_suite": "10/10",
     "disk_side_multihop": "killed",
+    "percept_only": "kept",
+    "raw_live_n_suite": "2/10",
+    "rl_training": "flagged unavailable; rollout-only",
     "self_structuring_state": "kept",
-    "telegraphic_state": "killed",
-    "rl_training": "flagged unavailable; rollout-only"
-  },
-  "phases": {
-    "A": {
-      "name": "context curve",
-      "seed": 20270103,
-      "git_commit": "634466ec73628e1f9ebc91e03a56a97e52c0aa16",
-      "lane": "base plain",
-      "model_fingerprint": {
-        "lane": "base",
-        "served_checked": true,
-        "served_ok": true,
-        "adapter_sha256": null,
-        "grammar_sha256": null,
-        "grammar_mode": "plain"
-      },
-      "verdict": "wounded",
-      "key_numbers": {
-        "desk_prompt_tokens_16384": {"10": 1069, "100": 2844, "1000": 5022},
-        "desk_growth_16384_10_to_1000": 3.6978,
-        "rag_success": "18/18",
-        "digest_success": "12/18",
-        "transcript_success": "8/18",
-        "desk_success": "4/12",
-        "prefix_cache_hit_rate_16384": 0.6657,
-        "prefix_cache_ttft_delta_16384": -6.3204
-      },
-      "artifact": {
-        "path": "docs/artifacts/curve-data.json",
-        "sha256": "d443e06536ecda587d12c69b7832afad29286de9476193137c68e5bb9540ffc6"
-      }
-    },
-    "B": {
-      "name": "disk-is-state proofs",
-      "B1_crash_resume": {
-        "seed": 20270104,
-        "git_commit": "aedd46536eff338dce405226726134c5436afa35",
-        "trials": 100,
-        "completed": 100,
-        "completion_rate": 1.0,
-        "verdict": "kept",
-        "artifact": {
-          "path": "docs/artifacts/crash_resume_chaos.json",
-          "sha256": "dd28f778a12dfebe3bf150f92dbad0b699f2a16e1993f665de060f78158cb036"
-        }
-      },
-      "B2_cross_model_transfer": {
-        "seed": 20270105,
-        "git_commit": "aedd46536eff338dce405226726134c5436afa35",
-        "verdict": "kept",
-        "phase_a": {
-          "engine": "base plain",
-          "actual_prompt_tokens": 580,
-          "reply": "Aurora / 714 / EP:1",
-          "adapter_sha256": null,
-          "grammar_sha256": null
-        },
-        "phase_b": {
-          "engine": "C1 plain",
-          "actual_prompt_tokens": 837,
-          "reply": "Dovetail / 510 / EP:22",
-          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
-          "grammar_sha256": null,
-          "passed": true,
-          "engine_a_event_present": true
-        },
-        "artifact": {
-          "path": "docs/artifacts/cross_model_transfer.json",
-          "sha256": "3449fb7a33e089b2ad81c980a1bf0e6968748d2b2760e42015049b6c54fd0f2d"
-        }
-      },
-      "B3_cold_start": {
-        "seed": 20270106,
-        "git_commit": "aedd46536eff338dce405226726134c5436afa35",
-        "verdict": "kept",
-        "actual_prompt_tokens": 1735,
-        "cached_prompt_tokens": 1731,
-        "events_after_answer": 103,
-        "artifact": {
-          "path": "docs/artifacts/cold_start_resume.json",
-          "sha256": "d5c9401212551c5ed2c3643f90741aa60307cd53b62975482834884ba08994f5"
-        }
-      }
-    },
-    "C": {
-      "name": "context floor",
-      "lane": "C1 plain",
-      "model_fingerprint": {
-        "lane": "c1",
-        "served_checked": true,
-        "served_ok": true,
-        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
-        "grammar_sha256": null,
-        "grammar_mode": "plain"
-      },
-      "C1_floor": {
-        "seed": 20270107,
-        "git_commit": "d78a2b3d84313eaa6e18bce95634137469751b0c",
-        "verdict": "killed",
-        "floor": null,
-        "cells": {
-          "512": {"N1": {"tokens": 359, "passed": false}, "N2": {"tokens": 413, "passed": true}},
-          "256": {"N1": {"tokens": 74, "passed": false}, "N2": {"tokens": 75, "passed": false}},
-          "128": {"N1": {"tokens": 74, "passed": false}, "N2": {"tokens": 75, "passed": false}},
-          "64": {"N1": {"tokens": 74, "passed": false}, "N2": {"tokens": 75, "passed": false}}
-        },
-        "artifact": {
-          "path": "docs/artifacts/context_floor.json",
-          "sha256": "9bace775591237f72f1205636eebb390526580392a5a9af627c8297721547bc6"
-        }
-      },
-      "C2_contract_ablation": {
-        "seed": 20270108,
-        "git_commit": "d78a2b3d84313eaa6e18bce95634137469751b0c",
-        "verdict": "kept",
-        "curve": {
-          "full": {"tokens": 370, "compliance": 0.75},
-          "minimal": {"tokens": 216, "compliance": 0.5},
-          "none": {"tokens": 166, "compliance": 0.75}
-        },
-        "tokens_reclaimed": {
-          "minimal_vs_full": 154,
-          "none_vs_full": 204
-        },
-        "artifact": {
-          "path": "docs/artifacts/contract_ablation.json",
-          "sha256": "d462c7b217b70b064ad60c1f68983548360cc1fce63ecf26a570f704fa532322"
-        }
-      },
-      "C3_percept_only": {
-        "seed": 20270109,
-        "git_commit": "d78a2b3d84313eaa6e18bce95634137469751b0c",
-        "verdict": "kept",
-        "hops_used": 2,
-        "hop_tokens": [260, 287],
-        "wall_s": 4.94,
-        "artifact": {
-          "path": "docs/artifacts/percept_only.json",
-          "sha256": "d22be50d18120067bef6ccc2cbf35935b51ffc5fb09c7c9ff409c01585396b9e"
-        }
-      }
-    },
-    "D": {
-      "name": "harness as RL environment",
-      "hardware": {
-        "gpu": "RTX 2070",
-        "gpu_memory_mib": 8192,
-        "base_model_gib": 5.9,
-        "training_run": false,
-        "training_verdict": "flagged unavailable for bf16 LoRA on 27B model"
-      },
-      "D1_D2_harvest": {
-        "seed": 20270111,
-        "git_commit": "e0c290a3e214f8954ad7ecf54200ccb7150a48f7",
-        "lane": "C1 plain",
-        "model_fingerprint": {
-          "lane": "c1",
-          "served_checked": true,
-          "served_ok": true,
-          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
-          "grammar_sha256": null,
-          "grammar_mode": "plain"
-        },
-        "candidates": 8,
-        "kept": 2,
-        "acceptance_rate": 0.25,
-        "avg_prompt_tokens_actual": 683.62,
-        "avg_reward": 0.6332,
-        "verdict": "kept",
-        "artifact": {
-          "path": "docs/artifacts/rl-data-card.json",
-          "sha256": "b930d84df8e30d0a14a5e5aaba44407bd33cf8c117d2bd24891cb6600cbdbf34"
-        }
-      },
-      "D3_sft_package": {
-        "seed": 20270111,
-        "git_commit": "e0c290a3e214f8954ad7ecf54200ccb7150a48f7",
-        "train_count": 2,
-        "dev_count": 0,
-        "data_limited": false,
-        "training_run": false,
-        "verdict": "flagged",
-        "artifact": {
-          "path": "docs/artifacts/sft-package.json",
-          "sha256": "c3d2e5a1dce66a37b8c741b158ef7951e3bd864352290e811d1c5dc06343d231"
-        }
-      },
-      "D4_rlvr_rollout": {
-        "seed": 20270112,
-        "git_commit": "e0c290a3e214f8954ad7ecf54200ccb7150a48f7",
-        "mode": "rollout-only",
-        "training_run": false,
-        "groups": {
-          "N1": {"group_size": 3, "success": 3, "kept": 0, "reward_mean": 0.5882, "reward_std": 0.0038},
-          "N2": {"group_size": 3, "success": 3, "kept": 1, "reward_mean": 0.5312, "reward_std": 0.4231}
-        },
-        "verdict": "kept",
-        "artifact": {
-          "path": "docs/artifacts/rlvr-rollout.json",
-          "sha256": "5eb8384c453ac537827a05634a512bd8ed64488d80823673c4e12d0191ef1f07"
-        }
-      }
-    },
-    "E": {
-      "name": "wild lanes",
-      "lane": "C1 plain except E2 harness-only",
-      "E1_disk_side_multihop": {
-        "seed": 20270113,
-        "git_commit": "806d27cdfb552e68b90298c819965c32540cc86f",
-        "verdict": "killed",
-        "disk_success": "0/2",
-        "in_context_cot_success": "2/2",
-        "prompt_tokens": {
-          "disk": {"N2": 186, "N9": 222},
-          "cot": {"N2": 131, "N9": 216}
-        },
-        "artifact": {
-          "path": "docs/artifacts/disk_side_multihop.json",
-          "sha256": "9b57aa2a01fb330ed2c15f3eb067436ca5fc024070fb46de26b4a0d8445cecc5"
-        }
-      },
-      "E2_self_structuring_state": {
-        "seed": 20270114,
-        "git_commit": "806d27cdfb552e68b90298c819965c32540cc86f",
-        "verdict": "kept",
-        "promoted_facts": 1010,
-        "merged_digests": 0,
-        "static": {"retrieval_precision": 0.0, "desk_estimate": 2898},
-        "dynamic": {"retrieval_precision": 0.0115, "desk_estimate": 2958},
-        "artifact": {
-          "path": "docs/artifacts/self_structuring_state.json",
-          "sha256": "2a9e65a31dac45b67eeb83985e6ef4ebc681a62ca397ef1f79a4b10e21ed6ae9"
-        }
-      },
-      "E4_telegraphic_state": {
-        "seed": 20270115,
-        "git_commit": "806d27cdfb552e68b90298c819965c32540cc86f",
-        "verdict": "killed",
-        "static_success": "2/2",
-        "telegraphic_success": "1/2",
-        "token_savings": 0.1151,
-        "success_drop": 0.5,
-        "artifact": {
-          "path": "docs/artifacts/telegraphic_state.json",
-          "sha256": "61d6c1e5ee7b72a31eedd20d2d2951b126b48980fd6ceb156d3869dd33298c2c"
-        }
-      }
-    }
+    "telegraphic_state": "killed"
   },
   "limitations": [
     "The context-curve desk arm is wounded: current desk cost grows with window and episode content because EXPANDED_MEMORY is window-fraction based.",
@@ -282,5 +25,338 @@
     "Telegraphic compression saved only 11.51% tokens and lost N9 success.",
     "Training hardware is insufficient for bf16 LoRA on the 27B model; D3 is a package and hardware flag, not a training result.",
     "All served-fingerprint results are local-endpoint measurements, not a multi-provider benchmark."
-  ]
+  ],
+  "methodology": [
+    "Every experiment has a frozen seed and a kill criterion recorded in plan.md.",
+    "Live model results use served fingerprints, not local-file fingerprints.",
+    "Base lanes report adapter_sha256 null unless the served engine confirms the adapter.",
+    "Plain lanes report grammar_sha256 null because no grammar was sent.",
+    "No training run is claimed because the local GPU is insufficient for bf16 LoRA on the 27B model."
+  ],
+  "phases": {
+    "A": {
+      "artifact": {
+        "path": "docs/artifacts/curve-data.json",
+        "sha256": "d443e06536ecda587d12c69b7832afad29286de9476193137c68e5bb9540ffc6"
+      },
+      "git_commit": "634466ec73628e1f9ebc91e03a56a97e52c0aa16",
+      "key_numbers": {
+        "desk_growth_16384_10_to_1000": 3.6978,
+        "desk_prompt_tokens_16384": {
+          "10": 1069,
+          "100": 2844,
+          "1000": 5022
+        },
+        "desk_success": "3/18",
+        "digest_success": "12/18",
+        "prefix_cache_hit_rate_16384": 0.6657,
+        "prefix_cache_ttft_delta_16384": -6.3204,
+        "rag_success": "18/18",
+        "transcript_success": "6/18"
+      },
+      "lane": "base plain",
+      "model_fingerprint": {
+        "adapter_sha256": null,
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "base",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "name": "context curve",
+      "seed": 20270103,
+      "verdict": "wounded"
+    },
+    "B": {
+      "B1_crash_resume": {
+        "artifact": {
+          "path": "docs/artifacts/crash_resume_chaos.json",
+          "sha256": "dd28f778a12dfebe3bf150f92dbad0b699f2a16e1993f665de060f78158cb036"
+        },
+        "completed": 100,
+        "completion_rate": 1.0,
+        "git_commit": "aedd46536eff338dce405226726134c5436afa35",
+        "seed": 20270104,
+        "trials": 100,
+        "verdict": "kept"
+      },
+      "B2_cross_model_transfer": {
+        "artifact": {
+          "path": "docs/artifacts/cross_model_transfer.json",
+          "sha256": "3449fb7a33e089b2ad81c980a1bf0e6968748d2b2760e42015049b6c54fd0f2d"
+        },
+        "git_commit": "aedd46536eff338dce405226726134c5436afa35",
+        "phase_a": {
+          "actual_prompt_tokens": 580,
+          "adapter_sha256": null,
+          "engine": "base plain",
+          "grammar_sha256": null,
+          "reply": "The recorded pin name for Aurora is Aurora, and its value is 714, as stated in the evidence at EP:1."
+        },
+        "phase_b": {
+          "actual_prompt_tokens": 837,
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "engine": "C1 plain",
+          "engine_a_event_present": true,
+          "grammar_sha256": null,
+          "passed": true,
+          "reply": "The exact pin value for Dovetail is 510, and it was recorded in EP:22. EP:22"
+        },
+        "seed": 20270105,
+        "verdict": "kept"
+      },
+      "B3_cold_start": {
+        "actual_prompt_tokens": 1735,
+        "artifact": {
+          "path": "docs/artifacts/cold_start_resume.json",
+          "sha256": "d5c9401212551c5ed2c3643f90741aa60307cd53b62975482834884ba08994f5"
+        },
+        "cached_prompt_tokens": 1731,
+        "events_after_answer": 103,
+        "git_commit": "aedd46536eff338dce405226726134c5436afa35",
+        "seed": 20270106,
+        "verdict": "kept"
+      },
+      "name": "disk-is-state proofs"
+    },
+    "C": {
+      "C1_floor": {
+        "artifact": {
+          "path": "docs/artifacts/context_floor.json",
+          "sha256": "9bace775591237f72f1205636eebb390526580392a5a9af627c8297721547bc6"
+        },
+        "cells": {
+          "128": {
+            "N1": {
+              "passed": false,
+              "tokens": 74
+            },
+            "N2": {
+              "passed": false,
+              "tokens": 75
+            }
+          },
+          "256": {
+            "N1": {
+              "passed": false,
+              "tokens": 74
+            },
+            "N2": {
+              "passed": false,
+              "tokens": 75
+            }
+          },
+          "512": {
+            "N1": {
+              "passed": false,
+              "tokens": 359
+            },
+            "N2": {
+              "passed": true,
+              "tokens": 413
+            }
+          },
+          "64": {
+            "N1": {
+              "passed": false,
+              "tokens": 74
+            },
+            "N2": {
+              "passed": false,
+              "tokens": 75
+            }
+          }
+        },
+        "floor": null,
+        "git_commit": "d78a2b3d84313eaa6e18bce95634137469751b0c",
+        "seed": 20270107,
+        "verdict": "killed"
+      },
+      "C2_contract_ablation": {
+        "artifact": {
+          "path": "docs/artifacts/contract_ablation.json",
+          "sha256": "d462c7b217b70b064ad60c1f68983548360cc1fce63ecf26a570f704fa532322"
+        },
+        "curve": {
+          "full": {
+            "compliance": 0.75,
+            "tokens": 370
+          },
+          "minimal": {
+            "compliance": 0.5,
+            "tokens": 216
+          },
+          "none": {
+            "compliance": 0.75,
+            "tokens": 166
+          }
+        },
+        "git_commit": "d78a2b3d84313eaa6e18bce95634137469751b0c",
+        "seed": 20270108,
+        "tokens_reclaimed": {
+          "minimal_vs_full": 154,
+          "none_vs_full": 204
+        },
+        "verdict": "kept"
+      },
+      "C3_percept_only": {
+        "artifact": {
+          "path": "docs/artifacts/percept_only.json",
+          "sha256": "d22be50d18120067bef6ccc2cbf35935b51ffc5fb09c7c9ff409c01585396b9e"
+        },
+        "git_commit": "d78a2b3d84313eaa6e18bce95634137469751b0c",
+        "hop_tokens": [
+          260,
+          287
+        ],
+        "hops_used": 2,
+        "seed": 20270109,
+        "verdict": "kept",
+        "wall_s": 4.94
+      },
+      "lane": "C1 plain",
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "name": "context floor"
+    },
+    "D": {
+      "D1_D2_harvest": {
+        "acceptance_rate": 0.25,
+        "artifact": {
+          "path": "docs/artifacts/rl-data-card.json",
+          "sha256": "b930d84df8e30d0a14a5e5aaba44407bd33cf8c117d2bd24891cb6600cbdbf34"
+        },
+        "avg_prompt_tokens_actual": 683.62,
+        "avg_reward": 0.6332,
+        "candidates": 8,
+        "git_commit": "e0c290a3e214f8954ad7ecf54200ccb7150a48f7",
+        "kept": 2,
+        "lane": "C1 plain",
+        "model_fingerprint": {
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_mode": "plain",
+          "grammar_sha256": null,
+          "lane": "c1",
+          "served_checked": true,
+          "served_ok": true
+        },
+        "seed": 20270111,
+        "verdict": "kept"
+      },
+      "D3_sft_package": {
+        "artifact": {
+          "path": "docs/artifacts/sft-package.json",
+          "sha256": "4c1ea32a10262d7180bcaf89c55e407629bb6d16602d555e83b9470622897c77"
+        },
+        "data_limited": false,
+        "dev_count": 0,
+        "git_commit": "e0c290a3e214f8954ad7ecf54200ccb7150a48f7",
+        "seed": 20270111,
+        "train_count": 2,
+        "training_run": false,
+        "verdict": "flagged"
+      },
+      "D4_rlvr_rollout": {
+        "artifact": {
+          "path": "docs/artifacts/rlvr-rollout.json",
+          "sha256": "5eb8384c453ac537827a05634a512bd8ed64488d80823673c4e12d0191ef1f07"
+        },
+        "git_commit": "e0c290a3e214f8954ad7ecf54200ccb7150a48f7",
+        "groups": {
+          "N1": {
+            "group_size": 3,
+            "kept": 0,
+            "reward_mean": 0.5882,
+            "reward_std": 0.0038,
+            "success": 3
+          },
+          "N2": {
+            "group_size": 3,
+            "kept": 1,
+            "reward_mean": 0.5312,
+            "reward_std": 0.4231,
+            "success": 3
+          }
+        },
+        "mode": "rollout-only",
+        "seed": 20270112,
+        "training_run": false,
+        "verdict": "kept"
+      },
+      "hardware": {
+        "base_model_gib": 5.9,
+        "gpu": "RTX 2070",
+        "gpu_memory_mib": 8192,
+        "training_run": false,
+        "training_verdict": "flagged unavailable for bf16 LoRA on 27B model"
+      },
+      "name": "harness as RL environment"
+    },
+    "E": {
+      "E1_disk_side_multihop": {
+        "artifact": {
+          "path": "docs/artifacts/disk_side_multihop.json",
+          "sha256": "9b57aa2a01fb330ed2c15f3eb067436ca5fc024070fb46de26b4a0d8445cecc5"
+        },
+        "disk_success": "0/2",
+        "git_commit": "806d27cdfb552e68b90298c819965c32540cc86f",
+        "in_context_cot_success": "2/2",
+        "prompt_tokens": {
+          "cot": {
+            "N2": 131,
+            "N9": 216
+          },
+          "disk": {
+            "N2": 186,
+            "N9": 222
+          }
+        },
+        "seed": 20270113,
+        "verdict": "killed"
+      },
+      "E2_self_structuring_state": {
+        "artifact": {
+          "path": "docs/artifacts/self_structuring_state.json",
+          "sha256": "2a9e65a31dac45b67eeb83985e6ef4ebc681a62ca397ef1f79a4b10e21ed6ae9"
+        },
+        "dynamic": {
+          "desk_estimate": 2958,
+          "retrieval_precision": 0.0115
+        },
+        "git_commit": "806d27cdfb552e68b90298c819965c32540cc86f",
+        "merged_digests": 0,
+        "promoted_facts": 1010,
+        "seed": 20270114,
+        "static": {
+          "desk_estimate": 2898,
+          "retrieval_precision": 0.0
+        },
+        "verdict": "kept"
+      },
+      "E4_telegraphic_state": {
+        "artifact": {
+          "path": "docs/artifacts/telegraphic_state.json",
+          "sha256": "61d6c1e5ee7b72a31eedd20d2d2951b126b48980fd6ceb156d3869dd33298c2c"
+        },
+        "git_commit": "806d27cdfb552e68b90298c819965c32540cc86f",
+        "seed": 20270115,
+        "static_success": "2/2",
+        "success_drop": 0.5,
+        "telegraphic_success": "1/2",
+        "token_savings": 0.1151,
+        "verdict": "killed"
+      },
+      "lane": "C1 plain except E2 harness-only",
+      "name": "wild lanes"
+    }
+  },
+  "repository_head": "58cf37bdbb3610942fec7c609dbe74720da7441e",
+  "thesis": "The model is a stateless executor; context is a register file, not storage; durable state lives on disk behind the commit protocol. Capability should be independent of context length.",
+  "title": "Bonsai stateless inference over stateful disk \u2014 research results"
 }

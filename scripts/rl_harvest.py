@@ -172,7 +172,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path,
                     default=ROOT / "eval-artifacts" / "rl_harvest.json")
     ap.add_argument("--card", type=Path,
-                    default=ROOT / "docs" / "rl-data-card.json")
+                    default=ROOT / "docs" / "artifacts" / "rl-data-card.json")
     a = ap.parse_args()
     Path(a.home).mkdir(parents=True, exist_ok=True)
     fingerprint = c1.served_fingerprint(a.engine_url, expect_adapter=(a.lane == "c1"),

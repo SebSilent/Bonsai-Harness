@@ -45,7 +45,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path,
                     default=ROOT / "eval-artifacts" / "rlvr_rollout.json")
     ap.add_argument("--summary", type=Path,
-                    default=ROOT / "docs" / "rlvr-rollout.json")
+                    default=ROOT / "docs" / "artifacts" / "rlvr-rollout.json")
     a = ap.parse_args()
     Path(a.home).mkdir(parents=True, exist_ok=True)
     fingerprint = c1.served_fingerprint(a.engine_url, expect_adapter=(a.lane == "c1"),

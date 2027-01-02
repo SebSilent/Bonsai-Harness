@@ -32,10 +32,10 @@ def _git_commit() -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--card", type=Path, default=ROOT / "docs" / "rl-data-card.json")
+    ap.add_argument("--card", type=Path, default=ROOT / "docs" / "artifacts" / "rl-data-card.json")
     ap.add_argument("--out-dir", type=Path,
                     default=ROOT / "eval-artifacts" / "sft_package")
-    ap.add_argument("--summary", type=Path, default=ROOT / "docs" / "sft-package.json")
+    ap.add_argument("--summary", type=Path, default=ROOT / "docs" / "artifacts" / "sft-package.json")
     ap.add_argument("--dev-fraction", type=float, default=0.2)
     a = ap.parse_args()
     card = json.loads(a.card.read_text(encoding="utf-8"))
