@@ -39,14 +39,8 @@ def _encoder():
 def _served_tokenizer_matches() -> bool:
     """True only when the installed tokenizer is known to match the engine."""
     import os
-    from . import config
-    forced = os.environ.get("BONSAI_TOKENIZER", "").strip().lower()
-    if forced in ("cl100k", "cl100k_base"):
-        return True
-    name = str(config.ENGINE_NAME or "").lower()
-    if any(k in name for k in ("ternary", "bonsai", "c1")):
-        return False
-    return False
+    return os.environ.get("BONSAI_TOKENIZER", "").strip().lower() in (
+        "cl100k", "cl100k_base")
 
 
 def exact() -> bool:
@@ -207,7 +201,9 @@ def estimate_of(text, unit: str = "tokens") -> str:
     return f"{label(n)} {unit}{suffix}"
 
 
-TOK_COUNT_CLI = r"/home/silent/Projects/LLM/bonsai_model/probes/tok_count.py"
+import os
+
+TOK_COUNT_CLI = os.environ.get("BONSAI_TOK_COUNT_CLI", "")
 
 
 def exact_for(model: str | None = None, text: str | None = None, *,

@@ -21,8 +21,9 @@ sys.path.insert(0, str(ROOT))
 
 from bonsai import c1, config  # noqa: E402
 
-DEFAULT_PROBE = Path(
-    "/home/silent/Projects/LLM/bonsai_model/probes/probe_desk_m003.py")
+DEFAULT_PROBE = Path(os.environ.get(
+    "BONSAI_PROBE_DESK_M003",
+    str(Path.home() / ".bonsai" / "probes" / "probe_desk_m003.py")))
 MODES = ("none", "lazy", "gbnf")
 
 

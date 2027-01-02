@@ -17,9 +17,11 @@ from pathlib import Path
 
 from . import config, mind_store
 
-# Local-only model lane (P0). Overrides keep bench runs honest, but the defaults
-# match the workspace this harness currently deploys from.
-_DEFAULT_MODEL_ROOT = Path("/home/silent/Projects/LLM")
+# Local-only model lane (P0). Overrides keep bench runs honest. The default
+# root is portable: `BONSAI_MODEL_ROOT` when set, otherwise `~/.bonsai/model`.
+_DEFAULT_MODEL_ROOT = Path(
+    os.environ.get("BONSAI_MODEL_ROOT") or (Path.home() / ".bonsai" / "model")
+).expanduser()
 MODEL_DIR = _DEFAULT_MODEL_ROOT / "bonsai_model"
 GRAMMAR_DIR = MODEL_DIR / "grammars"
 ADAPTER_NAME = "ft_base-lora-q8_0.gguf"
@@ -241,6 +243,14 @@ def _fingerprint() -> dict:
             "adapter_scale": ADAPTER_SCALE,
         },
     }
+
+
+def wire_grammar_path() -> Path:
+    """Resolve the wire grammar path from env, without a machine-specific default."""
+    override = os.environ.get("BONSAI_C1_WIRE_GRAMMAR")
+    if override:
+        return Path(override)
+    return GRAMMAR_DIR / "desk_v1_protocol.wire.gbnf"
 
 
 def read_grammar() -> str:

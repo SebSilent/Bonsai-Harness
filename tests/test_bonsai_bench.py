@@ -6,6 +6,7 @@ cases (manifest sha256 stable), every case carries answer/evidence keys, and
 N3/N7 drive the REAL commit pipeline and grade its verdicts.
 """
 
+import json
 import sys
 import tempfile
 import unittest
@@ -262,6 +263,13 @@ class BenchTest(unittest.TestCase):
                                     f"AuthService uses Cerberus, cited EP:0")
         self.assertTrue(good["passed"], good)
         self.assertFalse(bad["passed"])
+
+    def test_committed_bench_manifest_matches_generator(self):
+        expected = bonsai_bench.manifest(bonsai_bench.build_suite(42))["sha256"]
+        path = ROOT / "bench" / "manifest.json"
+        self.assertTrue(path.is_file(), "bench/manifest.json must be committed")
+        data = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(data["sha256"], expected)
 
     # ── live scoring order ───────────────────────────────────────────────
     def test_live_scoring_separates_model_only_from_augmented(self):

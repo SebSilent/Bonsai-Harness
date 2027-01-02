@@ -81,6 +81,12 @@ class PortabilityTest(unittest.TestCase):
         self.assertGreaterEqual(eff, raw)
         self.assertLessEqual(req["telemetry"]["budget_ratio"], 1.0)
 
+    def test_no_machine_specific_paths_in_bonsai_or_scripts(self):
+        for base in (ROOT / "bonsai", ROOT / "scripts"):
+            for path in base.rglob("*.py"):
+                text = path.read_text(encoding="utf-8")
+                self.assertNotIn("/home/silent", text, str(path))
+
     def test_generic_engine_turn_completes_without_c1_artifacts(self):
         missing = Path(tempfile.mkdtemp()) / "missing.gguf"
         with mock.patch.dict(os.environ, {

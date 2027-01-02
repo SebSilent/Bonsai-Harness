@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -21,8 +22,8 @@ from bonsai import bonsai_bench, c1, config, long_context, mind_store  # noqa: E
 from scripts.long_context_experiment import build_long_cases  # noqa: E402
 
 GRAMMAR_FILES = {
-    "lazy": Path("/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf"),
-    "gbnf": Path("/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.wire.gbnf"),
+    "lazy": Path(os.environ.get("BONSAI_C1_LAZY_GRAMMAR") or c1._grammar_path()),
+    "gbnf": Path(os.environ.get("BONSAI_C1_WIRE_GRAMMAR") or c1.wire_grammar_path()),
 }
 
 

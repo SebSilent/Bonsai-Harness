@@ -426,6 +426,19 @@ lucky timing run.
   - Added `tests/test_served_fingerprint.py` covering missing served adapters,
     confirmed adapters, plain grammar nulling, and the old local-hash path.
 
+- Phase 5 — script portability and manifest drift:
+  - Removed machine-specific `/home/silent` paths from `bonsai/` and `scripts/`.
+  - C1 artifact defaults now come from `BONSAI_MODEL_ROOT`, falling back to
+    `~/.bonsai/model`.
+  - Wire grammar path comes from `BONSAI_C1_WIRE_GRAMMAR` or the portable model
+    root.
+  - `p1_matrix.py` probe path comes from `BONSAI_PROBE_DESK_M003` or the
+    portable home fallback.
+  - Added `tests/test_bonsai_bench.py` manifest-drift test comparing
+    `bench/manifest.json` to `build_suite(42)`.
+  - Added static path test for `bonsai/` and `scripts/`.
+  - Simplified tokenizer match logic.
+
 - Phase 4 — determinism and strict defaults:
   - Chunk digests are now content-defined and canonical. Boundaries derive from
     ordered event content, chunk ids derive from chunk content, and
