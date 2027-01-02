@@ -52,7 +52,7 @@ class DeskRuntimeTest(unittest.TestCase):
                               source_event="src/t1")
         desk_runtime.add_pending_expansion(self.mind, "mem:does-not-exist")
         r = desk_runtime.build_request(self.mind, "task-1", "run the check",
-                                       window=24000)
+                                       window=24000, mode="v1")
         self.assertEqual(r["messages"][0]["role"], "system")
         # variant B default for the 27b profile: percept as the user row
         self.assertIn("run the check",
@@ -68,7 +68,7 @@ class DeskRuntimeTest(unittest.TestCase):
                                      source_event="src/t2")
         desk_runtime.add_pending_expansion(self.mind, f"mem:{item['item_id']}")
         r2 = desk_runtime.build_request(self.mind, "task-1", "run the check",
-                                        window=24000)
+                                        window=24000, mode="v1")
         self.assertIn("pin follow-up content",
                       r2["desk"]["sections"]["EXPANDED_MEMORY"])
         self.assertEqual(desk_runtime.pending_expansions(self.mind), [])

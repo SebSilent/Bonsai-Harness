@@ -25,6 +25,8 @@ ENGINE_KEY = os.environ.get("BONSAI_ENGINE_KEY", "")
 ENGINE_NAME = os.environ.get("BONSAI_ENGINE_MODEL", "")
 TEMP = float(os.environ.get("BONSAI_TEMP", "0"))
 MAX_STEPS = int(os.environ.get("BONSAI_MAX_STEPS", "12"))
+WORKING_SET_K = int(os.environ.get("BONSAI_WORKING_SET_K", "1200"))
+DESK_COMPILE_MODE = os.environ.get("BONSAI_DESK_MODE", "working_set")
 
 STATIC_DIR = Path(__file__).resolve().parents[1] / "static" / "bonsai"
 

@@ -43,7 +43,9 @@ from .lazy_protocol import reassemble as _reassemble_tail
 def build_request(mind_id: str, task_id: str, percept: str, *,
                   phase: str = "DELIBERATE",
                   model_profile: str = "ternary-bonsai-27b",
-                  window: int, tools=None, variant: str | None = None) -> dict:
+                  window: int, tools=None, variant: str | None = None,
+                  mode: str | None = None,
+                  working_set_k: int | None = None) -> dict:
     """Compile the desk and shape the request messages for `agent.run_turn`.
 
     Returns {"messages", "desk", "fallback": None}. Raises DeskOverflow when
@@ -53,7 +55,8 @@ def build_request(mind_id: str, task_id: str, percept: str, *,
     paged = pending_expansions(mind_id)
     desk = desk_compiler.compile_desk(
         mind_id, task_id, percept, phase, model_profile, window,
-        tool_schemas=tools, variant=variant, paged=paged)
+        tool_schemas=tools, variant=variant, paged=paged, mode=mode,
+        working_set_k=working_set_k)
     messages = [{"role": "system", "content": desk["rendered"]}]
     if desk.get("user_message"):
         messages.append({"role": "user", "content": desk["user_message"]})

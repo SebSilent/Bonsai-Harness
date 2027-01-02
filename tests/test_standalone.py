@@ -31,7 +31,7 @@ class StandaloneTest(unittest.TestCase):
                                                 "body": "pool is 16"}]},
                                 base_revision=0)
         d = desk_compiler.compile_desk(self.mind, "t", "go", "DELIBERATE",
-                                       "bonsai", 4096)
+                                       "bonsai", 4096, mode="v1")
         self.assertIn("pool is 16", d["rendered"])
         self.assertEqual(d["contract"]["version"], "v1.0")
 

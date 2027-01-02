@@ -42,9 +42,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 
-from . import mind_store, tokens
+from . import config, mind_store, tokens
 
 # Desk v1 section order (BONSAI_DESK_V1_CONTRACT.md §1). HEADER,
 # OPERATING_CONTRACT and PERCEPT are always present; other sections are
@@ -210,10 +211,253 @@ def _expand(mind_id: str, ref: str, depth: str) -> tuple[str, str]:
     return f"STUBS-UNAVAILABLE {ref}", "unavailable"
 
 
+_WS_TERM = re.compile(r"[A-Za-z0-9_]{3,}")
+_WS_ENTITY = re.compile(
+    r"(?<![\w/])([A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]+)+|"
+    r"[A-Z][A-Za-z0-9_]{2,}(?:[./_-][A-Za-z0-9_]+)+|"
+    r"[A-Z][a-z]{2,}(?: [A-Z][a-z]{2,}){0,3})(?![\w])")
+_WS_STOP = frozenset("""a an and are as at be been but by for from had has have
+how i if in is it its me my no not of on or our so that the their them then
+there these this to us was we were what when where which who will with would
+you your""".split())
+
+
+def _ws_terms(text: str) -> set[str]:
+    return {t.lower() for t in _WS_TERM.findall(text or "")
+            if t.lower() not in _WS_STOP}
+
+
+def _ws_entities(text: str) -> set[str]:
+    return {m.group(0) for m in _WS_ENTITY.finditer(text or "")}
+
+
+def _ws_score(query_terms: set[str], query_entities: set[str], text: str,
+              *, kind: str, revision: int = 0, current_revision: int = 0,
+              recency: float = 0.0, salience: float = 0.0) -> float:
+    terms = _ws_terms(text)
+    ents = _ws_entities(text)
+    lexical = len(query_terms & terms)
+    entity = len(query_entities & ents)
+    if lexical == 0 and entity == 0:
+        if kind in ("pin", "ledger") and recency >= 0.8:
+            return 0.1 + 0.1 * recency
+        return 0.0
+    score = lexical * 1.0 + entity * 1.5
+    if kind == "pin":
+        score += 0.5
+    elif kind == "ledger":
+        score += 0.3
+    if current_revision:
+        score += 0.2 * (max(0, revision) / max(1, current_revision))
+    score += 0.1 * max(0.0, min(1.0, recency))
+    score += 0.05 * max(0.0, salience)
+    return score
+
+
+def _working_set_candidates(mind_id: str, query: str, *,
+                            scan_limit: int | None = None) -> list[dict]:
+    query_terms = _ws_terms(query)
+    query_entities = _ws_entities(query)
+    current_revision = mind_store.revision(mind_id)
+    rows = []
+    with mind_store._Conn(mind_id) as con:
+        mem = [dict(r) for r in con.execute(
+            "SELECT rowid AS ord, item_id, tier, kind, text, salience,"
+            " source_event FROM memory_items WHERE archived=0 AND tier != 'L0'"
+            " ORDER BY rowid ASC LIMIT ?",
+            (int(scan_limit or _CANDIDATE_SCAN_LIMIT),)).fetchall()]
+    max_ord = max((int(r["ord"]) for r in mem), default=1) or 1
+    for r in mem:
+        text = str(r.get("text") or "")
+        score = _ws_score(query_terms, query_entities, text,
+                          kind="memory", recency=int(r["ord"]) / max_ord,
+                          salience=float(r.get("salience") or 0))
+        if score <= 0:
+            continue
+        snippet = text[:1200]
+        rows.append({
+            "kind": "memory", "id": r["item_id"], "score": score,
+            "text": snippet, "tier": r.get("tier"),
+            "source_event": r.get("source_event"),
+            "block": (f"@mem:{r['item_id']} DEPTH full\n"
+                      f"SRC {r.get('source_event') or 'unknown'}\n{snippet}"),
+        })
+    pins = mind_store.get_pins(mind_id)
+    for idx, p in enumerate(pins):
+        text = f"pin {p['key']} KIND {p['kind']} VALUE {p['value']}"
+        score = _ws_score(query_terms, query_entities, text, kind="pin",
+                          recency=(idx + 1) / max(1, len(pins)))
+        if score <= 0:
+            continue
+        rows.append({
+            "kind": "pin", "id": p["key"], "score": score, "text": text,
+            "block": (f"@pin:{p['key']} DEPTH full\n"
+                      f"SRC pin {p['kind']} {p['key']}\n{text}"),
+        })
+    ledger = mind_store.ledger_all(mind_id)
+    for idx, r in enumerate(ledger):
+        text = f"{r['path']} = {r['value']} [{r['status']}] (rev {r['revision']})"
+        score = _ws_score(query_terms, query_entities, text, kind="ledger",
+                          revision=int(r.get("revision") or 0),
+                          current_revision=current_revision,
+                          recency=(idx + 1) / max(1, len(ledger)))
+        if score <= 0:
+            continue
+        rows.append({
+            "kind": "ledger", "id": r["path"], "score": score, "text": text,
+            "block": (f"@ledger:{r['path']} DEPTH full\n"
+                      f"SRC ledger {r['path']}\n{text}"),
+        })
+    with mind_store._Conn(mind_id) as con:
+        events = [dict(r) for r in con.execute(
+            "SELECT event_id, ext_id, role, text FROM events"
+            " ORDER BY event_id ASC LIMIT ?",
+            (int(scan_limit or _CANDIDATE_SCAN_LIMIT),)).fetchall()]
+    max_event = max((int(r["event_id"]) for r in events), default=1) or 1
+    for r in events:
+        text = " ".join(str(r.get("text") or "").split())
+        if not text:
+            continue
+        score = _ws_score(query_terms, query_entities, text, kind="event",
+                          recency=int(r["event_id"]) / max_event)
+        if score <= 0:
+            continue
+        snippet = text[:1200]
+        rows.append({
+            "kind": "event", "id": r.get("ext_id") or r["event_id"],
+            "score": score, "text": snippet,
+            "block": (f"@ev:{r.get('ext_id') or r['event_id']} DEPTH full\n"
+                      f"SRC event {r.get('ext_id') or r['event_id']}\n{snippet}"),
+        })
+    rows.sort(key=lambda x: (-x["score"], x["kind"], str(x["id"])))
+    return rows
+
+
+def _compile_working_set(mind_id: str, task_id: str, percept: str, phase: str,
+                         model_profile: str, window: int, reserve: dict,
+                         tool_schemas, variant: str | None,
+                         paged, scan_limit: int | None,
+                         working_set_k: int | None = None) -> dict:
+    revision = mind_store.revision(mind_id)
+    percept = str(percept or "")
+    k = int(working_set_k if working_set_k is not None
+            else getattr(config, "WORKING_SET_K", 1200))
+    sections: dict = {}
+    dropped: list = []
+    sections["HEADER"] = "\n".join(
+        [f"session: {mind_id}", f"task: {task_id or ''}", f"phase: {phase}",
+         f"model_profile: {model_profile}", f"state_revision: {revision}",
+         f"desk_version: {DESK_VERSION}"])
+    sections["OPERATING_CONTRACT"] = OPERATING_CONTRACT_V1
+    sections["PERCEPT"] = percept
+
+    query = f"{percept} {task_id or ''}"
+    candidates = _working_set_candidates(mind_id, query, scan_limit=scan_limit)
+    selected = []
+    used = 0
+    # Paged refs are the model's explicit FOCUS requests; they enter first.
+    paged_pairs = [(str(r), str(d)) for r, d in (paged or [])][:8]
+    paged_blocks = []
+    for ref, depth in paged_pairs:
+        block, _tier = _expand(mind_id, ref, depth or "full")
+        cost = _tokens(block)
+        if used + cost <= k:
+            paged_blocks.append(block)
+            used += cost
+        else:
+            dropped.append({"section": "WORKING_SET", "line": ref})
+    for cand in candidates:
+        cost = _tokens(cand["block"])
+        if used + cost > k:
+            dropped.append({"section": "WORKING_SET", "line": cand["id"]})
+            continue
+        selected.append(cand)
+        used += cost
+    blocks = paged_blocks + [c["block"] for c in selected]
+    if blocks:
+        sections["WORKING_SET"] = "\n\n".join(blocks)
+
+    tool_names = []
+    for schema in (tool_schemas or []):
+        try:
+            tool_names.append(schema["function"]["name"])
+        except (KeyError, TypeError):
+            continue
+    if tool_names:
+        sections["TOOLS"] = "\n".join(f"callable: {n}" for n in sorted(tool_names))
+
+    used_variant = variant or PROFILE_VARIANTS.get(model_profile, _VARIANT_A)
+    if used_variant == _VARIANT_B:
+        percept_text = sections.pop("PERCEPT")
+        rendered = "\n\n".join(_fold(name, sections[name])
+                               for name in ("HEADER", "OPERATING_CONTRACT",
+                                            "WORKING_SET", "TOOLS")
+                               if name in sections)
+        user_message = percept_text
+    else:
+        rendered = "\n\n".join(_fold(name, sections[name])
+                               for name in ("HEADER", "OPERATING_CONTRACT",
+                                            "WORKING_SET", "TOOLS", "PERCEPT")
+                               if name in sections)
+        user_message = ""
+    section_tokens = {name: _tokens(text) for name, text in sections.items()}
+    desk_tokens = _tokens(rendered)
+    user_tokens = tokens.estimate_tokens(user_message) if user_message else 0
+    tools_tokens = tokens.estimate_tools_tokens(tool_schemas)
+    reserved_total = (desk_tokens + user_tokens + tools_tokens
+                      + int(reserve["output_reserve"])
+                      + int(reserve["request_overhead"]))
+    if reserved_total + int(reserve["safety_margin"]) > window:
+        raise DeskOverflow(
+            f"working-set desk {desk_tokens}t + user {user_tokens}t + tools "
+            f"{tools_tokens}t + output {reserve['output_reserve']}t + overhead "
+            f"{reserve['request_overhead']}t + margin {reserve['safety_margin']}t "
+            f"exceeds window {window}")
+    hash_sections = dict(sections)
+    if used_variant == _VARIANT_B:
+        hash_sections["PERCEPT"] = percept_text
+    canonical = json.dumps({"v": 1, "contract_hash": CONTRACT_HASH,
+                            "mode": "working_set", "k": k,
+                            "sections": hash_sections},
+                           sort_keys=True, ensure_ascii=False)
+    h = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    return {
+        "rendered": rendered,
+        "user_message": user_message,
+        "variant": used_variant,
+        "sections": hash_sections,
+        "tokens": {"per_section": section_tokens,
+                   "desk": desk_tokens,
+                   "user": user_tokens,
+                   "tools": tools_tokens,
+                   "output_reserve": int(reserve["output_reserve"]),
+                   "request_overhead": int(reserve["request_overhead"]),
+                   "safety_margin": int(reserve["safety_margin"]),
+                   "reserved_total": reserved_total,
+                   "window": window,
+                   "window_free": max(0, window - reserved_total),
+                   "exact": tokens.exact()},
+        "dropped": dropped,
+        "revision": revision,
+        "counts": {"working_set_candidates": len(candidates),
+                   "working_set_selected": len(selected),
+                   "working_set_tokens": used,
+                   "working_set_k": k},
+        "hash": f"desk-ws:{h}",
+        "contract": {"version": CONTRACT_VERSION, "hash": CONTRACT_HASH},
+        "phase": phase,
+        "model_profile": model_profile,
+        "task_id": task_id or "",
+        "mode": "working_set",
+    }
+
+
 def compile_desk(mind_id: str, task_id: str, percept: str, phase: str,
                  model_profile: str, budget, tool_schemas=None,
                  scratch_revision=None, variant: str | None = None,
-                 paged=None, scan_limit: int | None = None) -> dict:
+                 paged=None, scan_limit: int | None = None,
+                 mode: str | None = None,
+                 working_set_k: int | None = None) -> dict:
     """Compile one desk. See the module docstring for the guarantees.
 
     `budget` is an int (total request token ceiling — the model's real window
@@ -231,6 +475,13 @@ def compile_desk(mind_id: str, task_id: str, percept: str, phase: str,
         window = int(budget)
     if window <= 0:
         raise DeskOverflow("window budget must be positive")
+    compile_mode = str(mode or getattr(config, "DESK_COMPILE_MODE", "working_set"))
+    if compile_mode == "working_set":
+        return _compile_working_set(
+            mind_id, task_id, percept, phase, model_profile, window, reserve,
+            tool_schemas, variant, paged, scan_limit, working_set_k)
+    if compile_mode not in ("v1", "v1.0"):
+        raise ValueError(f"unknown desk compile mode: {compile_mode}")
 
     revision = mind_store.revision(mind_id)
     percept = str(percept or "")

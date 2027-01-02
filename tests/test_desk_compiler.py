@@ -72,7 +72,8 @@ class DeskCompilerTest(unittest.TestCase):
                  variant=None):
         return desk_compiler.compile_desk(
             self.mind, "task-1", percept, phase, model_profile,
-            window or self.WINDOW, tool_schemas=tools, variant=variant)
+            window or self.WINDOW, tool_schemas=tools, variant=variant,
+            mode="v1")
 
     # ── determinism (P2 golden) ──────────────────────────────────────────
     def test_same_state_compiles_byte_identical_desks(self):

@@ -99,7 +99,7 @@ class DeskRuntimeProtocolRepairTest(unittest.TestCase):
                                    state_revision=0)
         current = mind_store.revision(self.mind)
         built = desk_runtime.build_request(self.mind, "task", "continue here",
-                                           window=8192)
+                                           window=8192, mode="v1")
         scratch = built["desk"]["sections"].get("SCRATCH", "")
         self.assertIn("re-propose the rejected delta", scratch)
         self.assertIn(f"base_revision={current}", scratch)
