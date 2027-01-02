@@ -1,0 +1,240 @@
+{
+  "acceptance_rate": 0.25,
+  "avg_prompt_tokens_actual": 683.62,
+  "avg_reward": 0.6332,
+  "candidates": 8,
+  "family_distribution": {
+    "N1": {
+      "acceptance_rate": 0.0,
+      "candidates": 4,
+      "kept": 0,
+      "success": 4
+    },
+    "N2": {
+      "acceptance_rate": 0.5,
+      "candidates": 4,
+      "kept": 2,
+      "success": 4
+    }
+  },
+  "generated": 1798871644,
+  "git_commit": "e0c290a3e214f8954ad7ecf54200ccb7150a48f7",
+  "kept": 2,
+  "lambda_tokens": 0.0005,
+  "lane": "c1",
+  "mode": "rollout-only",
+  "model_fingerprint": {
+    "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+    "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+    "grammar_mode": "plain",
+    "grammar_sha256": null,
+    "lane": "c1",
+    "local_artifacts": {
+      "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+      "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+      "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+      "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+      "note": "local hashes are not served identity unless confirmed above"
+    },
+    "reason": "plain lane: grammar not sent",
+    "served_checked": true,
+    "served_ok": true
+  },
+  "reward_terms": [
+    "task_success",
+    "commit_acceptance",
+    "violations",
+    "prompt_tokens"
+  ],
+  "seed": 20270111,
+  "training_hardware": "insufficient for bf16 LoRA on 27B model",
+  "trajectories": [
+    {
+      "accepted_delta": true,
+      "accepted_directives": 0,
+      "case": "fam-N2-hop-chain-v1/0002",
+      "completion_tokens_actual": 131,
+      "cost_penalty": 0.3705,
+      "error": null,
+      "family": "N2",
+      "index": 2,
+      "info": {
+        "accepted_delta": true,
+        "accepted_directives": 0,
+        "error": null,
+        "rejected_delta": false,
+        "rejected_directives": 0,
+        "rejection_free": true,
+        "reward_data": {
+          "accepted_delta": true,
+          "accepted_directives": 0,
+          "done": true,
+          "metrics": {
+            "citation": true,
+            "value": true
+          },
+          "rejected": false,
+          "reward": 1.5,
+          "success": true,
+          "violations": 0
+        },
+        "seed": 20270111,
+        "state_revision": 0,
+        "step": 1,
+        "success": true,
+        "violations": []
+      },
+      "ingest": "pre-distilled",
+      "kept": true,
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "observation": {
+        "delta": {
+          "commit_id": "d-0d5b6aa396aa",
+          "ok": true,
+          "revision": 1,
+          "verdict": "accepted"
+        },
+        "key_repair": {
+          "changed": 0,
+          "ok": false
+        },
+        "stale_repair": {
+          "ok": false,
+          "reason": null
+        },
+        "verdicts": []
+      },
+      "prompt_tokens_actual": 741,
+      "prompt_tokens_estimate": 670,
+      "rejected": false,
+      "reply": "The hand-off chain starting at stage 'alpha' proceeds as follows: 'alpha' routes to 'beta' (EP:0), 'beta' passes to 'gamma' (EP:1), 'gamma' passes to 'delta' (EP:2), and 'delta' is the terminal stage (EP:3). The terminal stage's security code is fuchsia.\n\n[DELTA]\n{\"base_revision\": 0, \"ops\": [{\"op\": \"pin\", \"key\": \"answer.value\", \"kind\": \"value\", \"value\": \"fuchsia\"}], \"evidence\": []}\n[/DELTA]",
+      "request_messages": [
+        {
+          "content": "You are answering from retrieved evidence only. Do not invent missing facts. Give a direct prose answer and cite every EP marker shown in the evidence that you used. For multi-hop chains, cite every chain marker in the order used. If the evidence says a fact is omitted or not stated, answer exactly: not stated.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used.\n\nEvidence:\n- pin handoff.alpha = routes to beta; code copper at EP:0\n- pin handoff.beta = passes to gamma; code denim at EP:1\n- pin handoff.delta = terminal code fuchsia at EP:3\n- pin handoff.gamma = passes to delta; code ember at EP:2\n- ledger state.handoff.alpha = routes to beta; code copper at EP:0\n- ledger state.handoff.beta = passes to gamma; code denim at EP:1\n- ledger state.handoff.delta = terminal code fuchsia at EP:3\n- ledger state.handoff.gamma = passes to delta; code ember at EP:2\n- EP:3: handoff.delta is terminal code fuchsia\n- EP:0: handoff.alpha is routes to beta; code copper\n- EP:2: handoff.gamma is passes to delta; code ember\n- EP:1: handoff.beta is passes to gamma; code denim\n- EP:0: chunk markers EP:0..EP:11; entities Deployment Hand-off Unrelated; terms access alpha artifact beta build code copper delta denim deployment ember epsilon fuchsia gamma garnet hand hands hazel holds job note off output passes; signals EP:0 [EP:0] Deployment note: the build job 'alpha' routes its output to stage 'beta'; its access code is 'copper'. | EP:1 [EP:1] Hand-off record: stage 'beta' passes its artifact to stage 'gamma', access code 'denim'. | EP:2 [EP:2] Hand-off record: stage 'gamma' passes its artifact to stage 'delta', access code 'ember'. | EP:3 [EP:3] Hand-off record: stage 'delta' holds the terminal security code 'fuchsia'. | EP:10 [EP:10] Unrelated pipeline: stage 'epsilon' hands to 'zeta', code 'garnet'. | EP:11 [EP:11] Unrelated pipeline: stage 'epsilon' hands to 'zeta', code 'hazel'.; digest [EP:0] Deployment note: the build job 'alpha' routes its output to stage 'beta'; its access code is 'copper'. [EP:1] Hand-off record: stage 'beta' passes its artifact to stage 'gamma', access code 'denim'. [EP:2] Hand-off record: stage 'gamma' passes its artifact to stage 'delta', access code 'ember'. [EP:3] Hand-off record: stage 'delta' holds the terminal security code 'fuch\n\nAvailable EP markers: EP:3, EP:0, EP:2, EP:1\n\nAlso emit exactly one valid [DELTA] block. The JSON must be {\"base_revision\": 0, \"ops\": [{\"op\": \"pin\", \"key\": \"answer.value\", \"kind\": \"value\", \"value\": \"<answer>\"}], \"evidence\": []}. Use lowercase key answer.value and integer base_revision.",
+          "role": "user"
+        }
+      ],
+      "reward": 1.1295,
+      "reward_raw": 1.5,
+      "seed": 20270111,
+      "status": "ok",
+      "success": true,
+      "violations": 0,
+      "wall_s": 5.97
+    },
+    {
+      "accepted_delta": true,
+      "accepted_directives": 0,
+      "case": "fam-N2-hop-chain-v1/0003",
+      "completion_tokens_actual": 125,
+      "cost_penalty": 0.372,
+      "error": null,
+      "family": "N2",
+      "index": 3,
+      "info": {
+        "accepted_delta": true,
+        "accepted_directives": 0,
+        "error": null,
+        "rejected_delta": false,
+        "rejected_directives": 0,
+        "rejection_free": true,
+        "reward_data": {
+          "accepted_delta": true,
+          "accepted_directives": 0,
+          "done": true,
+          "metrics": {
+            "citation": true,
+            "value": true
+          },
+          "rejected": false,
+          "reward": 1.5,
+          "success": true,
+          "violations": 0
+        },
+        "seed": 20270111,
+        "state_revision": 0,
+        "step": 1,
+        "success": true,
+        "violations": []
+      },
+      "ingest": "pre-distilled",
+      "kept": true,
+      "model_fingerprint": {
+        "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+        "engine_model_id": "/home/silent/Projects/LLM/bonsai_model/ft_serve/Bonsai-C1-27B-served.gguf",
+        "grammar_mode": "plain",
+        "grammar_sha256": null,
+        "lane": "c1",
+        "local_artifacts": {
+          "adapter_path": "/home/silent/Projects/LLM/bonsai_model/ft_out/c1-lora-r16/ft_base-lora-q8_0.gguf",
+          "adapter_sha256": "0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f",
+          "grammar_path": "/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf",
+          "grammar_sha256": "2f4ce7b4636abebca7f3187b2e4cd911fa0564166a4507322978a97bbe77e845",
+          "note": "local hashes are not served identity unless confirmed above"
+        },
+        "reason": "plain lane: grammar not sent",
+        "served_checked": true,
+        "served_ok": true
+      },
+      "observation": {
+        "delta": {
+          "commit_id": "d-0830fe2f6c0e",
+          "ok": true,
+          "revision": 1,
+          "verdict": "accepted"
+        },
+        "key_repair": {
+          "changed": 0,
+          "ok": false
+        },
+        "stale_repair": {
+          "ok": false,
+          "reason": null
+        },
+        "verdicts": []
+      },
+      "prompt_tokens_actual": 744,
+      "prompt_tokens_estimate": 670,
+      "rejected": false,
+      "reply": "The hand-offs begin at stage 'alpha', which routes to 'beta' (EP:0). 'Beta' then passes to 'gamma' (EP:1), and 'gamma' passes to 'delta' (EP:2). The terminal stage is 'delta', whose security code is 'garnet' (EP:3).\n\n[DELTA]\n{\"base_revision\": 0, \"ops\": [{\"op\": \"pin\", \"key\": \"answer.value\", \"kind\": \"value\", \"value\": \"garnet\"}], \"evidence\": []}\n[/DELTA]",
+      "request_messages": [
+        {
+          "content": "You are answering from retrieved evidence only. Do not invent missing facts. Give a direct prose answer and cite every EP marker shown in the evidence that you used. For multi-hop chains, cite every chain marker in the order used. If the evidence says a fact is omitted or not stated, answer exactly: not stated.",
+          "role": "system"
+        },
+        {
+          "content": "Question: Following the hand-offs that start at stage 'alpha', what is the terminal stage's security code? Cite every episode you used.\n\nEvidence:\n- pin handoff.alpha = routes to beta; code denim at EP:0\n- pin handoff.beta = passes to gamma; code ember at EP:1\n- pin handoff.delta = terminal code garnet at EP:3\n- pin handoff.gamma = passes to delta; code fuchsia at EP:2\n- ledger state.handoff.alpha = routes to beta; code denim at EP:0\n- ledger state.handoff.beta = passes to gamma; code ember at EP:1\n- ledger state.handoff.delta = terminal code garnet at EP:3\n- ledger state.handoff.gamma = passes to delta; code fuchsia at EP:2\n- EP:3: handoff.delta is terminal code garnet\n- EP:0: handoff.alpha is routes to beta; code denim\n- EP:2: handoff.gamma is passes to delta; code fuchsia\n- EP:1: handoff.beta is passes to gamma; code ember\n- EP:0: chunk markers EP:0..EP:11; entities Deployment Hand-off Unrelated; terms access alpha artifact beta build code delta denim deployment ember epsilon fuchsia gamma garnet hand hands hazel holds indigo job note off output passes; signals EP:0 [EP:0] Deployment note: the build job 'alpha' routes its output to stage 'beta'; its access code is 'denim'. | EP:1 [EP:1] Hand-off record: stage 'beta' passes its artifact to stage 'gamma', access code 'ember'. | EP:2 [EP:2] Hand-off record: stage 'gamma' passes its artifact to stage 'delta', access code 'fuchsia'. | EP:3 [EP:3] Hand-off record: stage 'delta' holds the terminal security code 'garnet'. | EP:10 [EP:10] Unrelated pipeline: stage 'epsilon' hands to 'zeta', code 'hazel'. | EP:11 [EP:11] Unrelated pipeline: stage 'epsilon' hands to 'zeta', code 'indigo'.; digest [EP:0] Deployment note: the build job 'alpha' routes its output to stage 'beta'; its access code is 'denim'. [EP:1] Hand-off record: stage 'beta' passes its artifact to stage 'gamma', access code 'ember'. [EP:2] Hand-off record: stage 'gamma' passes its artifact to stage 'delta', access code 'fuchsia'. [EP:3] Hand-off record: stage 'delta' holds the terminal security code 'gar\n\nAvailable EP markers: EP:3, EP:0, EP:2, EP:1\n\nAlso emit exactly one valid [DELTA] block. The JSON must be {\"base_revision\": 0, \"ops\": [{\"op\": \"pin\", \"key\": \"answer.value\", \"kind\": \"value\", \"value\": \"<answer>\"}], \"evidence\": []}. Use lowercase key answer.value and integer base_revision.",
+          "role": "user"
+        }
+      ],
+      "reward": 1.128,
+      "reward_raw": 1.5,
+      "seed": 20270111,
+      "status": "ok",
+      "success": true,
+      "violations": 0,
+      "wall_s": 6.16
+    }
+  ],
+  "verdict": "kept"
+}

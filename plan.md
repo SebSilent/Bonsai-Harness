@@ -498,6 +498,84 @@ lucky timing run.
     - real docs/code 500k: **5/5**, naive **0/5**
   - README, Pages, and results JSON now use the new numbers.
 
+## Phase D — harness as an RL environment
+
+- Hardware check:
+  - GPU: RTX 2070, 8,192 MiB total, 298 MiB used before rollout.
+  - Base model: 5.9 GiB GGUF.
+  - Free disk: about 217 GiB.
+  - Training verdict: insufficient for a bf16 LoRA over a 27B model on this
+    GPU. Rollout-only mode is used; no training run is claimed.
+- D1 episode interface:
+  - Module: `bonsai/rl_env.py`
+  - Protocol: plain Python class wrapping `loop.run_turn()`.
+  - `reset(seed, task)` returns the first observation.
+  - `step(action)` accepts a model reply and returns observation, reward,
+    done, and info.
+  - Reward is injected by the caller so production code does not import the
+    bench.
+  - Frozen seed: `20270110`.
+  - Metrics: task success, commit acceptance, prompt tokens, violations,
+    rejection-free flag.
+  - Kill criterion: if `rl_env` cannot record a rejection-free successful
+    trajectory from a live engine, D2 is flagged as rollout-limited.
+- D2 trajectory harvest:
+  - Script: `scripts/rl_harvest.py`
+  - Protocol: run live rollouts over N1/N2 tasks, keep only trajectories with
+    task success, accepted delta/directives, no parse violations, and no
+    rejected writes.
+  - Frozen seed: `20270111`.
+  - Metrics: candidate count, kept count, acceptance rate, family distribution,
+    average prompt tokens, average reward.
+  - Output: `eval-artifacts/rl_harvest.json` and `docs/rl-data-card.json`.
+  - Kill criterion: if zero rejection-free successful trajectories are kept,
+    publish zero and flag SFT package as data-limited.
+- D3 SFT pipeline package:
+  - Script: `scripts/sft_package.py`
+  - Protocol: build a ready-to-run LoRA package from harvested JSON: data card,
+    manifest, train/dev split, and command template.
+  - No new runtime dependencies.
+  - Kill criterion: package generation must not claim a training run.
+- D4 RLVR loop:
+  - Script: `scripts/rlvr_loop.py`
+  - Protocol: rollout-only group-relative advantage labels using verifiable
+    reward. No critic, no gradient update, no weight change.
+  - Frozen seed: `20270112`.
+  - Metrics: group size, reward mean/std, advantage labels, rejection-free
+    success count.
+  - Kill criterion: if live rollout fails, flag unavailable; do not synthesize
+    advantages.
+- D1/D2 run:
+  - Seed: `20270111`; git SHA: `e0c290a3e214f8954ad7ecf54200ccb7150a48f7`.
+  - Candidates: **8**
+  - Rejection-free successful trajectories kept: **2**
+  - Acceptance rate: **0.25**
+  - Family distribution:
+    - N1: 4 candidates, 4 task successes, 0 kept
+    - N2: 4 candidates, 4 task successes, 2 kept
+  - Average actual prompt tokens: **683.62**
+  - Average adjusted reward: **0.6332**
+  - Verdict: **kept**
+  - Artifacts:
+    - `eval-artifacts/rl_harvest.json`
+    - `docs/rl-data-card.json`
+- D3 package:
+  - Script: `scripts/sft_package.py`
+  - Train count: **2**
+  - Dev count: **0**
+  - Data limited: **false**
+  - Training run: **false**
+  - Hardware flag: insufficient for bf16 LoRA on a 27B model.
+  - Summary: `docs/sft-package.json`
+- D4 RLVR rollout:
+  - Seed: `20270112`; same git SHA.
+  - Mode: rollout-only, no gradient update, no weight change.
+  - Groups:
+    - N1: group size 3, success 3, kept 0, reward mean **0.5882**, std **0.0038**
+    - N2: group size 3, success 3, kept 1, reward mean **0.5312**, std **0.4231**
+  - Verdict: **kept**
+  - Summary: `docs/rlvr-rollout.json`
+
 ## Phase C — context floor
 
 - C1 context floor search:

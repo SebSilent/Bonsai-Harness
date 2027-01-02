@@ -1,0 +1,21 @@
+{
+  "card": "docs/rl-data-card.json",
+  "command_template": [
+    "python scripts/sft_train.py",
+    "--train eval-artifacts/sft_package/train.jsonl",
+    "--dev eval-artifacts/sft_package/dev.jsonl",
+    "--model /path/to/base.gguf",
+    "--adapter-output /path/to/output"
+  ],
+  "data_limited": false,
+  "dev_count": 0,
+  "dev_path": "eval-artifacts/sft_package/dev.jsonl",
+  "generated": 1798871803,
+  "git_commit": "e0c290a3e214f8954ad7ecf54200ccb7150a48f7",
+  "mode": "rollout-only",
+  "seed": 20270111,
+  "train_count": 2,
+  "train_path": "eval-artifacts/sft_package/train.jsonl",
+  "training_hardware": "insufficient for bf16 LoRA on 27B model",
+  "training_run": false
+}
