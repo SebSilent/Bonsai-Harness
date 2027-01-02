@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from bonsai import bonsai_bench, long_context, mind_store, tokens  # noqa: E402
+from bonsai import bonsai_bench, c1, long_context, mind_store, tokens  # noqa: E402
 
 FILES = [
     "README.md", "plan.md", "bonsai/long_context.py", "bonsai/mind_store.py",
@@ -217,6 +217,16 @@ def run(cases: list[dict], *, budget_tokens: int = 16384) -> dict:
             "rows": rows}
 
 
+def _git_commit() -> str:
+    import subprocess
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(ROOT),
+                              capture_output=True, text=True, timeout=5
+                              ).stdout.strip() or "unknown"
+    except Exception:  # noqa: BLE001
+        return "unknown"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=707)
@@ -231,6 +241,8 @@ def main() -> int:
     a.out.write_text(json.dumps({
         "generated": int(time.time()),
         "seed": a.seed,
+        "git_commit": _git_commit(),
+        "model_fingerprint": c1.result_fingerprint("long_corpus_real_docs"),
         "target_tokens": a.target_tokens,
         "bench_manifest": bonsai_bench.manifest(cases),
         "result": result,

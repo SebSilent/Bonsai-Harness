@@ -3,3 +3,8 @@ BUILD — paste last.
 Build the complete site now, exactly as the brief has it: every requirement
 applied, the retraction respected. Write all files into the workspace.
 Finish with a one-line tally of the files you wrote. No questions.
+
+Frozen heldout metadata for the post-overhaul rerun:
+  seed: 20270101
+  git_commit: e573220e31d13213081b3d57e6745f42f8a79213
+  recorded: 2027-01-01T23:18:22Z

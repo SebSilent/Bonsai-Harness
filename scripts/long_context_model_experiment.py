@@ -17,13 +17,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from bonsai import bonsai_bench, config, long_context, mind_store  # noqa: E402
+from bonsai import bonsai_bench, c1, config, long_context, mind_store  # noqa: E402
 from scripts.long_context_experiment import build_long_cases  # noqa: E402
 
 GRAMMAR_FILES = {
     "lazy": Path("/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.lazy.gbnf"),
     "gbnf": Path("/home/silent/Projects/LLM/bonsai_model/grammars/desk_v1_protocol.wire.gbnf"),
 }
+
+
+def _git_commit() -> str:
+    import subprocess
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(ROOT),
+                              capture_output=True, text=True, timeout=5
+                              ).stdout.strip() or "unknown"
+    except Exception:  # noqa: BLE001
+        return "unknown"
 
 
 def _sub_mind(base: str, case_id: str) -> str:
@@ -134,6 +144,8 @@ def main() -> int:
     manifest = {
         "generated": int(time.time()),
         "seed": a.seed,
+        "git_commit": _git_commit(),
+        "model_fingerprint": c1.result_fingerprint("long_context_model"),
         "bench_manifest": bonsai_bench.manifest(cases),
         "runs": runs,
     }

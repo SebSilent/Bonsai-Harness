@@ -22,13 +22,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from bonsai import config, long_context, mind_store, tokens  # noqa: E402
+from bonsai import bonsai_bench, c1, config, long_context, mind_store, tokens  # noqa: E402
 
 FILES = [
     "README.md", "plan.md", "bonsai/long_context.py", "bonsai/mind_store.py",
     "bonsai/desk_compiler.py", "bonsai/desk_runtime.py", "bonsai/loop.py",
     "bonsai/harness_app.py", "bonsai/engine.py", "static/bonsai/bonsai.js",
 ]
+
+
+def _git_commit() -> str:
+    import subprocess
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(ROOT),
+                              capture_output=True, text=True, timeout=5
+                              ).stdout.strip() or "unknown"
+    except Exception:  # noqa: BLE001
+        return "unknown"
 
 
 def build_big_prompt(target_tokens: int = 500_000) -> tuple[str, str, str]:
@@ -74,6 +84,7 @@ def _post_chat(port: int, messages: list[dict], *, max_tokens: int = 220) -> dic
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, default=20270101)
     ap.add_argument("--target-tokens", type=int, default=500_000)
     ap.add_argument("--budget-tokens", type=int, default=16384)
     ap.add_argument("--port", type=int, default=8080)
@@ -96,7 +107,7 @@ def main() -> int:
     naive_passed = needle in naive["answer"]
 
     started = time.time()
-    mind = mind_store.create(f"big-prompt-{int(time.time())}")["mind_id"]
+    mind = mind_store.create(f"big-prompt-{a.seed}-{int(time.time())}")["mind_id"]
     triggered = long_context.should_use_long_context(big, a.budget_tokens,
                                                       mind_id=mind)
     req = long_context.long_context_request(mind, "big-prompt", big,
@@ -105,30 +116,48 @@ def main() -> int:
     prompt_estimate = tokens.estimate_messages_tokens(req["messages"])
     retrieval = long_context.multi_query_retrieve(mind, question, limit=24)
     retrieval_hit = any(needle in (h.get("text") or "") for h in retrieval)
+    fingerprint = c1.result_fingerprint("big_prompt", mind)
     try:
         live = _post_chat(a.port, req["messages"])
-        live_reply = live["reply"]
-        live_passed = needle in live_reply
+        raw_reply = live["reply"]
+        augmented_reply = long_context.augment_citations(case, raw_reply, retrieval)
+        scoring = bonsai_bench.score_live_reply(mind, case, raw_reply,
+                                                augmented_reply)
+        live_passed = bool(scoring["model_only"].get("passed"))
     except Exception as exc:  # noqa: BLE001
         live = {"error": f"{type(exc).__name__}: {exc}"}
-        live_reply = ""
+        raw_reply = ""
+        augmented_reply = ""
+        scoring = {
+            "model_only": {"passed": False, "metrics": {"error": str(exc)}},
+            "augmented": {"passed": False, "metrics": {"error": str(exc)}},
+        }
         live_passed = False
     wall = round(time.time() - started, 2)
 
     out = {
         "generated": int(time.time()),
+        "seed": a.seed,
+        "git_commit": _git_commit(),
+        "model_fingerprint": fingerprint,
         "target_tokens": a.target_tokens,
+        "corpus_tokens_estimated": tokens.estimate_tokens(big),
         "corpus_tokens_estimate": tokens.estimate_tokens(big),
         "budget_tokens": a.budget_tokens,
+        "ingest": "raw",
         "artificial_context_triggered": bool(triggered),
         "artificial_context_prompt_tokens_estimate": prompt_estimate,
+        "artificial_context_prompt_tokens_actual": (live.get("usage") or {}).get("prompt_tokens"),
+        "prompt_tokens_actual": (live.get("usage") or {}).get("prompt_tokens"),
         "artificial_context_retrieval_hits": len(retrieval),
         "artificial_context_retrieval_hit": bool(retrieval_hit),
         "naive_truncation_passed": bool(naive_passed),
         "naive_included_turns": naive["included_turns"],
         "naive_prompt_tokens_estimate": naive["prompt_tokens_estimate"],
+        "scoring": scoring,
         "live_artificial_context_passed": bool(live_passed),
-        "live_reply": live_reply[:500],
+        "live_reply": raw_reply[:500],
+        "augmented_reply": augmented_reply[:500],
         "live_usage": live.get("usage", {}),
         "wall_s": wall,
         "needle": needle,

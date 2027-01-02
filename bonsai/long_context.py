@@ -52,7 +52,12 @@ def _entities(text: str) -> list[str]:
 
 
 def _digest(rows: list[dict]) -> str:
-    """A deterministic, bounded chunk digest with provenance markers."""
+    """A deterministic, bounded chunk digest with provenance markers.
+
+    The digest is generic, but it preserves high-signal raw lines: lines with
+    capitalized entities or numeric values. Long-context needle facts usually
+    live on those lines, and raw ingest must not depend on generator metadata.
+    """
     markers = [str(r.get("marker") or r.get("ext_id") or "") for r in rows]
     markers = [m for m in markers if m]
     text = " ".join(str(r.get("text") or "") for r in rows)
@@ -60,9 +65,24 @@ def _digest(rows: list[dict]) -> str:
     terms = sorted(_terms(text))[:24]
     first = markers[0] if markers else ""
     last = markers[-1] if markers else first
-    body = " ".join(text.split())[:2200]
+    body = " ".join(text.split())[:1800]
+    signals = []
+    used = 0
+    for row in rows:
+        line = " ".join(str(row.get("text") or "").split())
+        if not line:
+            continue
+        marker = str(row.get("marker") or row.get("ext_id") or "")
+        if _entities(line) or re.search(r"\b\d[\d.,:-]*\b", line):
+            item = f"{marker} {line}"[:220]
+            if item not in signals and used + len(item) <= 1600:
+                signals.append(item)
+                used += len(item)
+        if len(signals) >= 12:
+            break
+    signal_text = " | ".join(signals) if signals else "-"
     return (f"chunk markers {first}..{last}; entities {' '.join(ents) or '-'}; "
-            f"terms {' '.join(terms) or '-'}; digest {body}")
+            f"terms {' '.join(terms) or '-'}; signals {signal_text}; digest {body}")
 
 
 def _stable_chunk_id(first: str, last: str, index: int) -> str:
@@ -218,7 +238,7 @@ def retrieve(mind_id: str, query: str, *, limit: int = 8,
             "tier": h.get("tier"),
             "kind": h.get("kind"),
             "score": h.get("score"),
-            "text": (h.get("text") or "")[:500],
+            "text": (h.get("text") or "")[:1200],
         })
     return out
 
@@ -557,12 +577,15 @@ def long_context_request(mind_id: str, task_id: str, text: str, *,
     ingested = ingest_long_text(mind_id, text, task_id=task_id)
     q = question or _extract_question(text)
     case = {"question": q, "answer_key": {}}
-    max_chars = max(2000, int(window * 3))
+    # Keep the evidence window below the served 16k context after adding the
+    # output reserve. The harness estimate is conservative; real tokenizers can
+    # be denser, especially on code/docs.
+    max_chars = max(2000, int(window * 2))
     messages = evidence_messages(mind_id, case, limit=limit,
                                 max_evidence_chars=max_chars)
     estimate = tokens.estimate_messages_tokens(messages)
-    # Trim the navigation window until the request is safely under budget.
-    while estimate > int(window * 0.72) and limit > 2:
+    target = int(window * 0.55)
+    while estimate > target and limit > 2:
         limit -= 2
         messages = evidence_messages(mind_id, case, limit=limit,
                                      max_evidence_chars=max_chars)

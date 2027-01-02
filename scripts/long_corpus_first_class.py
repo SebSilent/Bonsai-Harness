@@ -21,8 +21,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from bonsai import bonsai_bench, config, long_context, mind_store, tokens  # noqa: E402
+from bonsai import bonsai_bench, c1, config, long_context, mind_store, tokens  # noqa: E402
 from scripts.long_corpus_real_docs import build_real_doc_cases  # noqa: E402
+
+
+def _git_commit() -> str:
+    import subprocess
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(ROOT),
+                              capture_output=True, text=True, timeout=5
+                              ).stdout.strip() or "unknown"
+    except Exception:  # noqa: BLE001
+        return "unknown"
 
 
 def _sub_mind(base: str, case_id: str) -> str:
@@ -170,6 +180,8 @@ def main() -> int:
     manifest = {
         "generated": int(time.time()),
         "seed": a.seed,
+        "git_commit": _git_commit(),
+        "model_fingerprint": c1.result_fingerprint("long_corpus_first_class"),
         "target_tokens": a.target_tokens,
         "budget_tokens": a.budget_tokens,
         "bench_manifest": bonsai_bench.manifest(cases),

@@ -408,6 +408,30 @@ lucky timing run.
   - updated README, docs, and main site copy to call the path artificial context
   - verified live Pages URLs after publish
 
+## Post-overhaul rerun
+
+- Frozen heldout seed: `20270101` at git commit
+  `e573220e31d13213081b3d57e6745f42f8a79213`, recorded in `bench/build.txt`.
+- Re-ran raw-ingest big-prompt stress:
+  - C1 plain: corpus **620,445 estimated tokens**, actual prompt **14,247**,
+    `model_only` pass, latency **101.98s**
+  - base plain: corpus **622,540 estimated tokens**, actual prompt **13,227**,
+    `model_only` pass, latency **98.06s**
+- Re-ran raw-ingest N-suite live lanes:
+  - C1 plain: **3/10** for no/lazy/wire follow-up
+  - base plain: **3/10** for no/lazy/wire follow-up
+  - passing cases: N1, N2, N10
+  - failing cases: N4 short/long, N9, N11, N12, N13, N14
+- Re-ran deterministic pre-distilled oracle:
+  - long-context experiment: **10/10**
+  - real docs/code 500k: **5/5**, naive **0/5**
+- Published the drop honestly:
+  - README EN/ES/ZH now say raw live N-suite is **3/10**
+  - `docs/artificial-context-results.json` now records `ingest`,
+    `scoring.model_only`, `scoring.augmented`, `prompt_tokens_actual`,
+    `corpus_tokens_estimated`, `seed`, `git_commit`, and `model_fingerprint`
+  - GitHub Pages and the main site copy need the same numbers
+
 ## Eval-integrity and portability overhaul
 
 - Phase 1 — remove bench answers from production code:
