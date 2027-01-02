@@ -498,6 +498,78 @@ lucky timing run.
     - real docs/code 500k: **5/5**, naive **0/5**
   - README, Pages, and results JSON now use the new numbers.
 
+## Phase C — context floor
+
+- C1 context floor search:
+  - Script: `scripts/context_floor.py`
+  - Frozen seed: `20270107`.
+  - Budgets: `512, 256, 128, 64` tokens.
+  - Tasks: N1 needle and N2 multi-hop, raw ingest.
+  - Metrics per cell: actual prompt tokens, task success, value/citation
+    metrics, wall time, request status.
+  - Kill criterion: if no budget passes both N1 and N2, the floor is not found
+    and the failure is published.
+- C2 contract ablation:
+  - Script: `scripts/contract_ablation.py`
+  - Frozen seed: `20270108`.
+  - Levels:
+    - `full`: frozen OPERATING_CONTRACT_V1 text.
+    - `minimal`: one opcode line naming DIRECTIVES/DELTA blocks.
+    - `none`: no contract text.
+  - Metrics: prompt tokens, directive block presence, parse violations,
+    strict parse ok, delta acceptance, directive acceptance, compliance score.
+  - Compliance score: `1.0` if a valid directive/delta surface is produced and
+    accepted; partial credit for block presence without acceptance.
+  - Kill criterion: if minimal or none matches full compliance, the contract
+    text is not load-bearing at this task; publish the curve anyway.
+- C1 run:
+  - Seed: `20270107`; git SHA: `d78a2b3d84313eaa6e18bce95634137469751b0c`.
+  - Lane: C1 plain, served adapter hash
+    `0bd65568117fe204a1dd2ba9c6e2d34990a9d87952c06656e3cd65c8b24da06f`,
+    plain grammar null.
+  - Actual prompt tokens / pass:
+    - 512: N1 **359 / fail**, N2 **413 / pass**
+    - 256: N1 **74 / fail**, N2 **75 / fail**
+    - 128: N1 **74 / fail**, N2 **75 / fail**
+    - 64: N1 **74 / fail**, N2 **75 / fail**
+  - Floor: **none**
+  - Verdict: **killed**
+  - Diagnosis: raw-ingest retrieval did not surface the N1 target inside the
+    tiny evidence window; N2 passed only at 512.
+- C2 run:
+  - Seed: `20270108`; same lane/fingerprint.
+  - Curve:
+    - full: actual prompt tokens **370**, compliance **0.75**
+    - minimal: actual prompt tokens **216**, compliance **0.50**
+    - none: actual prompt tokens **166**, compliance **0.75**
+  - Tokens reclaimed:
+    - minimal vs full: **154**
+    - none vs full: **204**
+  - Verdict: **kept**
+  - Diagnosis: the full contract did not outperform no contract on this single
+    directive task; minimal hurt compliance by inducing an extra invalid
+    DIRECTIVES block.
+- C3 percept-only mode:
+  - Script: `scripts/percept_only.py`
+  - Frozen seed: `20270109`.
+  - Protocol: start with no expanded state in the prompt, only the question and
+    a FOCUS instruction. Each model FOCUS directive is processed, the queue is
+    compiled into the next prompt, and the loop continues up to 4 hops.
+  - Metrics: hops-to-answer, final success, parse violations, prompt tokens per
+    hop, convergence status.
+  - Kill criterion: if the model cannot converge within 4 hops, publish the
+    failure mode; do not replace it with a stateful prompt.
+- C3 run:
+  - Seed: `20270109`; same lane/fingerprint.
+  - Result: **kept**
+  - Hops used: **2**
+  - Hop 0: actual prompt tokens **260**, emitted FOCUS ref, value present,
+    citation absent.
+  - Hop 1: actual prompt tokens **287**, value and `EP:3` present.
+  - Wall time: **4.94s**
+  - Diagnosis: the model needed one expansion/citation correction hop before
+    the answer met the exact citation key.
+
 ## Phase B — disk-is-state proofs
 
 - B1 crash-resume chaos:
