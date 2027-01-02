@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import threading
 import uuid
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.responses import (HTMLResponse, JSONResponse, Response,
@@ -293,9 +294,11 @@ def build_app() -> FastAPI:
 
     @app.get("/api/bench/manifest")
     def bench_manifest():
-        from . import bonsai_bench
-        cases = bonsai_bench.build_suite(42)
-        return {"ok": True, **bonsai_bench.manifest(cases)}
+        path = Path(__file__).resolve().parents[1] / "bench" / "manifest.json"
+        data = config.read_json(path, None)
+        if isinstance(data, dict) and data.get("ok"):
+            return data
+        return {"ok": False, "error": "bench manifest unavailable"}
 
     return app
 

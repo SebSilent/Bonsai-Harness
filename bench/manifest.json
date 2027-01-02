@@ -1,0 +1,20 @@
+{
+  "case_count": 6,
+  "families": [
+    "fam-N1-needle-v1",
+    "fam-N2-hop-chain-v1",
+    "fam-N3-state-v1",
+    "fam-N7-corruption-v1",
+    "fam-N8-adversarial-v1"
+  ],
+  "ids": [
+    "fam-N1-needle-v1/0000",
+    "fam-N2-hop-chain-v1/0000",
+    "fam-N3-state-v1/0000",
+    "fam-N7-corruption-v1/0000",
+    "fam-N8-adversarial-v1/0000",
+    "fam-N8-adversarial-v1/0009"
+  ],
+  "ok": true,
+  "sha256": "147ed263ea1c9543f4b9d69c31ae6ce9f2a926c9a42d8ebc774e433283c5d33f"
+}
