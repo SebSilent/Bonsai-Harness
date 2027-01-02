@@ -84,7 +84,8 @@ class DeskRuntimeTest(unittest.TestCase):
                                      salience=1.0, source_event="src/x")
         ref = f"mem:{item['item_id']}"
         r = desk_runtime.process_reply(
-            self.mind, "[DIRECTIVES]\nFOCUS " + ref + " DEPTH full\n[/DIRECTIVES]")
+            self.mind, "[DIRECTIVES]\nFOCUS " + ref + " DEPTH full\n[/DIRECTIVES]",
+            state_revision=mind_store.revision(self.mind))
         row = r["directives"][0]
         self.assertEqual(row["verb"], "FOCUS")
         self.assertTrue(row["ok"])
@@ -100,7 +101,8 @@ class DeskRuntimeTest(unittest.TestCase):
                               salience=3.0, source_event="src/dawn")
         r = desk_runtime.process_reply(
             self.mind, "[DIRECTIVES]\nASK what time did the migration finish?\n"
-                       "[/DIRECTIVES]")
+                       "[/DIRECTIVES]",
+            state_revision=mind_store.revision(self.mind))
         row = r["directives"][0]
         self.assertEqual(row["verb"], "ASK")
         self.assertTrue(row["ok"])
@@ -112,7 +114,8 @@ class DeskRuntimeTest(unittest.TestCase):
 
     def test_wake_is_denied_without_execution(self):
         r = desk_runtime.process_reply(
-            self.mind, "[DIRECTIVES]\nWAKE engram-1\n[/DIRECTIVES]")
+            self.mind, "[DIRECTIVES]\nWAKE engram-1\n[/DIRECTIVES]",
+            state_revision=mind_store.revision(self.mind))
         row = r["directives"][0]
         self.assertTrue(row["denied"])
         self.assertEqual(row["reason"], "WAKE-DENIED neural-memory-unavailable-v1")
@@ -120,7 +123,8 @@ class DeskRuntimeTest(unittest.TestCase):
     def test_save_directive_rides_the_commit_pipeline(self):
         r = desk_runtime.process_reply(
             self.mind, "[DIRECTIVES]\nSAVE pool.notes TIER L2 BODY the pool is 16 and held\n"
-                       "[/DIRECTIVES]" + "\n")
+                       "[/DIRECTIVES]" + "\n",
+            state_revision=mind_store.revision(self.mind))
         row = r["directives"][0]
         self.assertTrue(row["ok"], f"verdict: {row}")
         self.assertEqual(row["verdict"], "accepted")
@@ -159,10 +163,15 @@ class DeskRuntimeTest(unittest.TestCase):
         self.assertEqual(len(after), before_rejections,
                          "an omitted block must not file a rejection")
 
+    def test_process_reply_requires_state_revision(self):
+        with self.assertRaises(TypeError):
+            desk_runtime.process_reply(self.mind, "plain reply")
+
     def test_broken_delta_still_files_an_inspectable_rejection(self):
         r = desk_runtime.process_reply(
             self.mind, '[DELTA]\n{"base_revision":"9","ops":[{"op":"save",'
-                       '"key":"x.x","tier":"L1","body":"v"}]}\n[/DELTA]')
+                       '"key":"x.x","tier":"L1","body":"v"}]}\n[/DELTA]',
+            state_revision=mind_store.revision(self.mind))
         self.assertFalse(r["delta"]["ok"])
         # the store files the same duty the parse counted: a base that does
         # not match the desk's revision is stale at commit time

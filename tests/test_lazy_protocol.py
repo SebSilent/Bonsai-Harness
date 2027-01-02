@@ -114,7 +114,8 @@ class LazyProtocolTest(unittest.TestCase):
             raw = "The value is 859-381.\n" \
                   '{\n"base_revision":17,"ops":[{"op":"pin","key":"value.x",' \
                   '"kind":"fact","value":"859-381"}]}\n[/DELTA]'
-            result = desk_runtime.process_reply(self.mind, raw)
+            result = desk_runtime.process_reply(self.mind, raw,
+                                               state_revision=17)
         self.assertEqual(result["model_fingerprint"]["adapter_sha256"],
                          protocol["adapter_sha256"])
         self.assertEqual(result["model_fingerprint"]["grammar_sha256"],

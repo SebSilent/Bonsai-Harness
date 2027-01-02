@@ -174,16 +174,17 @@ def schedule_stale_repair(mind_id: str, parsed, rejection: dict,
 
 
 def process_reply(mind_id: str, reply: str, *, task_id: str = "",
-                  state_revision: int | None = None) -> dict:
+                  state_revision: int) -> dict:
     """Parse the final reply and execute its directives + delta.
 
     Returns {directives, delta, expansions, ask_answers, parse,
     stale_repair, key_repair, model_fingerprint}. Nothing executes as raw
-    text (§2.2).
+    text (§2.2). `state_revision` is the revision the reply was compiled
+    against; callers that intentionally mean "current state" must pass
+    `mind_store.revision(mind_id)` explicitly.
     """
     parse_reply_text = _reassemble_tail(reply)
-    if state_revision is None:
-        state_revision = mind_store.revision(mind_id)
+    state_revision = int(state_revision)
     parsed = _parse_reply_once(parse_reply_text,
                                state_revision=state_revision)
     parsed.wire_reply = parse_reply_text

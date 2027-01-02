@@ -426,6 +426,18 @@ lucky timing run.
   - Added `tests/test_served_fingerprint.py` covering missing served adapters,
     confirmed adapters, plain grammar nulling, and the old local-hash path.
 
+- Phase 4 — determinism and strict defaults:
+  - Chunk digests are now content-defined and canonical. Boundaries derive from
+    ordered event content, chunk ids derive from chunk content, and
+    `rechunk_canonical()` rebuilds the L2 chunk set from events.
+  - Incremental priming only skips work when no new event id exists; when it
+    runs, it calls the canonical rechunk path.
+  - Added a cadence-independence test: one mind primed once and one primed after
+    every event produce identical chunk digests.
+  - `desk_runtime.process_reply()` now requires `state_revision`; no silent
+    execution-time auto-rebase remains. Call sites pass the compiled revision.
+  - Added a TypeError regression test for omitted `state_revision`.
+
 - Phase 3 — token estimate calibration:
   - `tokens.observe_usage()` persists an exponential-smoothed actual/estimated
     prompt-token ratio per engine identity under `HOME/token_calibration.json`.

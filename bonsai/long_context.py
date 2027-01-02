@@ -90,6 +90,96 @@ def _stable_chunk_id(first: str, last: str, index: int) -> str:
     return f"mem-lc-{h[:16]}"
 
 
+def _chunk_item_id(group: list[dict]) -> str:
+    payload = "\0".join(f"{r.get('ext_id')}|{r.get('text')}" for r in group)
+    return "mem-lc-" + hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+
+
+def _content_chunks(rows: list[dict], chunk_chars: int, max_chunks: int) -> list[list[dict]]:
+    """Content-defined event chunks.
+
+    Boundaries depend only on the ordered event content. The hash uses the
+    previous event boundary plus the current event, so two minds with the same
+    events get the same chunks regardless of when priming ran.
+    """
+    chunks: list[list[dict]] = []
+    cur: list[dict] = []
+    size = 0
+    prev_hash = ""
+    min_chars = max(1, int(chunk_chars) // 2)
+    for row in rows:
+        text = str(row.get("text") or "")
+        ext_id = str(row.get("ext_id") or "")
+        marker = re.search(r"\[(EP:[0-9]+)\]", text)
+        row = dict(row)
+        row["marker"] = marker.group(1) if marker else ext_id
+        digest = hashlib.sha256(
+            f"{prev_hash}|{ext_id}|{text}".encode("utf-8")).hexdigest()
+        add = len(text) + 1
+        boundary = (cur and (size + add > int(chunk_chars) or
+                             (size >= min_chars and digest.endswith("000"))))
+        if boundary:
+            chunks.append(cur)
+            cur = []
+            size = 0
+            if len(chunks) >= int(max_chunks):
+                break
+        cur.append(row)
+        size += add
+        prev_hash = digest
+    if cur and len(chunks) < int(max_chunks):
+        chunks.append(cur)
+    return chunks
+
+
+def rechunk_canonical(mind_id: str, *, chunk_chars: int = CHUNK_CHARS,
+                      max_chunks: int = MAX_CHUNKS) -> dict:
+    """Rebuild L2 chunk digests as a pure function of event content."""
+    with mind_store._Conn(mind_id) as con:
+        rows = [dict(r) for r in con.execute(
+            "SELECT event_id, ext_id, role, text FROM events"
+            " ORDER BY event_id ASC").fetchall()]
+    groups = _content_chunks(rows, chunk_chars, max_chunks)
+    memory_rows = []
+    keep_ids = set()
+    for group in groups:
+        item_id = _chunk_item_id(group)
+        keep_ids.add(item_id)
+        first = str(group[0].get("ext_id") or "")
+        last = str(group[-1].get("ext_id") or "")
+        memory_rows.append({
+            "item_id": item_id,
+            "tier": "L2",
+            "kind": "chunk_digest",
+            "text": _digest(group),
+            "salience": 0.8 + min(0.7, len(group) / 200.0),
+            "source_event": first,
+            "metadata": {
+                "lane": "long_context",
+                "first_event": first,
+                "last_event": last,
+                "event_count": len(group),
+            },
+        })
+    inserted = mind_store.memory_bulk(mind_id, memory_rows)
+    with mind_store._Conn(mind_id) as con:
+        stale = [r["item_id"] for r in con.execute(
+            "SELECT item_id FROM memory_items WHERE kind='chunk_digest'"
+            " AND archived=0").fetchall() if r["item_id"] not in keep_ids]
+        for item_id in stale:
+            con.execute("UPDATE memory_items SET archived=1 WHERE item_id=?",
+                        (item_id,))
+        last_event_id = int(rows[-1]["event_id"]) if rows else 0
+    _set_chunk_state(mind_id, {
+        "last_event_id": last_event_id,
+        "next_ordinal": len(groups),
+        "chunk_chars": int(chunk_chars),
+    })
+    return {"ok": True, "chunks": len(memory_rows), "inserted": inserted,
+            "archived": len(stale), "events": len(rows),
+            "item_ids": [m["item_id"] for m in memory_rows]}
+
+
 _CHUNK_STATE_KEY = "long_context.chunk_state"
 
 
@@ -115,77 +205,25 @@ def chunk_events(mind_id: str, *, chunk_chars: int = CHUNK_CHARS,
                  max_chunks: int = MAX_CHUNKS, incremental: bool = True) -> dict:
     """Create L2 chunk-digest memory rows from raw events.
 
-    Idempotent: the chunk item id is derived from its first/last event ids and
-    ordinal. The default incremental mode scans only events newer than the last
-    primed event id, so a large archive is not rescanned on every request.
+    The canonical chunk set is a pure function of event content. The
+    incremental flag only skips work when no event id is newer than the last
+    primed event id; when it does run, it rebuilds the canonical chunk set.
     """
     state = _chunk_state(mind_id) if incremental else {
         "last_event_id": 0, "next_ordinal": 0, "chunk_chars": int(chunk_chars)}
-    if incremental and state.get("chunk_chars") != int(chunk_chars):
-        state = {"last_event_id": 0, "next_ordinal": 0,
-                 "chunk_chars": int(chunk_chars)}
-    after = int(state.get("last_event_id") or 0)
-    with mind_store._Conn(mind_id) as con:
-        rows = [dict(r) for r in con.execute(
-            "SELECT event_id, ext_id, role, text FROM events"
-            " WHERE event_id > ? ORDER BY event_id ASC", (after,)).fetchall()]
-    if not rows:
-        return {"ok": True, "chunks": 0, "inserted": 0, "events": 0,
-                "item_ids": [], "incremental": bool(incremental)}
-
-    chunks: list[list[dict]] = []
-    cur: list[dict] = []
-    size = 0
-    for row in rows:
-        row_text = str(row.get("text") or "")
-        marker = re.search(r"\[(EP:[0-9]+)\]", row_text)
-        row["marker"] = marker.group(1) if marker else row.get("ext_id")
-        add = len(row_text) + 1
-        if cur and size + add > int(chunk_chars):
-            chunks.append(cur)
-            cur = []
-            size = 0
-            if len(chunks) >= max_chunks:
-                break
-        cur.append(row)
-        size += add
-    if cur and len(chunks) < max_chunks:
-        chunks.append(cur)
-
-    memory_rows = []
-    base_ordinal = int(state.get("next_ordinal") or 0)
-    for i, group in enumerate(chunks):
-        ordinal = base_ordinal + i
-        first = str(group[0].get("ext_id") or "")
-        last = str(group[-1].get("ext_id") or "")
-        memory_rows.append({
-            "item_id": _stable_chunk_id(first, last, ordinal),
-            "tier": "L2",
-            "kind": "chunk_digest",
-            "text": _digest(group),
-            # Chunk digests are a navigation layer, not a replacement for the
-            # exact fact rows. Keep them below the fact salience minted by
-            # `bonsai_bench.ingest_case` so retrieval surfaces facts first.
-            "salience": 0.8 + min(0.7, len(group) / 200.0),
-            "source_event": first,
-            "metadata": {
-                "lane": "long_context",
-                "ordinal": ordinal,
-                "first_event": first,
-                "last_event": last,
-                "event_count": len(group),
-            },
-        })
-    inserted = mind_store.memory_bulk(mind_id, memory_rows)
-    new_state = {
-        "last_event_id": int(rows[-1].get("event_id") or after),
-        "next_ordinal": base_ordinal + len(memory_rows),
-        "chunk_chars": int(chunk_chars),
-    }
-    _set_chunk_state(mind_id, new_state)
-    return {"ok": True, "chunks": len(memory_rows), "inserted": inserted,
-            "events": len(rows), "incremental": bool(incremental),
-            "item_ids": [m["item_id"] for m in memory_rows]}
+    if incremental and state.get("chunk_chars") == int(chunk_chars):
+        after = int(state.get("last_event_id") or 0)
+        with mind_store._Conn(mind_id) as con:
+            newer = con.execute(
+                "SELECT 1 FROM events WHERE event_id > ? LIMIT 1",
+                (after,)).fetchone()
+        if not newer:
+            return {"ok": True, "chunks": 0, "inserted": 0, "events": 0,
+                    "item_ids": [], "incremental": True}
+    res = rechunk_canonical(mind_id, chunk_chars=chunk_chars,
+                            max_chunks=max_chunks)
+    res["incremental"] = bool(incremental)
+    return res
 
 
 def prime(mind_id: str, *, chunk_chars: int = CHUNK_CHARS,

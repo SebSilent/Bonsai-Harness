@@ -63,7 +63,8 @@ class DeskRuntimeProtocolRepairTest(unittest.TestCase):
     def test_stale_delta_is_rejected_never_rebased(self):
         self._seed_evidence()
         before = mind_store.revision(self.mind)
-        r = desk_runtime.process_reply(self.mind, self._stale_delta())
+        r = desk_runtime.process_reply(self.mind, self._stale_delta(),
+                                       state_revision=0)
         self.assertFalse(r["delta"]["ok"])
         self.assertEqual(r["delta"]["reason"], "stale_revision")
         self.assertEqual(mind_store.revision(self.mind), before)
@@ -76,7 +77,8 @@ class DeskRuntimeProtocolRepairTest(unittest.TestCase):
 
     def test_stale_delta_schedules_an_actionable_repair(self):
         self._seed_evidence()
-        r = desk_runtime.process_reply(self.mind, self._stale_delta())
+        r = desk_runtime.process_reply(self.mind, self._stale_delta(),
+                                       state_revision=0)
         repair = r["stale_repair"]
         current = mind_store.revision(self.mind)
         self.assertEqual(repair["ok"], True)
@@ -93,7 +95,8 @@ class DeskRuntimeProtocolRepairTest(unittest.TestCase):
 
     def test_stale_repair_surfaces_in_the_next_desk_scratch(self):
         self._seed_evidence()
-        desk_runtime.process_reply(self.mind, self._stale_delta())
+        desk_runtime.process_reply(self.mind, self._stale_delta(),
+                                   state_revision=0)
         current = mind_store.revision(self.mind)
         built = desk_runtime.build_request(self.mind, "task", "continue here",
                                            window=8192)
@@ -107,7 +110,8 @@ class DeskRuntimeProtocolRepairTest(unittest.TestCase):
                                 role="user", text="a note with evidence")
         r = desk_runtime.process_reply(
             self.mind,
-            "[DIRECTIVES]\nPIN Lumen KIND fact VALUE 9\n[/DIRECTIVES]")
+            "[DIRECTIVES]\nPIN Lumen KIND fact VALUE 9\n[/DIRECTIVES]",
+            state_revision=mind_store.revision(self.mind))
         row = r["directives"][0]
         self.assertTrue(row["ok"], row)
         self.assertEqual(mind_store.ledger_get(self.mind, "save.lumen"),
@@ -127,7 +131,8 @@ class DeskRuntimeProtocolRepairTest(unittest.TestCase):
         r = desk_runtime.process_reply(
             self.mind,
             '[DELTA]\n{"base_revision":"0","ops":[{"op":"save","key":'
-            '"AuthService.engine","tier":"L2","body":"x"}]}\n[/DELTA]')
+            '"AuthService.engine","tier":"L2","body":"x"}]}\n[/DELTA]',
+            state_revision=0)
         self.assertTrue(r["delta"]["ok"], r["delta"])
         self.assertTrue(any(v["code"] == "bad_key_case"
                             for v in r["parse"]["violations"]))

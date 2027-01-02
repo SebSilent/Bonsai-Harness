@@ -272,6 +272,27 @@ class LongContextLaneTest(unittest.TestCase):
         self.assertGreater(mind_store.memory_count(self.mind, tier="L1"), 0)
         self.assertTrue(mind_store.get_pins(self.mind))
 
+    def test_chunking_is_cadence_independent(self):
+        events = [(f"a/{i}", f"EP:{i} content " + ("x" * (i % 50)))
+                  for i in range(80)]
+        mind_a = mind_store.create()["mind_id"]
+        mind_b = mind_store.create()["mind_id"]
+        for ext_id, text in events:
+            mind_store.record_event(mind_a, ext_id=ext_id, role="user", text=text)
+        long_context.chunk_events(mind_a, chunk_chars=800)
+        for ext_id, text in events:
+            mind_store.record_event(mind_b, ext_id=ext_id, role="user", text=text)
+            long_context.chunk_events(mind_b, chunk_chars=800)
+        def chunks(m):
+            with mind_store._Conn(m) as con:
+                rows = con.execute(
+                    "SELECT item_id, text FROM memory_items WHERE kind='chunk_digest'"
+                    " AND archived=0 ORDER BY item_id").fetchall()
+            return [(r["item_id"], r["text"]) for r in rows]
+        ca, cb = chunks(mind_a), chunks(mind_b)
+        self.assertTrue(ca)
+        self.assertEqual(ca, cb)
+
     def test_current_state_lines_surface_pins(self):
         case = bonsai_bench.n12_long_superseded(43, index=0, updates=4,
                                                 filler_turns=40, scale_hint=6)
