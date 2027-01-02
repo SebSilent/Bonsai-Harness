@@ -12,6 +12,8 @@
   ],
   "headline": {
     "big_prompt_raw": "pass",
+    "big_prompt_corpus_tokens_estimated": 638720,
+    "big_prompt_actual_prompt_tokens": 3599,
     "raw_live_n_suite": "2/10",
     "deterministic_pre_distilled_n_suite": "10/10",
     "crash_resume": "100/100",

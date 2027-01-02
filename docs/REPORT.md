@@ -19,7 +19,7 @@ Training was not run. The local hardware is an RTX 2070 with 8,192 MiB VRAM and 
 
 | Area | Verdict | Measured result |
 |---|---|---|
-| Big-prompt raw artificial context | kept | ~638k-token corpus answered with 3,599 actual prompt tokens |
+| Big-prompt raw artificial context | kept | 638,720 estimated corpus tokens answered with 3,599 actual prompt tokens |
 | Raw N-suite live | killed | 2/10 for C1 and base |
 | Deterministic pre-distilled oracle | kept | 10/10 |
 | Crash-resume chaos | kept | 100/100 |
