@@ -49,9 +49,10 @@ See [`docs/REPORT.md`](docs/REPORT.md),
 
 ## Active coordination
 
-[`plan.md`](plan.md) is the single active plan and progress log for the harness and
-model. The Vault contract/channel are paused for agent communication; the frozen
-contract remains a read-only protocol reference. The model workspace is local-only.
+The active plan and progress log is maintained locally in `plan.md`, which is
+ignored by Git. The Vault contract/channel are paused for agent communication;
+the frozen contract remains a read-only protocol reference. The model workspace
+is local-only.
 
 ## Layout
 

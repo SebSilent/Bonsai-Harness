@@ -37,7 +37,7 @@ Ver [`docs/REPORT.md`](docs/REPORT.md),
 
 ## Coordinación activa
 
-[`plan.md`](plan.md) es el único plan activo y registro de progreso del harness y el modelo. El contrato/canal de Vault están en pausa para comunicación entre agentes; el contrato congelado queda como referencia de protocolo de sólo lectura. El workspace del modelo es sólo local.
+El plan activo y registro de progreso se mantiene localmente en `plan.md`, ignorado por Git. El contrato/canal de Vault están en pausa para comunicación entre agentes; el contrato congelado queda como referencia de protocolo de sólo lectura. El workspace del modelo es sólo local.
 
 ## Estructura
 
